@@ -1,5 +1,5 @@
 // Cambia este número cada vez que subas una versión nueva de index.html
-const VERSION = 'tareas-v4';
+const VERSION = 'tareas-v5';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
