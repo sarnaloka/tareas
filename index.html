@@ -109,8 +109,7 @@ label.f{display:block;font-weight:700;font-size:14.5px;margin:14px 0 6px}
 .when{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
 .when button{flex:none;white-space:nowrap;border:1px solid var(--field);background:#fff;border-radius:99px;padding:5px 12px;font-size:14px}
 .when button[aria-pressed="true"]{background:var(--sel);border-color:var(--sel-line);font-weight:700}
-.when .date-pick{position:relative}
-.when .date-pick input{position:absolute;inset:0;opacity:0;width:100%;min-height:0;padding:0}
+.sr-date{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0;pointer-events:none}
 
 .msg{max-width:640px;margin:0 auto 8px;border-radius:var(--rs);padding:9px 12px;font-size:14.5px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .msg.ok{background:var(--ok-bg);color:var(--ok-ink);border:1px solid var(--ok-line)}
@@ -141,12 +140,44 @@ dialog[open]{animation:up .2s ease-out}
 .tag-list .tag button{border:0;background:none;color:var(--blue);width:28px;height:28px;border-radius:50%;font-size:18px;line-height:1}
 .row-btns{display:flex;flex-wrap:wrap;gap:8px}
 
+.add-title{display:none}
+.wrap{max-width:1100px;margin:0 auto}
+.kbd{display:none}
+
+/* Escritorio: formulario a la izquierda, lista a la derecha */
+@media (min-width:900px){
+  body{padding-bottom:40px}
+  header{padding:18px 0 0}
+  .wrap{padding:0 32px}
+  .layout{max-width:1100px;margin:0 auto;padding:24px 32px;display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px;align-items:start}
+  main{max-width:none;margin:0;padding:0}
+  .add{position:sticky;top:150px;left:auto;right:auto;bottom:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column-reverse}
+  .add-title{display:block;font-size:19px;margin:0 0 12px}
+  .add .line{flex-direction:column}
+  .when{flex-wrap:wrap;overflow:visible}
+  .add #toast .msg{margin:14px 0 0}
+  .kbd{display:block;color:var(--ink2);font-size:13.5px;margin:12px 0 0}
+  .kbd b{border:1px solid var(--field);border-radius:4px;padding:0 5px;font-weight:700}
+  .row:hover .body .t{text-decoration:underline;text-decoration-color:var(--field)}
+  .row.done:hover .body .t{text-decoration:line-through}
+  .check:hover i{border-color:var(--ok-ink)}
+  .tools{flex-direction:row;align-items:center}
+  .tools input{max-width:300px}
+  dialog{margin:auto;border-radius:16px;max-width:520px}
+  .grab{display:none}
+  .sheet{padding:24px}
+  body.tab-ajustes .layout{grid-template-columns:1fr}
+  body.tab-ajustes .add{display:none}
+  #v-ajustes:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  #v-ajustes .panel{margin:0}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <header>
+  <div class="wrap">
   <div class="top">
     <div>
       <h1>Tareas</h1>
@@ -162,7 +193,28 @@ dialog[open]{animation:up .2s ease-out}
     <button role="tab" data-tab="todas" aria-selected="false">Todas</button>
     <button role="tab" data-tab="ajustes" aria-selected="false">Ajustes</button>
   </nav>
+  </div>
 </header>
+
+<div class="layout">
+
+<aside class="add" aria-label="Nueva tarea">
+  <div id="toast"></div>
+  <form id="addForm" autocomplete="off">
+    <h2 class="add-title">Nueva tarea</h2>
+    <div class="line">
+      <input type="text" id="addInput" placeholder="Escribe una tarea" aria-label="Nueva tarea" maxlength="200">
+      <button class="btn" type="submit">Añadir</button>
+    </div>
+    <div class="when" role="group" aria-label="Fecha límite">
+      <button type="button" data-when="hoy" aria-pressed="false">Hoy</button>
+      <button type="button" data-when="manana" aria-pressed="false">Mañana</button>
+      <button type="button" data-when="fecha" aria-pressed="false">Elegir fecha</button><input type="date" id="addDate" class="sr-date" aria-label="Elegir fecha" tabindex="-1">
+      <button type="button" id="addStar" aria-pressed="false">★ Importante</button>
+    </div>
+    <p class="kbd">Pulsa <b>N</b> para escribir una tarea nueva desde cualquier sitio.</p>
+  </form>
+</aside>
 
 <main>
   <section id="v-hoy"></section>
@@ -187,7 +239,7 @@ dialog[open]{animation:up .2s ease-out}
     </div>
     <div class="panel">
       <h2>Copia de seguridad</h2>
-      <p>Las tareas se guardan solo en este móvil. Descarga una copia de vez en cuando y siempre antes de cambiar de versión.</p>
+      <p>Las tareas se guardan solo en este dispositivo: las del móvil y las del ordenador van por separado. Descarga una copia de vez en cuando y siempre antes de cambiar de versión.</p>
       <div class="row-btns">
         <button class="btn" id="exportBtn" type="button">Descargar copia</button>
         <button class="btn sec" id="importBtn" type="button">Cargar copia</button>
@@ -201,27 +253,12 @@ dialog[open]{animation:up .2s ease-out}
       <button class="btn sec" id="clearDone" type="button">Borrar las hechas</button>
     </div>
     <div class="panel">
-      <h2>Instalar en el móvil</h2>
-      <p>En Chrome, abre el menú ⋮ y toca «Añadir a pantalla de inicio» o «Instalar app».</p>
+      <h2>Instalar la app</h2>
+      <p>En Chrome, abre el menú ⋮ y elige «Instalar app» (en el móvil también puede salir como «Añadir a pantalla de inicio»).</p>
       <button class="btn" id="installBtn" type="button" hidden>Instalar app</button>
     </div>
   </section>
 </main>
-
-<div class="add">
-  <div id="toast"></div>
-  <form id="addForm" autocomplete="off">
-    <div class="line">
-      <input type="text" id="addInput" placeholder="Escribe una tarea" aria-label="Nueva tarea" maxlength="200">
-      <button class="btn" type="submit">Añadir</button>
-    </div>
-    <div class="when" role="group" aria-label="Fecha límite">
-      <button type="button" data-when="hoy" aria-pressed="false">Hoy</button>
-      <button type="button" data-when="manana" aria-pressed="false">Mañana</button>
-      <span class="date-pick"><button type="button" data-when="fecha" aria-pressed="false" tabindex="-1">Elegir fecha</button><input type="date" id="addDate" aria-label="Elegir fecha"></span>
-      <button type="button" id="addStar" aria-pressed="false">★ Importante</button>
-    </div>
-  </form>
 </div>
 
 <dialog id="sheet">
@@ -398,6 +435,7 @@ function go(t){
   tab = t;
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
   ['hoy','todas','ajustes'].forEach(k => $('#v-' + k).hidden = k !== t);
+  document.body.className = 'tab-' + t;
   window.scrollTo(0, 0);
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.tab));
@@ -413,6 +451,7 @@ function setWhen(w){
 }
 $('.when [data-when="hoy"]').onclick = () => setWhen({ key:'hoy', date: iso(new Date()) });
 $('.when [data-when="manana"]').onclick = () => setWhen({ key:'manana', date: iso(addDays(new Date(),1)) });
+$('.when [data-when="fecha"]').onclick = () => { const i = $('#addDate'); try { i.showPicker(); } catch(e){ i.style.pointerEvents='auto'; i.focus(); i.click(); } };
 $('#addDate').onchange = e => { if (e.target.value){ addWhen = null; setWhen({ key:'fecha', date: e.target.value }); } e.target.value = ''; };
 $('#addStar').onclick = () => { addStar = !addStar; $('#addStar').setAttribute('aria-pressed', addStar); };
 
@@ -521,6 +560,13 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instal
 $('#installBtn').onclick = async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $('#installBtn').hidden = true; };
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+
+/* Atajo de teclado: N para escribir una tarea */
+document.addEventListener('keydown', e => {
+  if (e.key.toLowerCase() !== 'n' || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.closest('input,textarea,select,dialog')) return;
+  e.preventDefault(); if (tab === 'ajustes') go('hoy'); $('#addInput').focus();
+});
 
 /* Al volver a la app, recalcula "hoy" y "atrasadas" */
 document.addEventListener('visibilitychange', () => { if (!document.hidden){ db = load(); render(); } });
