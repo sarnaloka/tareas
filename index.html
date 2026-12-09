@@ -247,6 +247,70 @@ dialog[open]{animation:up .2s ease-out}
 .routines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
 .routines .routine{margin:0}
 
+/* Compacto: menos aire, misma legibilidad */
+.topbar{min-height:0;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.topbar h1{font-size:21px}
+.topbar .sub{font-size:13px}
+.ticket{min-width:0;padding:5px 12px 6px;display:flex;align-items:baseline;gap:5px}
+.ticket b{display:inline;font-size:17px}
+main{padding:12px 10px calc(150px + env(safe-area-inset-bottom))}
+.notes-today{flex-direction:row;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.spill{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:5px 12px 5px 9px;font-size:14px;font-weight:700}
+.spill svg{width:16px;height:16px;flex:none}
+.spill.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.spill.err{background:var(--err-bg);color:var(--err-ink)}
+.group{margin-bottom:12px}
+.group > h2,.sec-title{font-size:14px;margin:0 4px 4px}
+.row{min-height:46px}
+.check{width:44px;height:46px}
+.check i{width:22px;height:22px}
+.body{padding:11px 12px 10px 0}
+.meta{font-size:13px;margin-top:1px}
+.star{padding:13px 12px 0 0;font-size:16px}
+.row-x{height:46px}
+.tools{gap:8px;margin-bottom:10px}
+input[type=search]{min-height:40px;padding:8px 12px}
+.pill{padding:4px 12px;font-size:14px}
+.card{padding:10px 14px;margin-bottom:8px}
+.card-head b{font-size:16px}
+.card .text{margin-top:4px}
+.card .from{margin-top:2px;font-size:14px}
+.card-actions{margin-top:6px}
+.btn.small{min-height:34px;padding:4px 12px;font-size:14px}
+.link{padding:6px 0;font-size:14px}
+.reply-text{padding:8px 10px;margin-top:6px;font-size:14.5px}
+.clamp{-webkit-line-clamp:3}
+.empty{padding:16px}
+.panel{padding:16px;margin-bottom:10px}
+.panel > h2{font-size:17px}
+.routine{padding:0}
+.routine-head{padding:12px 16px 8px}
+.routine-head h2{font-size:17px}
+.bar{margin:0 16px 6px;height:5px}
+.routine-foot{padding:0 16px}
+.list-head h2{font-size:18px}
+.summary{margin:2px 0 10px;gap:4px 14px;font-size:14px}
+.summary b{font-size:16px}
+.lrow{padding:8px 12px;gap:6px 10px;flex-direction:row;flex-wrap:wrap;align-items:center}
+.lname{flex:1 1 130px}
+.lchecks{gap:5px}
+.tick{min-height:32px;padding:3px 10px;font-size:13.5px}
+.add-row{margin-bottom:10px}
+.lang{margin-bottom:10px}
+.evtag{font-size:12.5px}
+.plink{font-size:16px}
+.person-head{padding:8px 12px;margin-bottom:10px}
+.nv{min-height:58px;padding:6px 2px 7px;font-size:12px;gap:2px}
+.nv .ic{height:28px}
+.fab{width:54px;height:54px;border-radius:16px;bottom:calc(72px + env(safe-area-inset-bottom))}
+.toasts{bottom:calc(72px + env(safe-area-inset-bottom));right:80px}
+.sheet label.f{margin:12px 0 4px}
+.sheet > p.lead{margin:0 0 8px;font-size:14px}
+.btn.wide{margin-top:14px}
+textarea{min-height:70px}
+.chips button{padding:4px 12px}
+.more-grid .nv{min-height:72px}
+
 /* Tablet o ventana mediana: riel lateral */
 @media (min-width:700px){
   .bottomnav{display:none}
@@ -255,8 +319,8 @@ dialog[open]{animation:up .2s ease-out}
     background:var(--panel);border-right:1px solid var(--line);padding:calc(16px + env(safe-area-inset-top)) 0 16px;z-index:6;overflow-y:auto}
   .side .nv.extra{display:none}
   .side .nv{width:80px}
-  .topbar{padding:14px 28px}
-  main{padding:24px 28px 120px}
+  .topbar{padding:12px 24px}
+  main{padding:16px 24px 110px}
   .fab{right:28px;bottom:28px}
   .toasts{left:auto;right:100px;bottom:32px;width:400px}
   dialog{margin:auto;border-radius:16px;max-width:540px}
@@ -275,12 +339,12 @@ dialog[open]{animation:up .2s ease-out}
 /* Ordenador: menú, lista y detalle */
 @media (min-width:1200px){
   body{padding-left:0;display:grid;grid-template-columns:252px minmax(0,1fr) 400px;align-items:start}
-  .side{position:sticky;top:0;height:100vh;width:auto;align-items:stretch;padding:20px 12px;gap:2px}
+  .side{position:sticky;top:0;height:100vh;width:auto;align-items:stretch;padding:16px 10px;gap:1px}
   .brand{display:block;padding:4px 12px 10px}
   .brand b{display:block;font-size:22px}
   .brand span{color:var(--ink2);font-size:13.5px}
-  .grp{display:block;font-size:13px;color:var(--ink2);font-weight:700;margin:14px 12px 4px}
-  .side .nv,.side .nv.extra{display:flex;width:auto;flex-direction:row;justify-content:flex-start;gap:12px;min-height:42px;padding:0 12px;border-radius:10px;font-size:15.5px}
+  .grp{display:block;font-size:12.5px;color:var(--ink2);font-weight:700;margin:12px 12px 2px}
+  .side .nv,.side .nv.extra{display:flex;width:auto;flex-direction:row;justify-content:flex-start;gap:11px;min-height:36px;padding:0 12px;border-radius:8px;font-size:15px}
   .side .nv .ic{width:auto;height:auto;background:none!important}
   .side .nv[aria-current="page"]{background:var(--sel);color:var(--ink)}
   .side .nv:hover:not([aria-current="page"]){background:#f1f4f7}
@@ -289,12 +353,12 @@ dialog[open]{animation:up .2s ease-out}
   .shortcuts{display:block;margin-top:auto;padding:12px;font-size:13px;color:var(--ink2);line-height:1.8}
   .shortcuts b{border:1px solid var(--field);border-radius:4px;padding:0 5px;color:var(--ink)}
   .stage{grid-column:2;min-width:0}
-  .topbar{padding:20px 32px 16px;border-bottom:0;background:var(--bg);min-height:0}
-  .topbar h1{font-size:28px}
-  main{padding:8px 32px 60px;max-width:860px;margin:0}
+  .topbar{padding:16px 32px 10px;border-bottom:0;background:var(--bg);min-height:0}
+  .topbar h1{font-size:24px}
+  main{padding:4px 32px 60px;max-width:860px;margin:0}
   .fab{display:none}
   .detail{display:block;grid-column:3;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--panel);border-left:1px solid var(--line)}
-  .detail .sheet{padding:28px 24px}
+  .detail .sheet{padding:20px 22px}
   .toasts{right:424px;bottom:24px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -814,10 +878,10 @@ function render(){
 
   /* Hoy */
   const notes = [];
-  if (open) notes.push(`<button class="note warn" type="button" data-go="recados"><span>${plural(open, 'recado por entregar', 'recados por entregar')}</span><u>Ver recados</u></button>`);
-  if (lateLoans) notes.push(`<button class="note err" type="button" data-go="prestamos"><span>${plural(lateLoans, 'préstamo sin devolver a tiempo', 'préstamos sin devolver a tiempo')}</span><u>Ver préstamos</u></button>`);
-  const pendingR = db.routines.filter(r => r.items.length && routineDone(r) < r.items.length);
-  if (pendingR.length) notes.push(`<button class="note warn" type="button" data-go="rutinas"><span>${pendingR.map(r => `${esc(r.name)}: ${routineDone(r)} de ${r.items.length}`).join(' · ')}</span><u>Ver rutinas</u></button>`);
+  if (open) notes.push(`<button class="spill warn" type="button" data-go="recados">${ic('msg')}<span>${plural(open, 'recado', 'recados')} por entregar</span></button>`);
+  if (lateLoans) notes.push(`<button class="spill err" type="button" data-go="prestamos">${ic('key')}<span>${plural(lateLoans, 'préstamo atrasado', 'préstamos atrasados')}</span></button>`);
+  const rTot = db.routines.reduce((a, r) => a + r.items.length, 0), rDone = db.routines.reduce((a, r) => a + routineDone(r), 0);
+  if (rTot && rDone < rTot) notes.push(`<button class="spill warn" type="button" data-go="rutinas">${ic('rutina')}<span>Rutinas <span class="num">${rDone}/${rTot}</span></span></button>`);
   $('#hoyNotes').innerHTML = notes.join('');
   let hoy = groupHTML('late', g.late) + groupHTML('today', g.today) + groupHTML('tomorrow', g.tomorrow) + groupHTML('sin', g.sin.filter(t => t.star), 'Importantes sin fecha');
   if (!hoy){
@@ -1033,7 +1097,7 @@ function navBtn(item, cls = ''){
 function subFor(t){
   const pend = db.tasks.filter(x => !x.done).length;
   switch (t){
-    case 'hoy': return fechaHoy();
+    case 'hoy': return new Intl.DateTimeFormat('es-ES', { weekday:'long', day:'numeric', month:'short' }).format(new Date()).replace(/^./, c => c.toUpperCase());
     case 'todas': return plural(pend, 'pendiente', 'pendientes');
     case 'rutinas': return 'Se vacían solas cada día';
     case 'recados': return plural(msgsOpen().length, 'por entregar', 'por entregar');
@@ -1448,7 +1512,7 @@ function renderLists(){
     ${n ? `<div class="summary">${summary}</div>` : ''}
     ${edit}
     <form class="add-row" data-addrow><input type="text" list="dlPeople" placeholder="Añade a una persona" aria-label="Añadir persona" maxlength="80"><button class="btn" type="submit">Añadir</button></form>
-    ${n ? `<div class="tools"><input type="search" id="listQ" placeholder="Busca en este listado" aria-label="Buscar en el listado" value="${esc(listQuery)}">
+    ${n ? `<div class="tools">${n > 8 || listQuery ? `<input type="search" id="listQ" placeholder="Busca en este listado" aria-label="Buscar en el listado" value="${esc(listQuery)}">` : ''}
       <div class="pills"><button class="pill" type="button" data-lf="all" aria-pressed="${listFilter === 'all'}">Todos</button><button class="pill" type="button" data-lf="missing" aria-pressed="${listFilter === 'missing'}">Les falta algo</button></div></div>` : ''}
     ${rows.length ? `<div class="list">${rows.map(rowHTML).join('')}</div>`
       : `<div class="empty"><p><b>${n ? (listFilter === 'missing' && !q ? 'Todo el mundo lo tiene todo.' : 'No hay nadie con «' + esc(listQuery.trim()) + '».') : 'Este listado está vacío.'}</b></p><small>${n ? '' : 'Escribe un nombre arriba para añadir a la primera persona.'}</small></div>`}`;
