@@ -156,6 +156,7 @@ dialog[open]{animation:up .2s ease-out}
 .sheet h2{font-size:19px;margin:0 0 14px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .two label.f{margin-top:14px}
+#evFields label.f{margin-top:14px}
 .switch{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:700;font-size:14.5px}
 .switch input{width:22px;height:22px;accent-color:var(--ink)}
 .actions{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px}
@@ -205,6 +206,43 @@ dialog[open]{animation:up .2s ease-out}
 .reply-text{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;color:var(--ink);background:#f7f9fb;border-radius:var(--rs);padding:10px 12px}
 .lang{display:flex;gap:8px;margin-bottom:14px}
 
+/* Subtareas */
+.subs .sub{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.sub label{flex:1;display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.sub input{width:20px;height:20px;accent-color:var(--ok-ink);flex:none}
+.sub.done span{text-decoration:line-through;color:var(--ink2)}
+.sub-add{display:flex;gap:8px;margin-top:8px}
+
+/* Listados */
+.list-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+.list-head h2{font-size:19px;margin:0}
+.summary{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;color:var(--ink2);margin:6px 0 14px}
+.summary b{color:var(--ink);font-size:18px}
+.lrow{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.lrow:first-child{border-top:0}
+.lname{border:0;background:none;text-align:left;padding:0;font-weight:700;overflow-wrap:anywhere}
+.lname small{display:block;font-weight:400;color:var(--ink2);font-size:13.5px}
+.lchecks{display:flex;flex-wrap:wrap;gap:6px}
+.tick{border:1px solid var(--field);background:#fff;border-radius:var(--rs);padding:6px 12px;font-size:14.5px;color:var(--ink2);min-height:38px;white-space:nowrap}
+.tick[aria-pressed="true"]{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok-ink);font-weight:700}
+.tick[aria-pressed="true"]::before{content:"✓ "}
+.add-row{display:flex;gap:8px;margin-bottom:14px}
+.chip-edit{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+
+/* Eventos */
+.evtag{display:inline-block;border-radius:99px;padding:0 9px;font-size:13.5px;font-weight:700;margin-right:8px;vertical-align:2px}
+.k-baja{background:var(--err-bg);color:var(--err-ink)}
+.k-alta{background:var(--ok-bg);color:var(--ok-ink)}
+.k-cambio{background:var(--blue-soft);color:var(--blue)}
+.k-otro{background:#e8ecf0;color:var(--ink2)}
+.plink{border:0;background:none;padding:0;font-weight:700;font-size:17px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--field);text-underline-offset:3px}
+.ev-line{font-size:15px;margin-top:4px;overflow-wrap:anywhere}
+.ev-line span{color:var(--ink2)}
+.ev-change{font-size:15px;margin-top:4px}
+.ev-change s{color:var(--ink2)}
+.person-head{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-bottom:14px}
+.person-head b{font-size:17px}
+
 /* Escritorio */
 @media (min-width:900px){
   body,body.with-add{padding-bottom:40px}
@@ -233,6 +271,8 @@ dialog[open]{animation:up .2s ease-out}
   .split .form-panel{position:sticky;top:150px}
   .split.list-first .form-panel{order:0}
   .jump{display:none}
+  .lrow{flex-direction:row;align-items:center;justify-content:space-between}
+  .lchecks{justify-content:flex-end}
   #v-ajustes:not([hidden]),#v-rutinas .routines{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
   #v-ajustes .panel,#v-rutinas .routine{margin:0}
 }
@@ -259,6 +299,8 @@ dialog[open]{animation:up .2s ease-out}
       <button role="tab" data-tab="rutinas" aria-selected="false">Rutinas<span class="count num" id="cRut"></span></button>
       <button role="tab" data-tab="recados" aria-selected="false">Recados<span class="count num" id="cRec"></span></button>
       <button role="tab" data-tab="prestamos" aria-selected="false">Préstamos<span class="count num" id="cPre"></span></button>
+      <button role="tab" data-tab="listados" aria-selected="false">Listados</button>
+      <button role="tab" data-tab="eventos" aria-selected="false">Eventos</button>
       <button role="tab" data-tab="respuestas" aria-selected="false">Respuestas</button>
       <button role="tab" data-tab="ajustes" aria-selected="false">Ajustes</button>
     </nav>
@@ -315,15 +357,15 @@ dialog[open]{animation:up .2s ease-out}
         <h2>Nuevo recado</h2>
         <p>Apunta quién ha llamado o ha pasado y para quién es.</p>
         <label class="f" for="recPara">Para</label>
-        <input type="text" id="recPara" list="dlPara" placeholder="Nombre de la persona" maxlength="60">
+        <input type="text" id="recPara" list="dlPeople" placeholder="Nombre de la persona" maxlength="60">
         <label class="f" for="recDe">De parte de</label>
-        <input type="text" id="recDe" placeholder="Quién llama o pregunta" maxlength="80">
+        <input type="text" id="recDe" list="dlPeople" placeholder="Quién llama o pregunta" maxlength="80">
         <label class="f" for="recTel">Teléfono</label>
         <input type="tel" id="recTel" placeholder="Para devolver la llamada" maxlength="30">
         <label class="f" for="recTxt">Mensaje</label>
         <textarea id="recTxt" placeholder="Qué quiere o qué hay que hacer" maxlength="600"></textarea>
         <button class="btn wide" type="submit">Guardar recado</button>
-        <datalist id="dlPara"></datalist>
+        
       </form>
       <div>
         <button class="btn wide jump" type="button" data-jump="#recPara">Nuevo recado</button>
@@ -342,7 +384,7 @@ dialog[open]{animation:up .2s ease-out}
         <label class="f" for="preQue">Qué</label>
         <input type="text" id="preQue" list="dlQue" placeholder="Por ejemplo: llave del aula 3" maxlength="80">
         <label class="f" for="preQuien">Quién se lo lleva</label>
-        <input type="text" id="preQuien" list="dlQuien" placeholder="Nombre" maxlength="60">
+        <input type="text" id="preQuien" list="dlPeople" placeholder="Nombre" maxlength="60">
         <label class="f">Lo tiene que devolver</label>
         <div class="chips" role="group" aria-label="Fecha de devolución" id="preWhen" style="margin-top:0">
           <button type="button" data-d="0" aria-pressed="true">Hoy</button>
@@ -351,11 +393,44 @@ dialog[open]{animation:up .2s ease-out}
           <button type="button" data-d="none" aria-pressed="false">Sin fecha</button>
         </div>
         <button class="btn wide" type="submit">Apuntar préstamo</button>
-        <datalist id="dlQue"></datalist><datalist id="dlQuien"></datalist>
+        <datalist id="dlQue"></datalist>
       </form>
       <div>
         <button class="btn wide jump" type="button" data-jump="#preQue">Nuevo préstamo</button>
         <div id="preList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTADOS -->
+  <section id="v-listados" hidden>
+    <div class="pills" id="listTabs" style="margin-bottom:14px"></div>
+    <div id="listView"></div>
+  </section>
+
+  <!-- EVENTOS -->
+  <section id="v-eventos" hidden>
+    <div class="split list-first">
+      <form class="panel form-panel" id="evForm" autocomplete="off">
+        <h2>Nuevo evento</h2>
+        <p>Apunta bajas, altas y cambios en las fichas para tener el historial de cada persona.</p>
+        <label class="f">Tipo</label>
+        <div class="chips" id="evTypes" role="group" aria-label="Tipo de evento" style="margin-top:0"></div>
+        <label class="f" for="evPerson">Persona</label>
+        <input type="text" id="evPerson" list="dlPeople" placeholder="Nombre" maxlength="80">
+        <div id="evFields"></div>
+        <label class="f" for="evNote">Nota</label>
+        <textarea id="evNote" placeholder="Opcional" maxlength="600" style="min-height:60px"></textarea>
+        <button class="btn wide" type="submit">Guardar evento</button>
+      </form>
+      <div>
+        <button class="btn wide jump" type="button" data-jump="#evPerson">Nuevo evento</button>
+        <div class="tools">
+          <input type="search" id="evQ" placeholder="Busca por persona o palabra" aria-label="Buscar eventos">
+          <div class="pills" id="evFilters"></div>
+        </div>
+        <div id="evPersonHead"></div>
+        <div id="evList"></div>
       </div>
     </div>
   </section>
@@ -398,8 +473,22 @@ dialog[open]{animation:up .2s ease-out}
       </form>
     </div>
     <div class="panel">
+      <h2>Nombres guardados</h2>
+      <p>Salen como sugerencia al escribir un nombre en Listados, Eventos, Recados y Préstamos. Quita los que estén mal escritos.</p>
+      <div class="tag-list" id="peopleList"></div>
+    </div>
+    <div class="panel">
+      <h2>Tipos de evento</h2>
+      <p>Los que añadas funcionan como «Otro»: qué ha pasado y motivo.</p>
+      <div class="tag-list" id="evTypeList"></div>
+      <form id="evTypeForm" style="display:flex;gap:8px">
+        <input type="text" id="evTypeInput" placeholder="Por ejemplo: Cambio de grupo" aria-label="Nuevo tipo de evento" maxlength="30">
+        <button class="btn sec" type="submit">Añadir</button>
+      </form>
+    </div>
+    <div class="panel">
       <h2>Copia de seguridad</h2>
-      <p>Todo se guarda solo en este dispositivo: lo del móvil y lo del ordenador va por separado. Descarga una copia de vez en cuando y siempre antes de cambiar de versión.</p>
+      <p>Todo se guarda solo en este dispositivo: lo del móvil y lo del ordenador va por separado. Descarga una copia de vez en cuando y siempre antes de cambiar de versión. La copia lleva nombres y datos de las fichas: guárdala en un sitio privado.</p>
       <div class="row-btns">
         <button class="btn" id="exportBtn" type="button">Descargar copia</button>
         <button class="btn sec" id="importBtn" type="button">Cargar copia</button>
@@ -425,6 +514,8 @@ dialog[open]{animation:up .2s ease-out}
 </div>
 
 <div class="toasts" id="toast" aria-live="polite"></div>
+<datalist id="dlPeople"></datalist>
+<datalist id="dlDatos"><option value="Teléfono"><option value="Correo"><option value="Dirección"><option value="Horario"><option value="Grupo"><option value="Forma de pago"><option value="Persona de contacto"></datalist>
 
 <!-- Editar tarea -->
 <dialog id="sheet">
@@ -450,12 +541,38 @@ dialog[open]{animation:up .2s ease-out}
     <select id="eTag"></select>
     <label class="f" for="eNotes">Notas</label>
     <textarea id="eNotes" placeholder="Detalles, teléfonos, a quién avisar…"></textarea>
+    <label class="f" for="eSubIn">Pasos</label>
+    <div class="subs" id="eSubs"></div>
+    <div class="sub-add">
+      <input type="text" id="eSubIn" placeholder="Añade un paso" maxlength="140">
+      <button class="btn sec" type="button" id="eSubAdd">Añadir</button>
+    </div>
     <label class="switch"><input type="checkbox" id="eStar"> Importante</label>
     <div class="actions">
       <button type="button" class="link" id="delBtn">Borrar tarea</button>
       <div class="r">
         <button type="button" class="btn sec" data-close>Cancelar</button>
         <button type="submit" class="btn">Guardar tarea</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Editar persona de un listado -->
+<dialog id="rowSheet">
+  <form class="sheet" id="rowForm" method="dialog">
+    <div class="grab"></div>
+    <h2 id="rowTitle">Editar</h2>
+    <label class="f" for="rwName">Nombre</label>
+    <input type="text" id="rwName" list="dlPeople" required maxlength="80">
+    <div id="rwAmountBox"><label class="f" for="rwAmount">Importe</label><input type="text" id="rwAmount" inputmode="decimal" placeholder="0,00 €"></div>
+    <label class="f" for="rwNote">Nota</label>
+    <textarea id="rwNote" maxlength="400" style="min-height:60px"></textarea>
+    <div class="actions">
+      <button type="button" class="link" id="rwDel">Quitar de la lista</button>
+      <div class="r">
+        <button type="button" class="btn sec" data-close>Cancelar</button>
+        <button type="submit" class="btn">Guardar</button>
       </div>
     </div>
   </form>
@@ -513,7 +630,16 @@ function defaults(){
         es: 'Hola, para inscribirte puedes pasar por recepción de [hora] a [hora] o escribirnos a [correo]. Necesitamos tu nombre, un teléfono y [datos].',
         ca: 'Hola, per inscriure\'t pots passar per recepció de [hora] a [hora] o escriure\'ns a [correu]. Necessitem el teu nom, un telèfon i [dades].' }
     ],
-    lang: 'es'
+    lang: 'es',
+    people: [],
+    lists: [],
+    events: [],
+    eventTypes: [
+      { id: 'baja', name: 'Baja', kind: 'baja' },
+      { id: 'cambio', name: 'Cambio de ficha', kind: 'cambio' },
+      { id: 'alta', name: 'Alta', kind: 'alta' },
+      { id: 'otro', name: 'Otro', kind: 'otro' }
+    ]
   };
 }
 function load(){
@@ -610,7 +736,8 @@ function sortTasks(a, b){
   return a.created - b.created;
 }
 function rowHTML(t){
-  const meta = [dueLabel(t), t.repeat ? `<span>↻ ${REPEAT[t.repeat]}</span>` : '', t.tag ? `<span class="tag">${esc(t.tag)}</span>` : '', t.notes ? '<span class="notes">Notas</span>' : ''].join('');
+  const subs = t.subs || [], sd = subs.filter(x => x.done).length;
+  const meta = [dueLabel(t), subs.length ? `<span>☑ ${sd} de ${subs.length}</span>` : '', t.repeat ? `<span>↻ ${REPEAT[t.repeat]}</span>` : '', t.tag ? `<span class="tag">${esc(t.tag)}</span>` : '', t.notes ? '<span class="notes">Notas</span>' : ''].join('');
   return `<div class="row${t.done ? ' done' : ''}" data-task="${t.id}">
     <button class="check" type="button" aria-label="${t.done ? 'Marcar como pendiente' : 'Marcar como hecha'}: ${esc(t.title)}"><i>${CHECK}</i></button>
     <button class="body" type="button"><span class="t">${esc(t.title)}</span><span class="meta">${meta}</span></button>
@@ -629,7 +756,9 @@ function grouped(list){
 
 /* ---------- Estado de la vista ---------- */
 let tab = 'hoy', filter = 'pend', query = '', recQuery = '', resQuery = '', editingId = null, editingReply = null, editingRoutine = null;
-let addWhen = null, addStar = false, preWhen = { d: 0 };
+let addWhen = null, addStar = false, preWhen = { d: 0 }, subDraft = [];
+let curList = null, editingList = false, listFilter = 'all', listQuery = '', editingRow = null;
+let evType = 'baja', evFilter = 'all', evQuery = '', evPersonF = '';
 
 const loansOut = () => db.loans.filter(l => !l.returned);
 const loanLate = l => !l.returned && l.due && l.due < today();
@@ -677,6 +806,9 @@ function render(){
   renderMessages();
   renderLoans();
   renderReplies();
+  renderLists();
+  renderEvents();
+  renderPeople();
   renderSettings();
 }
 
@@ -729,8 +861,6 @@ function renderRoutines(){
 }
 
 function renderMessages(){
-  const names = [...new Set(db.messages.map(m => m.para).filter(Boolean))];
-  $('#dlPara').innerHTML = names.map(n => `<option value="${esc(n)}">`).join('');
   const q = recQuery.trim().toLowerCase();
   const match = m => !q || [m.para, m.de, m.tel, m.text].join(' ').toLowerCase().includes(q);
   const open = db.messages.filter(m => !m.delivered && match(m)).sort((a,b) => b.created - a.created);
@@ -756,7 +886,6 @@ function renderMessages(){
 
 function renderLoans(){
   $('#dlQue').innerHTML = [...new Set(db.loans.map(l => l.que))].map(n => `<option value="${esc(n)}">`).join('');
-  $('#dlQuien').innerHTML = [...new Set(db.loans.map(l => l.quien))].map(n => `<option value="${esc(n)}">`).join('');
   const out = loansOut().sort((a,b) => (a.due || '9999').localeCompare(b.due || '9999') || a.out - b.out);
   const back = db.loans.filter(l => l.returned).sort((a,b) => b.returned - a.returned);
   const card = l => {
@@ -810,6 +939,7 @@ function renderSettings(){
   const closed = db.messages.filter(m => m.delivered).length + db.loans.filter(l => l.returned).length;
   $('#doneInfo').textContent = `Tienes ${plural(nd, 'tarea hecha', 'tareas hechas')} y ${plural(closed, 'recado o préstamo cerrado', 'recados y préstamos cerrados')}.`;
   $('#clearDone').disabled = !nd;
+  $('#evTypeList').innerHTML = db.eventTypes.map(t => `<span class="tag">${esc(t.name)}<button type="button" data-delevt="${t.id}" aria-label="Quitar tipo ${esc(t.name)}">×</button></span>`).join('');
   $('#clearOld').disabled = !closed;
   $('#eTag').innerHTML = '<option value="">Sin etiqueta</option>' + db.tags.map(t => `<option>${esc(t)}</option>`).join('');
 }
@@ -824,7 +954,7 @@ function toast(kind, text, undo){
 }
 
 /* ---------- Pestañas ---------- */
-const TABS = ['hoy','todas','rutinas','recados','prestamos','respuestas','ajustes'];
+const TABS = ['hoy','todas','rutinas','recados','prestamos','listados','eventos','respuestas','ajustes'];
 function go(t){
   tab = t;
   $$('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
@@ -870,12 +1000,14 @@ document.addEventListener('click', e => {
   const t = db.tasks.find(x => x.id === row.dataset.task); if (!t) return;
   if (e.target.closest('.check')){
     if (t.done){ t.done = false; t.doneAt = null; save(); toast('ok', 'Pendiente otra vez: ' + t.title); return; }
+    const left = (t.subs || []).filter(x => !x.done).length;
+    if (left && !confirm(`Quedan ${plural(left, 'paso', 'pasos')} sin hacer. ¿La marcas como hecha igualmente?`)) return;
     row.classList.add('done');
     setTimeout(() => {
       t.done = true; t.doneAt = Date.now();
       let next = null;
       if (t.repeat){
-        next = { ...t, id: uid(), due: nextDue(t), done:false, doneAt:null, created: Date.now() };
+        next = { ...t, id: uid(), due: nextDue(t), done:false, doneAt:null, created: Date.now(), subs: (t.subs || []).map(x => ({ id: uid(), text: x.text, done: false })) };
         db.tasks.push(next);
       }
       save();
@@ -893,6 +1025,8 @@ function openEdit(t){
   $('#eNotes').value = t.notes || ''; $('#eStar').checked = !!t.star; $('#eRepeat').value = t.repeat || '';
   if (t.tag && !db.tags.includes(t.tag)) $('#eTag').insertAdjacentHTML('beforeend', `<option>${esc(t.tag)}</option>`);
   $('#eTag').value = t.tag || '';
+  subDraft = (t.subs || []).map(x => ({ ...x }));
+  renderSubs(); $('#eSubIn').value = '';
   $('#sheet').showModal();
 }
 $$('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
@@ -905,7 +1039,7 @@ $('#editForm').onsubmit = e => {
   const repeat = $('#eRepeat').value;
   let due = $('#eDate').value || null;
   if (repeat && !due) due = today();
-  Object.assign(t, { title, due, time: due ? ($('#eTime').value || null) : null, notes: $('#eNotes').value.trim(), star: $('#eStar').checked, tag: $('#eTag').value, repeat, repDay: due ? parse(due).getDate() : null });
+  Object.assign(t, { title, due, time: due ? ($('#eTime').value || null) : null, notes: $('#eNotes').value.trim(), star: $('#eStar').checked, tag: $('#eTag').value, repeat, subs: subDraft, repDay: due ? parse(due).getDate() : null });
   $('#sheet').close(); save();
   toast('ok', 'Guardada: ' + title + (repeat ? ` (se repite ${REPEAT[repeat]})` : ''));
 };
@@ -965,10 +1099,10 @@ document.addEventListener('click', e => {
 /* ---------- Recados ---------- */
 $('#recForm').onsubmit = e => {
   e.preventDefault();
-  const para = $('#recPara').value.trim();
+  const para = person($('#recPara').value);
   if (!para){ toast('err', 'Escribe para quién es el recado.'); $('#recPara').focus(); return; }
   if (!$('#recTxt').value.trim() && !$('#recTel').value.trim() && !$('#recDe').value.trim()){ toast('err', 'Escribe el mensaje o al menos quién ha llamado.'); $('#recTxt').focus(); return; }
-  db.messages.push({ id: uid(), para, de: $('#recDe').value.trim(), tel: $('#recTel').value.trim(), text: $('#recTxt').value.trim(), created: Date.now(), delivered: null });
+  db.messages.push({ id: uid(), para, de: person($('#recDe').value), tel: $('#recTel').value.trim(), text: $('#recTxt').value.trim(), created: Date.now(), delivered: null });
   e.target.reset(); save(); toast('ok', 'Recado guardado para ' + para + '.');
 };
 $('#recQ').oninput = e => { recQuery = e.target.value; renderMessages(); };
@@ -997,7 +1131,7 @@ $('#preWhen').onclick = e => {
 $('#preDate').onchange = e => { if (e.target.value) setPreWhen('fecha', e.target.value); e.target.value = ''; };
 $('#preForm').onsubmit = e => {
   e.preventDefault();
-  const que = $('#preQue').value.trim(), quien = $('#preQuien').value.trim();
+  const que = $('#preQue').value.trim(), quien = person($('#preQuien').value);
   if (!que){ toast('err', 'Escribe qué se lleva.'); $('#preQue').focus(); return; }
   if (!quien){ toast('err', 'Escribe quién se lo lleva.'); $('#preQuien').focus(); return; }
   const due = preWhen.d === 'none' ? null : preWhen.d === 'fecha' ? preWhen.date : iso(addDays(new Date(), preWhen.d));
@@ -1061,6 +1195,257 @@ $('#rDel').onclick = () => {
   toast('warn', 'Respuesta borrada: ' + r.title, () => { db.replies.splice(i, 0, r); save(); });
 };
 
+/* ---------- Subtareas ---------- */
+function renderSubs(){
+  $('#eSubs').innerHTML = subDraft.map((x, i) => `<div class="sub${x.done ? ' done' : ''}">
+    <label><input type="checkbox" data-sub="${i}"${x.done ? ' checked' : ''}><span>${esc(x.text)}</span></label>
+    <button class="row-x" type="button" data-subx="${i}" aria-label="Quitar paso: ${esc(x.text)}" style="height:44px">×</button></div>`).join('');
+}
+function addSub(){
+  const v = $('#eSubIn').value.trim(); if (!v) return;
+  subDraft.push({ id: uid(), text: v, done: false }); $('#eSubIn').value = ''; renderSubs(); $('#eSubIn').focus();
+}
+$('#eSubAdd').onclick = addSub;
+$('#eSubIn').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); addSub(); } });
+$('#eSubs').addEventListener('change', e => { const i = e.target.dataset.sub; if (i !== undefined){ subDraft[i].done = e.target.checked; renderSubs(); } });
+$('#eSubs').addEventListener('click', e => { const b = e.target.closest('[data-subx]'); if (b){ subDraft.splice(Number(b.dataset.subx), 1); renderSubs(); } });
+
+/* ---------- Nombres ---------- */
+const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim().replace(/\s+/g, ' ');
+function person(name){
+  name = String(name || '').trim().replace(/\s+/g, ' ');
+  if (!name) return '';
+  const hit = db.people.find(p => fold(p) === fold(name));
+  if (hit) return hit;
+  db.people.push(name);
+  return name;
+}
+function renderPeople(){
+  const sorted = db.people.slice().sort((a, b) => a.localeCompare(b, 'es'));
+  $('#dlPeople').innerHTML = sorted.map(n => `<option value="${esc(n)}">`).join('');
+  $('#peopleList').innerHTML = sorted.length ? sorted.map(n => `<span class="tag">${esc(n)}<button type="button" data-delperson="${esc(n)}" aria-label="Quitar ${esc(n)} de las sugerencias">×</button></span>`).join('') : '<span class="help">Todavía no hay nombres. Se guardan solos al escribirlos.</span>';
+}
+$('#peopleList').onclick = e => {
+  const b = e.target.closest('[data-delperson]'); if (!b) return;
+  const n = b.dataset.delperson, i = db.people.indexOf(n);
+  db.people.splice(i, 1); save();
+  toast('ok', `Quitado de las sugerencias: ${n}.`, () => { db.people.splice(i, 0, n); save(); });
+};
+
+/* ---------- Listados ---------- */
+const money = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
+const toNum = v => { const n = parseFloat(String(v ?? '').replace(/[^\d,.-]/g, '').replace(',', '.')); return isNaN(n) ? null : n; };
+function renderLists(){
+  if (!db.lists.some(l => l.id === curList)) curList = db.lists[0] ? db.lists[0].id : null;
+  $('#listTabs').innerHTML = db.lists.map(l => `<button class="pill" type="button" data-list="${l.id}" aria-pressed="${l.id === curList}">${esc(l.name)}</button>`).join('')
+    + `<button class="pill" type="button" data-newlist>+ Nueva lista</button>`;
+  const l = db.lists.find(x => x.id === curList);
+  if (!l){
+    $('#listView').innerHTML = `<div class="empty"><p><b>No tienes listados.</b></p><small>Crea uno para llevar quién ha pagado, quién se ha apuntado o quién ha entregado algo.</small><div style="margin-top:12px"><button class="btn" type="button" data-newlist>Crear listado</button></div></div>`;
+    return;
+  }
+  const n = l.rows.length;
+  const missing = r => l.cols.some(c => !r.checks[c]);
+  const q = fold(listQuery);
+  const rows = l.rows.filter(r => (!q || fold(r.name + ' ' + (r.note || '')).includes(q)) && (listFilter === 'all' || missing(r)))
+    .sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  let summary = l.cols.map(c => `<span><b class="num">${l.rows.filter(r => r.checks[c]).length}</b> de ${n} · ${esc(c)}</span>`).join('');
+  if (l.amount && l.cols.length){
+    const total = l.rows.reduce((a, r) => a + (toNum(r.amount) || 0), 0);
+    const paid = l.rows.filter(r => r.checks[l.cols[0]]).reduce((a, r) => a + (toNum(r.amount) || 0), 0);
+    summary += `<span><b class="num">${money.format(paid)}</b> de ${money.format(total)} · cobrado</span>`;
+  }
+  const rowHTML = r => {
+    const sub = [l.amount && toNum(r.amount) !== null ? money.format(toNum(r.amount)) : '', r.note].filter(Boolean).map(esc).join(' · ');
+    return `<div class="lrow" data-lrow="${r.id}">
+      <button class="lname" type="button">${esc(r.name)}${sub ? `<small>${sub}</small>` : ''}</button>
+      <div class="lchecks">${l.cols.map(c => `<button class="tick" type="button" data-col="${esc(c)}" aria-pressed="${!!r.checks[c]}">${esc(c)}</button>`).join('')}</div>
+    </div>`;
+  };
+  const edit = editingList ? `<div class="panel" style="background:#f7f9fb">
+      <form data-lrename style="display:flex;gap:8px;margin-bottom:14px"><input type="text" value="${esc(l.name)}" aria-label="Nombre del listado" maxlength="40"><button class="btn sec" type="submit">Cambiar nombre</button></form>
+      <label class="f">Casillas de cada persona</label>
+      <div class="chip-edit tag-list">${l.cols.map(c => `<span class="tag">${esc(c)}<button type="button" data-delcol="${esc(c)}" aria-label="Quitar casilla ${esc(c)}">×</button></span>`).join('') || '<span class="help">Sin casillas.</span>'}</div>
+      <form data-addcol style="display:flex;gap:8px"><input type="text" placeholder="Por ejemplo: Autorización" aria-label="Nueva casilla" maxlength="24"><button class="btn sec" type="submit">Añadir</button></form>
+      <label class="switch"><input type="checkbox" data-amount${l.amount ? ' checked' : ''}> Importe por persona</label>
+      <p class="help">Con importe, la primera casilla cuenta como pagado para sumar lo cobrado.</p>
+      <div class="actions"><button class="link" type="button" data-dellist>Borrar listado</button><button class="btn small" type="button" data-editlist>Listo</button></div>
+    </div>` : '';
+  $('#listView').innerHTML = `<div class="list-head"><h2>${esc(l.name)}</h2><button class="link quiet" type="button" data-editlist>${editingList ? 'Cerrar edición' : 'Editar listado'}</button></div>
+    ${n ? `<div class="summary">${summary}</div>` : ''}
+    ${edit}
+    <form class="add-row" data-addrow><input type="text" list="dlPeople" placeholder="Añade a una persona" aria-label="Añadir persona" maxlength="80"><button class="btn" type="submit">Añadir</button></form>
+    ${n ? `<div class="tools"><input type="search" id="listQ" placeholder="Busca en este listado" aria-label="Buscar en el listado" value="${esc(listQuery)}">
+      <div class="pills"><button class="pill" type="button" data-lf="all" aria-pressed="${listFilter === 'all'}">Todos</button><button class="pill" type="button" data-lf="missing" aria-pressed="${listFilter === 'missing'}">Les falta algo</button></div></div>` : ''}
+    ${rows.length ? `<div class="list">${rows.map(rowHTML).join('')}</div>`
+      : `<div class="empty"><p><b>${n ? (listFilter === 'missing' && !q ? 'Todo el mundo lo tiene todo.' : 'No hay nadie con «' + esc(listQuery.trim()) + '».') : 'Este listado está vacío.'}</b></p><small>${n ? '' : 'Escribe un nombre arriba para añadir a la primera persona.'}</small></div>`}`;
+  const lq = $('#listQ');
+  if (lq) lq.oninput = e => { listQuery = e.target.value; const pos = e.target.selectionStart; renderLists(); const x = $('#listQ'); x.focus(); x.setSelectionRange(pos, pos); };
+}
+$('#v-listados').addEventListener('click', e => {
+  const tabB = e.target.closest('[data-list]');
+  if (tabB){ curList = tabB.dataset.list; editingList = false; listQuery = ''; listFilter = 'all'; renderLists(); return; }
+  if (e.target.closest('[data-newlist]')){
+    const l = { id: uid(), name: 'Nuevo listado', cols: ['Pagado'], amount: false, rows: [] };
+    db.lists.push(l); curList = l.id; editingList = true; save();
+    const i = $('[data-lrename] input'); i.focus(); i.select(); return;
+  }
+  const l = db.lists.find(x => x.id === curList); if (!l) return;
+  const lf = e.target.closest('[data-lf]'); if (lf){ listFilter = lf.dataset.lf; renderLists(); return; }
+  if (e.target.closest('[data-editlist]')){ editingList = !editingList; renderLists(); return; }
+  const dc = e.target.closest('[data-delcol]');
+  if (dc){ const c = dc.dataset.delcol, i = l.cols.indexOf(c); l.cols.splice(i, 1); save(); toast('warn', `Casilla quitada: ${c}.`, () => { l.cols.splice(i, 0, c); save(); }); return; }
+  if (e.target.closest('[data-dellist]')){
+    const i = db.lists.indexOf(l); db.lists.splice(i, 1); editingList = false; save();
+    toast('warn', `Listado borrado: ${l.name}.`, () => { db.lists.splice(i, 0, l); curList = l.id; save(); }); return;
+  }
+  const row = e.target.closest('[data-lrow]'); if (!row) return;
+  const r = l.rows.find(x => x.id === row.dataset.lrow); if (!r) return;
+  const tick = e.target.closest('[data-col]');
+  if (tick){ const c = tick.dataset.col; r.checks[c] = !r.checks[c]; if (!r.checks[c]) delete r.checks[c]; save(); return; }
+  if (e.target.closest('.lname')){
+    editingRow = r.id;
+    $('#rowTitle').textContent = r.name; $('#rwName').value = r.name; $('#rwNote').value = r.note || '';
+    $('#rwAmountBox').hidden = !l.amount; $('#rwAmount').value = r.amount || '';
+    $('#rowSheet').showModal();
+  }
+});
+$('#v-listados').addEventListener('change', e => {
+  if (!e.target.matches('[data-amount]')) return;
+  const l = db.lists.find(x => x.id === curList); if (l){ l.amount = e.target.checked; save(); }
+});
+$('#v-listados').addEventListener('submit', e => {
+  e.preventDefault();
+  const l = db.lists.find(x => x.id === curList); if (!l) return;
+  const input = e.target.querySelector('input'), v = input.value.trim();
+  if (!v) return;
+  if (e.target.matches('[data-addrow]')){
+    const name = person(v);
+    if (l.rows.some(r => fold(r.name) === fold(name))){ toast('warn', `${name} ya está en este listado.`); return; }
+    l.rows.push({ id: uid(), name, checks: {}, amount: '', note: '' }); save();
+    toast('ok', `Añadido: ${name}.`);
+    $('[data-addrow] input').focus();
+  } else if (e.target.matches('[data-addcol]')){
+    if (l.cols.some(c => fold(c) === fold(v))){ toast('warn', `Ya hay una casilla «${v}».`); return; }
+    l.cols.push(v); save(); $('[data-addcol] input').focus();
+  } else if (e.target.matches('[data-lrename]')){
+    l.name = v; save(); toast('ok', `Nombre cambiado: ${v}.`);
+  }
+});
+$('#rowForm').onsubmit = e => {
+  e.preventDefault();
+  const l = db.lists.find(x => x.id === curList), r = l && l.rows.find(x => x.id === editingRow); if (!r) return;
+  const name = person($('#rwName').value); if (!name){ $('#rwName').focus(); return; }
+  if (l.amount && $('#rwAmount').value.trim() && toNum($('#rwAmount').value) === null){ toast('err', 'Escribe el importe con números, por ejemplo 25 o 12,50.'); $('#rwAmount').focus(); return; }
+  Object.assign(r, { name, note: $('#rwNote').value.trim(), amount: $('#rwAmount').value.trim() });
+  $('#rowSheet').close(); save(); toast('ok', `Guardado: ${name}.`);
+};
+$('#rwDel').onclick = () => {
+  const l = db.lists.find(x => x.id === curList); if (!l) return;
+  const i = l.rows.findIndex(x => x.id === editingRow); if (i < 0) return;
+  const [r] = l.rows.splice(i, 1); $('#rowSheet').close(); save();
+  toast('warn', `Quitado de la lista: ${r.name}.`, () => { l.rows.splice(i, 0, r); save(); });
+};
+
+/* ---------- Eventos ---------- */
+const evTypeOf = id => db.eventTypes.find(t => t.id === id);
+function renderEvTypes(){
+  if (!evTypeOf(evType)) evType = db.eventTypes[0] ? db.eventTypes[0].id : null;
+  $('#evTypes').innerHTML = db.eventTypes.map(t => `<button type="button" data-evt="${t.id}" aria-pressed="${t.id === evType}">${esc(t.name)}</button>`).join('');
+}
+function renderEvFields(){
+  const t = evTypeOf(evType); const k = t ? t.kind : 'otro';
+  const f = (id, label, input) => `<label class="f" for="${id}">${label}</label>${input}`;
+  const txt = (id, ph, extra = '') => `<input type="text" id="${id}" placeholder="${ph}" maxlength="200" ${extra}>`;
+  let h = '';
+  if (k === 'baja') h = `<div class="two"><div>${f('evDesde', 'Desde', `<input type="date" id="evDesde" value="${today()}">`)}</div><div></div></div>` + f('evMotivo', 'Motivo', txt('evMotivo', 'Por qué se da de baja'));
+  else if (k === 'alta') h = `<div class="two"><div>${f('evDesde', 'Desde', `<input type="date" id="evDesde" value="${today()}">`)}</div><div></div></div>` + f('evGrupo', 'Grupo o curso', txt('evGrupo', 'Opcional'));
+  else if (k === 'cambio') h = f('evDato', 'Qué dato cambia', txt('evDato', 'Teléfono, correo, horario…', 'list="dlDatos"'))
+    + `<div class="two"><div>${f('evAntes', 'Antes', txt('evAntes', 'Lo que había'))}</div><div>${f('evDespues', 'Ahora', txt('evDespues', 'Lo nuevo'))}</div></div>`
+    + f('evMotivo', 'Motivo', txt('evMotivo', 'Opcional'));
+  else h = f('evQue', 'Qué ha pasado', '<textarea id="evQue" maxlength="600" style="min-height:70px" placeholder="Por ejemplo: le he quitado el acceso a la sala"></textarea>') + f('evMotivo', 'Motivo', txt('evMotivo', 'Opcional'));
+  $('#evFields').innerHTML = h;
+}
+$('#evTypes').onclick = e => { const b = e.target.closest('[data-evt]'); if (!b) return; evType = b.dataset.evt; renderEvTypes(); renderEvFields(); };
+const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+$('#evForm').onsubmit = e => {
+  e.preventDefault();
+  const t = evTypeOf(evType); if (!t) return;
+  if (!val('evPerson')){ toast('err', 'Escribe a quién se refiere el evento.'); $('#evPerson').focus(); return; }
+  const f = {};
+  ['evDesde','evMotivo','evGrupo','evDato','evAntes','evDespues','evQue'].forEach(id => { const v = val(id); if (v) f[id.slice(2).toLowerCase()] = v; });
+  if (t.kind === 'cambio' && !f.dato){ toast('err', 'Escribe qué dato cambia.'); $('#evDato').focus(); return; }
+  if (t.kind === 'cambio' && !f.despues){ toast('err', 'Escribe el dato nuevo en «Ahora».'); $('#evDespues').focus(); return; }
+  if (t.kind === 'otro' && !f.que){ toast('err', 'Escribe qué ha pasado.'); $('#evQue').focus(); return; }
+  const p = person(val('evPerson'));
+  db.events.push({ id: uid(), typeId: t.id, typeName: t.name, kind: t.kind, person: p, at: Date.now(), f, note: val('evNote') });
+  $('#evPerson').value = ''; $('#evNote').value = ''; renderEvFields(); save();
+  toast('ok', `Guardado: ${t.name} de ${p}.`);
+};
+function evDetails(ev){
+  const f = ev.f || {}, line = (l, v) => v ? `<div class="ev-line"><span>${l}:</span> ${esc(v)}</div>` : '';
+  let h = '';
+  if (ev.kind === 'cambio') h += `<div class="ev-change">${esc(f.dato || 'Dato')}: ${f.antes ? `<s>${esc(f.antes)}</s> → ` : ''}<b>${esc(f.despues || '')}</b></div>`;
+  if (f.desde) h += line('Desde', fmtDay.format(parse(f.desde)));
+  h += line('Grupo', f.grupo);
+  if (f.que) h += `<p class="text">${esc(f.que)}</p>`;
+  h += line('Motivo', f.motivo) + line('Nota', ev.note);
+  return h;
+}
+function renderEvents(){
+  renderEvTypes();
+  if (!$('#evFields').innerHTML) renderEvFields();
+  const used = db.eventTypes.filter(t => db.events.some(e => e.typeId === t.id));
+  if (evFilter !== 'all' && !used.some(t => t.id === evFilter)) evFilter = 'all';
+  $('#evFilters').innerHTML = db.events.length ? [['all', 'Todos'], ...used.map(t => [t.id, t.name])].map(([k, l]) => `<button class="pill" type="button" data-evf="${esc(k)}" aria-pressed="${k === evFilter}">${esc(l)}</button>`).join('') : '';
+  const q = fold(evQuery);
+  const list = db.events.filter(ev => (evFilter === 'all' || ev.typeId === evFilter)
+      && (!evPersonF || fold(ev.person) === fold(evPersonF))
+      && (!q || fold([ev.person, ev.typeName, ev.note, ...Object.values(ev.f || {})].join(' ')).includes(q)))
+    .sort((a, b) => b.at - a.at);
+  $('#evPersonHead').innerHTML = evPersonF ? `<div class="person-head"><span>Historial de <b>${esc(evPersonF)}</b> · ${plural(list.length, 'evento', 'eventos')}</span><button class="link quiet" type="button" data-evall>Ver todos</button></div>` : '';
+  if (!list.length){
+    $('#evList').innerHTML = `<div class="empty"><p><b>${db.events.length ? 'No hay eventos con ese filtro.' : 'Todavía no hay eventos.'}</b></p><small>${db.events.length ? 'Prueba con otra palabra o toca «Todos».' : 'Cuando alguien se dé de baja o cambie un dato de su ficha, apúntalo en «Nuevo evento».'}</small></div>`;
+    return;
+  }
+  let html = '', lastDay = '';
+  list.forEach(ev => {
+    const d = new Date(ev.at), day = iso(d);
+    if (day !== lastDay){
+      const w = dayWord(day); html += `${lastDay ? '' : ''}<h2 class="sec-title" style="margin-top:${lastDay ? 18 : 0}px">${w.charAt(0).toUpperCase() + w.slice(1)}</h2>`; lastDay = day;
+    }
+    html += `<div class="card" data-ev="${ev.id}">
+      <div class="card-head"><span><span class="evtag k-${ev.kind}">${esc(ev.typeName)}</span><button class="plink" type="button" data-person="${esc(ev.person)}">${esc(ev.person)}</button></span><span class="when-txt num">${pad(d.getHours())}:${pad(d.getMinutes())}</span></div>
+      ${evDetails(ev)}
+      <div class="card-actions"><button class="link quiet" type="button" data-del>Borrar</button></div>
+    </div>`;
+  });
+  $('#evList').innerHTML = html;
+}
+$('#evQ').oninput = e => { evQuery = e.target.value; renderEvents(); };
+$('#v-eventos').addEventListener('click', e => {
+  const fb = e.target.closest('[data-evf]'); if (fb){ evFilter = fb.dataset.evf; renderEvents(); return; }
+  if (e.target.closest('[data-evall]')){ evPersonF = ''; renderEvents(); return; }
+  const pb = e.target.closest('[data-person]'); if (pb){ evPersonF = pb.dataset.person; renderEvents(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  const c = e.target.closest('[data-ev]');
+  if (c && e.target.closest('[data-del]')){
+    const i = db.events.findIndex(x => x.id === c.dataset.ev); const [ev] = db.events.splice(i, 1); save();
+    toast('warn', 'Evento borrado.', () => { db.events.splice(i, 0, ev); save(); });
+  }
+});
+$('#evTypeForm').onsubmit = e => {
+  e.preventDefault();
+  const v = $('#evTypeInput').value.trim(); if (!v) return;
+  if (db.eventTypes.some(t => fold(t.name) === fold(v))){ toast('warn', `Ya existe el tipo «${v}».`); return; }
+  db.eventTypes.push({ id: uid(), name: v, kind: 'otro' }); $('#evTypeInput').value = ''; save(); toast('ok', `Tipo añadido: ${v}.`);
+};
+$('#evTypeList').onclick = e => {
+  const b = e.target.closest('[data-delevt]'); if (!b) return;
+  if (db.eventTypes.length === 1){ toast('err', 'Tiene que quedar al menos un tipo.'); return; }
+  const i = db.eventTypes.findIndex(t => t.id === b.dataset.delevt); const [t] = db.eventTypes.splice(i, 1); save();
+  toast('ok', `Tipo quitado: ${t.name}. Los eventos ya guardados no cambian.`, () => { db.eventTypes.splice(i, 0, t); save(); });
+};
+
 /* ---------- Ajustes ---------- */
 $('#tagForm').onsubmit = e => {
   e.preventDefault();
@@ -1086,7 +1471,7 @@ $('#clearOld').onclick = () => {
   toast('warn', `Borrados ${n} recados y préstamos cerrados.`, () => { db.messages = m; db.loans = l; save(); });
 };
 $('#exportBtn').onclick = () => {
-  const blob = new Blob([JSON.stringify({ app:'tareas', version:3, exported:new Date().toISOString(), ...db }, null, 2)], { type:'application/json' });
+  const blob = new Blob([JSON.stringify({ app:'tareas', version:4, exported:new Date().toISOString(), ...db }, null, 2)], { type:'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = `tareas-copia-${today()}.json`;
   document.body.appendChild(a); a.click(); a.remove();
@@ -1128,6 +1513,10 @@ document.addEventListener('visibilitychange', () => {
 });
 setInterval(() => { if (!document.querySelector('dialog[open]') && !document.activeElement.closest('form')) render(); }, 60000);
 
+if (!db.people.length){
+  [...db.messages.flatMap(m => [m.para, m.de]), ...db.loans.map(l => l.quien)].forEach(n => n && person(n));
+  if (db.people.length) localStorage.setItem(KEY, JSON.stringify(db));
+}
 render();
 </script>
 </body>
