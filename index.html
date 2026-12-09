@@ -25,15 +25,18 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif;
-  padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+  padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+body.with-add{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
+a{color:var(--blue)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .num{font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 
 /* Cabecera */
-header{background:var(--panel);border-bottom:1px solid var(--line);padding:calc(14px + env(safe-area-inset-top)) 16px 0;position:sticky;top:0;z-index:5}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:calc(14px + env(safe-area-inset-top)) 0 0;position:sticky;top:0;z-index:5}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 h1{font-size:26px;margin:0;line-height:1.1}
 .today-date{color:var(--ink2);font-size:13.5px;margin-top:2px}
@@ -48,18 +51,23 @@ h1{font-size:26px;margin:0;line-height:1.1}
 .ticket.late.on{--c:#fff;--s:var(--err-ink)}
 .ticket.now{--c:var(--warn-ink);--s:var(--warn-bg)}
 .ticket.now.on{--c:var(--ink);--s:var(--sel)}
-nav{display:flex;gap:22px;margin-top:10px}
-nav button{background:none;border:0;padding:10px 2px 11px;color:var(--ink2);font-weight:700;border-bottom:3px solid transparent}
+nav{display:flex;gap:20px;margin-top:10px;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;background:none;border:0;padding:10px 2px 11px;color:var(--ink2);font-weight:700;border-bottom:3px solid transparent;white-space:nowrap}
 nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+nav .count{display:inline-block;min-width:20px;padding:0 6px;margin-left:5px;border-radius:99px;background:var(--blue-soft);color:var(--blue);font-size:13px;line-height:20px;text-align:center}
+nav .count.late{background:var(--err-ink);color:#fff}
+nav .count:empty{display:none}
 
-main{max-width:640px;margin:0 auto;padding:16px 12px}
+.layout{max-width:1100px;margin:0 auto;padding:16px 12px}
+main{min-width:0}
 
 /* Grupos y filas */
 .group{margin-bottom:18px}
-.group h2{font-size:15px;margin:0 4px 6px;display:flex;align-items:center;gap:8px;color:var(--ink2)}
-.group h2 .n{font-weight:400}
-.group.late h2{color:var(--err-ink)}
-.group.today h2{color:var(--warn-ink)}
+.group > h2,.sec-title{font-size:15px;margin:0 4px 6px;display:flex;align-items:center;gap:8px;color:var(--ink2)}
+.group h2 .n,.sec-title .n{font-weight:400}
+.group.late > h2{color:var(--err-ink)}
+.group.today > h2{color:var(--warn-ink)}
 .list{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .group.late .list{border-color:#e9b9ab}
 .row{display:flex;align-items:flex-start;gap:4px;border-top:1px solid var(--line);min-height:56px}
@@ -70,6 +78,7 @@ main{max-width:640px;margin:0 auto;padding:16px 12px}
 .row.done .check i,.check:active i{background:var(--ok-ink);border-color:var(--ok-ink)}
 .row.done .check i svg{opacity:1}
 .body{flex:1;min-width:0;border:0;background:none;text-align:left;padding:15px 14px 13px 0}
+div.body{cursor:default}
 .t{display:block;overflow-wrap:anywhere}
 .row.done .t{text-decoration:line-through;color:var(--ink2)}
 .meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13.5px;color:var(--ink2);margin-top:2px}
@@ -78,87 +87,141 @@ main{max-width:640px;margin:0 auto;padding:16px 12px}
 .meta .notes::before{content:"";display:inline-block;width:12px;height:9px;margin-right:4px;border-top:2px solid currentColor;border-bottom:2px solid currentColor;vertical-align:0}
 .tag{background:var(--blue-soft);color:var(--blue);border-radius:99px;padding:0 8px}
 .star{flex:none;color:var(--sel-line);padding:16px 14px 0 0;font-size:18px;line-height:1}
+.row-x{flex:none;border:0;background:none;color:var(--ink2);width:44px;height:56px;font-size:20px}
 
 .empty{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;text-align:center}
 .empty p{margin:0 0 4px}
 .empty small{color:var(--ink2);font-size:13.5px}
 
+/* Avisos en Hoy */
+.notes-today{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.note{border-radius:var(--rs);padding:10px 14px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;text-align:left;width:100%}
+.note.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.note.err{background:var(--err-bg);color:var(--err-ink)}
+.note.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.note u{font-weight:700;white-space:nowrap}
+
 /* Listado */
 .tools{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
 .pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-.pill{flex:none;border:1px solid var(--field);background:var(--panel);border-radius:99px;padding:6px 14px;font-size:14.5px}
+.pill{flex:none;border:1px solid var(--field);background:var(--panel);border-radius:99px;padding:6px 14px;font-size:14.5px;white-space:nowrap}
 .pill[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 details.done-box summary{cursor:pointer;font-weight:700;color:var(--ink2);margin:0 4px 6px;font-size:15px}
 
 /* Campos y botones */
-input[type=text],input[type=search],input[type=date],input[type=time],select,textarea{
+input[type=text],input[type=search],input[type=date],input[type=time],input[type=tel],select,textarea{
   width:100%;border:1px solid var(--field);border-radius:var(--rs);padding:11px 12px;background:#fff;min-height:46px}
 textarea{min-height:80px;resize:vertical}
 label.f{display:block;font-weight:700;font-size:14.5px;margin:14px 0 6px}
+label.f:first-of-type{margin-top:0}
 .help{color:var(--ink2);font-size:13.5px;margin:6px 0 0}
 .btn{white-space:nowrap;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:var(--rs);padding:11px 18px;font-weight:700;min-height:46px}
 .btn.sec{background:#fff;color:var(--ink);border-color:var(--field)}
+.btn.small{min-height:38px;padding:6px 14px;font-size:14.5px}
+.btn.wide{width:100%;margin-top:16px}
 .link{white-space:nowrap;background:none;border:0;color:var(--err-ink);text-decoration:underline;padding:10px 0}
+.link.quiet{color:var(--ink2)}
+.chips{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;flex-wrap:wrap}
+.chips button{flex:none;white-space:nowrap;border:1px solid var(--field);background:#fff;border-radius:99px;padding:5px 12px;font-size:14px}
+.chips button[aria-pressed="true"]{background:var(--sel);border-color:var(--sel-line);font-weight:700}
+.sr-date{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0;pointer-events:none}
 
-/* Barra para añadir */
+/* Barra para añadir tareas */
 .add{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--panel);border-top:1px solid var(--line);
   padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
 .add form{max-width:640px;margin:0 auto}
 .add .line{display:flex;gap:8px}
 .add .line input{flex:1}
-.when{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
-.when button{flex:none;white-space:nowrap;border:1px solid var(--field);background:#fff;border-radius:99px;padding:5px 12px;font-size:14px}
-.when button[aria-pressed="true"]{background:var(--sel);border-color:var(--sel-line);font-weight:700}
-.sr-date{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0;pointer-events:none}
+.add .chips{flex-wrap:nowrap}
+.add-title{display:none}
+.kbd{display:none}
 
-.msg{max-width:640px;margin:0 auto 8px;border-radius:var(--rs);padding:9px 12px;font-size:14.5px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+/* Mensajes */
+.toasts{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:7;pointer-events:none}
+body.with-add .toasts{bottom:calc(122px + env(safe-area-inset-bottom))}
+.msg{pointer-events:auto;max-width:640px;margin:0 auto;border-radius:var(--rs);padding:9px 12px;font-size:14.5px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .msg.ok{background:var(--ok-bg);color:var(--ok-ink);border:1px solid var(--ok-line)}
-.msg.err{background:var(--err-bg);color:var(--err-ink)}
-.msg.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.msg.err{background:var(--err-bg);color:var(--err-ink);border:1px solid #e9b9ab}
+.msg.warn{background:var(--warn-bg);color:var(--warn-ink);border:1px solid #ecd58a}
 .msg button{background:none;border:0;font-weight:700;text-decoration:underline;color:inherit;padding:4px}
+.inline-msg{margin-top:12px}
 
-/* Hoja de edición */
+/* Hojas de edición */
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;border-radius:16px 16px 0 0;background:var(--panel);color:var(--ink);max-height:92vh}
 dialog::backdrop{background:rgba(27,39,51,.45)}
 dialog[open]{animation:up .2s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
 .sheet{padding:8px 20px calc(20px + env(safe-area-inset-bottom))}
 .grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
-.sheet h2{font-size:19px;margin:0}
+.sheet h2{font-size:19px;margin:0 0 14px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two label.f{margin-top:14px}
 .switch{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:700;font-size:14.5px}
 .switch input{width:22px;height:22px;accent-color:var(--ink)}
 .actions{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px}
 .actions .r{display:flex;gap:8px}
 
-/* Ajustes */
+/* Paneles */
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:14px}
-.panel h2{font-size:19px;margin:0 0 4px}
-.panel p{margin:0 0 12px;color:var(--ink2);font-size:14.5px}
+.panel > h2{font-size:19px;margin:0 0 4px}
+.panel > p{margin:0 0 12px;color:var(--ink2);font-size:14.5px}
 .tag-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .tag-list .tag{display:inline-flex;align-items:center;gap:4px;padding:4px 4px 4px 12px;font-size:14.5px}
 .tag-list .tag button{border:0;background:none;color:var(--blue);width:28px;height:28px;border-radius:50%;font-size:18px;line-height:1}
 .row-btns{display:flex;flex-wrap:wrap;gap:8px}
 
-.add-title{display:none}
-.wrap{max-width:1100px;margin:0 auto}
-.kbd{display:none}
+/* Secciones con formulario + lista */
+.split{display:flex;flex-direction:column;gap:18px}
+.split .form-panel{margin:0}
+.split.list-first .form-panel{order:2}
+.jump{margin:0 0 16px}
 
-/* Escritorio: formulario a la izquierda, lista a la derecha */
+/* Rutinas */
+.routine{padding:0;overflow:hidden}
+.routine-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px 12px}
+.routine-head h2{font-size:19px;margin:0}
+.progress{font-size:14.5px;color:var(--ink2);white-space:nowrap}
+.routine.complete .progress{color:var(--ok-ink);font-weight:700}
+.bar{height:6px;background:#e5eaef;margin:0 20px 6px;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok-ink);transition:width .2s}
+.routine .list{border:0;border-top:1px solid var(--line);border-radius:0}
+.routine-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.routine-edit{padding:14px 20px 18px;border-top:1px solid var(--line);background:#f7f9fb}
+.routine-edit form{display:flex;gap:8px;margin-bottom:10px}
+
+/* Recados, préstamos, respuestas */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px}
+.card.late{border-color:#e9b9ab}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card-head b{font-size:17px}
+.when-txt{font-size:13.5px;color:var(--ink2)}
+.card .text{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.card .from{font-size:14.5px;color:var(--ink2);margin-top:4px}
+.card .late-txt{color:var(--err-ink);font-weight:700;font-size:14.5px;margin-top:4px}
+.card-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.card-actions .r{display:flex;gap:8px;flex-wrap:wrap}
+.card.done{background:#f7f9fb}
+.card.done .card-head b{color:var(--ink2)}
+.reply-text{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;color:var(--ink);background:#f7f9fb;border-radius:var(--rs);padding:10px 12px}
+.lang{display:flex;gap:8px;margin-bottom:14px}
+
+/* Escritorio */
 @media (min-width:900px){
-  body{padding-bottom:40px}
-  header{padding:18px 0 0}
+  body,body.with-add{padding-bottom:40px}
   .wrap{padding:0 32px}
-  .layout{max-width:1100px;margin:0 auto;padding:24px 32px;display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px;align-items:start}
-  main{max-width:none;margin:0;padding:0}
-  .add{position:sticky;top:150px;left:auto;right:auto;bottom:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column-reverse}
+  nav{margin-right:0;padding-right:0}
+  .layout{padding:24px 32px}
+  body.with-add .layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px;align-items:start}
+  .add{position:sticky;top:150px;left:auto;right:auto;bottom:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+  .add form{max-width:none}
   .add-title{display:block;font-size:19px;margin:0 0 12px}
   .add .line{flex-direction:column}
-  .when{flex-wrap:wrap;overflow:visible}
-  .add #toast .msg{margin:14px 0 0}
+  .add .chips{flex-wrap:wrap}
   .kbd{display:block;color:var(--ink2);font-size:13.5px;margin:12px 0 0}
   .kbd b{border:1px solid var(--field);border-radius:4px;padding:0 5px;font-weight:700}
+  .toasts,body.with-add .toasts{left:auto;right:32px;bottom:24px;width:420px}
   .row:hover .body .t{text-decoration:underline;text-decoration-color:var(--field)}
+  div.body:hover .t,.row.done:hover .body .t{text-decoration:none}
   .row.done:hover .body .t{text-decoration:line-through}
   .check:hover i{border-color:var(--ok-ink)}
   .tools{flex-direction:row;align-items:center}
@@ -166,47 +229,51 @@ dialog[open]{animation:up .2s ease-out}
   dialog{margin:auto;border-radius:16px;max-width:520px}
   .grab{display:none}
   .sheet{padding:24px}
-  body.tab-ajustes .layout{grid-template-columns:1fr}
-  body.tab-ajustes .add{display:none}
-  #v-ajustes:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
-  #v-ajustes .panel{margin:0}
+  .split{display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px;align-items:start}
+  .split .form-panel{position:sticky;top:150px}
+  .split.list-first .form-panel{order:0}
+  .jump{display:none}
+  #v-ajustes:not([hidden]),#v-rutinas .routines{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  #v-ajustes .panel,#v-rutinas .routine{margin:0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="with-add">
 
 <header>
   <div class="wrap">
-  <div class="top">
-    <div>
-      <h1>Tareas</h1>
-      <div class="today-date" id="todayDate"></div>
+    <div class="top">
+      <div>
+        <h1>Tareas</h1>
+        <div class="today-date" id="todayDate"></div>
+      </div>
+      <div class="tickets">
+        <button class="ticket late" id="tkLate" type="button"><b class="num" id="nLate">0</b><span>Atrasadas</span></button>
+        <button class="ticket now" id="tkToday" type="button"><b class="num" id="nToday">0</b><span>Para hoy</span></button>
+      </div>
     </div>
-    <div class="tickets">
-      <button class="ticket late" id="tkLate" type="button"><b class="num" id="nLate">0</b><span>Atrasadas</span></button>
-      <button class="ticket now" id="tkToday" type="button"><b class="num" id="nToday">0</b><span>Para hoy</span></button>
-    </div>
-  </div>
-  <nav role="tablist">
-    <button role="tab" data-tab="hoy" aria-selected="true">Hoy</button>
-    <button role="tab" data-tab="todas" aria-selected="false">Todas</button>
-    <button role="tab" data-tab="ajustes" aria-selected="false">Ajustes</button>
-  </nav>
+    <nav role="tablist">
+      <button role="tab" data-tab="hoy" aria-selected="true">Hoy</button>
+      <button role="tab" data-tab="todas" aria-selected="false">Todas</button>
+      <button role="tab" data-tab="rutinas" aria-selected="false">Rutinas<span class="count num" id="cRut"></span></button>
+      <button role="tab" data-tab="recados" aria-selected="false">Recados<span class="count num" id="cRec"></span></button>
+      <button role="tab" data-tab="prestamos" aria-selected="false">Préstamos<span class="count num" id="cPre"></span></button>
+      <button role="tab" data-tab="respuestas" aria-selected="false">Respuestas</button>
+      <button role="tab" data-tab="ajustes" aria-selected="false">Ajustes</button>
+    </nav>
   </div>
 </header>
 
 <div class="layout">
-
 <aside class="add" aria-label="Nueva tarea">
-  <div id="toast"></div>
   <form id="addForm" autocomplete="off">
     <h2 class="add-title">Nueva tarea</h2>
     <div class="line">
       <input type="text" id="addInput" placeholder="Escribe una tarea" aria-label="Nueva tarea" maxlength="200">
       <button class="btn" type="submit">Añadir</button>
     </div>
-    <div class="when" role="group" aria-label="Fecha límite">
+    <div class="chips" role="group" aria-label="Fecha límite">
       <button type="button" data-when="hoy" aria-pressed="false">Hoy</button>
       <button type="button" data-when="manana" aria-pressed="false">Mañana</button>
       <button type="button" data-when="fecha" aria-pressed="false">Elegir fecha</button><input type="date" id="addDate" class="sr-date" aria-label="Elegir fecha" tabindex="-1">
@@ -217,29 +284,122 @@ dialog[open]{animation:up .2s ease-out}
 </aside>
 
 <main>
-  <section id="v-hoy"></section>
+  <!-- HOY -->
+  <section id="v-hoy">
+    <div class="notes-today" id="hoyNotes"></div>
+    <div id="hoyList"></div>
+  </section>
 
+  <!-- TODAS -->
   <section id="v-todas" hidden>
     <div class="tools">
-      <input type="search" id="q" placeholder="Busca una tarea" aria-label="Buscar">
+      <input type="search" id="q" placeholder="Busca una tarea" aria-label="Buscar tareas">
       <div class="pills" id="filters"></div>
     </div>
     <div id="allList"></div>
   </section>
 
+  <!-- RUTINAS -->
+  <section id="v-rutinas" hidden>
+    <div class="routines" id="routines"></div>
+    <div style="margin-top:14px">
+      <button class="btn sec" type="button" id="newRoutine">Crear otra lista</button>
+      <p class="help">Las listas se vacían solas cada día, para empezar de cero por la mañana.</p>
+    </div>
+  </section>
+
+  <!-- RECADOS -->
+  <section id="v-recados" hidden>
+    <div class="split list-first">
+      <form class="panel form-panel" id="recForm" autocomplete="off">
+        <h2>Nuevo recado</h2>
+        <p>Apunta quién ha llamado o ha pasado y para quién es.</p>
+        <label class="f" for="recPara">Para</label>
+        <input type="text" id="recPara" list="dlPara" placeholder="Nombre de la persona" maxlength="60">
+        <label class="f" for="recDe">De parte de</label>
+        <input type="text" id="recDe" placeholder="Quién llama o pregunta" maxlength="80">
+        <label class="f" for="recTel">Teléfono</label>
+        <input type="tel" id="recTel" placeholder="Para devolver la llamada" maxlength="30">
+        <label class="f" for="recTxt">Mensaje</label>
+        <textarea id="recTxt" placeholder="Qué quiere o qué hay que hacer" maxlength="600"></textarea>
+        <button class="btn wide" type="submit">Guardar recado</button>
+        <datalist id="dlPara"></datalist>
+      </form>
+      <div>
+        <button class="btn wide jump" type="button" data-jump="#recPara">Nuevo recado</button>
+        <div class="tools"><input type="search" id="recQ" placeholder="Busca un recado" aria-label="Buscar recados"></div>
+        <div id="recList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRÉSTAMOS -->
+  <section id="v-prestamos" hidden>
+    <div class="split list-first">
+      <form class="panel form-panel" id="preForm" autocomplete="off">
+        <h2>Nuevo préstamo</h2>
+        <p>Apunta qué te han pedido y quién se lo lleva.</p>
+        <label class="f" for="preQue">Qué</label>
+        <input type="text" id="preQue" list="dlQue" placeholder="Por ejemplo: llave del aula 3" maxlength="80">
+        <label class="f" for="preQuien">Quién se lo lleva</label>
+        <input type="text" id="preQuien" list="dlQuien" placeholder="Nombre" maxlength="60">
+        <label class="f">Lo tiene que devolver</label>
+        <div class="chips" role="group" aria-label="Fecha de devolución" id="preWhen" style="margin-top:0">
+          <button type="button" data-d="0" aria-pressed="true">Hoy</button>
+          <button type="button" data-d="1" aria-pressed="false">Mañana</button>
+          <button type="button" data-d="fecha" aria-pressed="false">Elegir fecha</button><input type="date" id="preDate" class="sr-date" aria-label="Elegir fecha de devolución" tabindex="-1">
+          <button type="button" data-d="none" aria-pressed="false">Sin fecha</button>
+        </div>
+        <button class="btn wide" type="submit">Apuntar préstamo</button>
+        <datalist id="dlQue"></datalist><datalist id="dlQuien"></datalist>
+      </form>
+      <div>
+        <button class="btn wide jump" type="button" data-jump="#preQue">Nuevo préstamo</button>
+        <div id="preList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESPUESTAS -->
+  <section id="v-respuestas" hidden>
+    <div class="split list-first">
+      <form class="panel form-panel" id="resForm" autocomplete="off">
+        <h2>Nueva respuesta</h2>
+        <p>Textos que escribes a menudo. Pon entre corchetes lo que cambia cada vez, como [día].</p>
+        <label class="f" for="resTitle">Nombre</label>
+        <input type="text" id="resTitle" placeholder="Por ejemplo: Horario" maxlength="60">
+        <label class="f" for="resEs">Texto en castellano</label>
+        <textarea id="resEs" maxlength="2000"></textarea>
+        <label class="f" for="resCa">Texto en catalán</label>
+        <textarea id="resCa" maxlength="2000"></textarea>
+        <button class="btn wide" type="submit">Guardar respuesta</button>
+      </form>
+      <div>
+        <button class="btn sec wide jump" type="button" data-jump="#resTitle">Escribir una respuesta nueva</button>
+        <div class="lang" role="group" aria-label="Idioma">
+          <button class="pill" type="button" data-lang="es">Castellano</button>
+          <button class="pill" type="button" data-lang="ca">Català</button>
+        </div>
+        <div class="tools"><input type="search" id="resQ" placeholder="Busca una respuesta" aria-label="Buscar respuestas"></div>
+        <div id="resList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AJUSTES -->
   <section id="v-ajustes" hidden>
     <div class="panel">
       <h2>Etiquetas</h2>
       <p>Sirven para agrupar las tareas, por ejemplo «Recepción» o «Stock».</p>
       <div class="tag-list" id="tagList"></div>
-      <form id="tagForm" class="add-tag" style="display:flex;gap:8px">
+      <form id="tagForm" style="display:flex;gap:8px">
         <input type="text" id="tagInput" placeholder="Nueva etiqueta" aria-label="Nueva etiqueta" maxlength="24">
         <button class="btn sec" type="submit">Añadir</button>
       </form>
     </div>
     <div class="panel">
       <h2>Copia de seguridad</h2>
-      <p>Las tareas se guardan solo en este dispositivo: las del móvil y las del ordenador van por separado. Descarga una copia de vez en cuando y siempre antes de cambiar de versión.</p>
+      <p>Todo se guarda solo en este dispositivo: lo del móvil y lo del ordenador va por separado. Descarga una copia de vez en cuando y siempre antes de cambiar de versión.</p>
       <div class="row-btns">
         <button class="btn" id="exportBtn" type="button">Descargar copia</button>
         <button class="btn sec" id="importBtn" type="button">Cargar copia</button>
@@ -248,9 +408,12 @@ dialog[open]{animation:up .2s ease-out}
       <div id="backupMsg"></div>
     </div>
     <div class="panel">
-      <h2>Tareas hechas</h2>
+      <h2>Limpiar lo terminado</h2>
       <p id="doneInfo"></p>
-      <button class="btn sec" id="clearDone" type="button">Borrar las hechas</button>
+      <div class="row-btns">
+        <button class="btn sec" id="clearDone" type="button">Borrar tareas hechas</button>
+        <button class="btn sec" id="clearOld" type="button">Borrar recados y préstamos cerrados</button>
+      </div>
     </div>
     <div class="panel">
       <h2>Instalar la app</h2>
@@ -261,17 +424,28 @@ dialog[open]{animation:up .2s ease-out}
 </main>
 </div>
 
+<div class="toasts" id="toast" aria-live="polite"></div>
+
+<!-- Editar tarea -->
 <dialog id="sheet">
   <form class="sheet" id="editForm" method="dialog">
     <div class="grab"></div>
-    <h2 id="sheetTitle">Editar tarea</h2>
+    <h2>Editar tarea</h2>
     <label class="f" for="eTitle">Tarea</label>
     <input type="text" id="eTitle" required maxlength="200">
     <div class="two">
       <div><label class="f" for="eDate">Fecha límite</label><input type="date" id="eDate"></div>
       <div><label class="f" for="eTime">Hora</label><input type="time" id="eTime"></div>
     </div>
-    <p class="help">Deja la fecha vacía si no corre prisa.</p>
+    <label class="f" for="eRepeat">Repetir</label>
+    <select id="eRepeat">
+      <option value="">No se repite</option>
+      <option value="dia">Cada día</option>
+      <option value="laborable">De lunes a viernes</option>
+      <option value="semana">Cada semana</option>
+      <option value="mes">Cada mes</option>
+    </select>
+    <p class="help" id="eRepeatHelp">Al marcarla como hecha, aparece la siguiente.</p>
     <label class="f" for="eTag">Etiqueta</label>
     <select id="eTag"></select>
     <label class="f" for="eNotes">Notas</label>
@@ -280,8 +454,29 @@ dialog[open]{animation:up .2s ease-out}
     <div class="actions">
       <button type="button" class="link" id="delBtn">Borrar tarea</button>
       <div class="r">
-        <button type="button" class="btn sec" id="cancelBtn">Cancelar</button>
-        <button type="submit" class="btn" id="saveBtn">Guardar tarea</button>
+        <button type="button" class="btn sec" data-close>Cancelar</button>
+        <button type="submit" class="btn">Guardar tarea</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Editar respuesta -->
+<dialog id="resSheet">
+  <form class="sheet" id="resEditForm" method="dialog">
+    <div class="grab"></div>
+    <h2>Editar respuesta</h2>
+    <label class="f" for="rTitle">Nombre</label>
+    <input type="text" id="rTitle" required maxlength="60">
+    <label class="f" for="rEs">Texto en castellano</label>
+    <textarea id="rEs" maxlength="2000" style="min-height:110px"></textarea>
+    <label class="f" for="rCa">Texto en catalán</label>
+    <textarea id="rCa" maxlength="2000" style="min-height:110px"></textarea>
+    <div class="actions">
+      <button type="button" class="link" id="rDel">Borrar respuesta</button>
+      <div class="r">
+        <button type="button" class="btn sec" data-close>Cancelar</button>
+        <button type="submit" class="btn">Guardar respuesta</button>
       </div>
     </div>
   </form>
@@ -290,36 +485,85 @@ dialog[open]{animation:up .2s ease-out}
 <script>
 const KEY = 'tareas-v1';
 const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $$ = s => document.querySelectorAll(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
 const CHECK = '<svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5l3 3 6-7"/></svg>';
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
-let db = load();
-let tab = 'hoy', filter = 'pend', query = '', editingId = null;
-let addWhen = null, addStar = false;
-
-function load(){
-  try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Array.isArray(d.tasks)) return d; } catch(e){}
-  return { tasks: [], tags: ['Recepción', 'Stock', 'Profes'] };
+/* ---------- Datos ---------- */
+function defaults(){
+  return {
+    tasks: [],
+    tags: ['Recepción', 'Stock', 'Profes'],
+    routines: [
+      { id: uid(), name: 'Apertura', items: ['Encender ordenador y luces', 'Mirar correo y contestador', 'Revisar recados pendientes', 'Mirar tareas de hoy'].map(text => ({ id: uid(), text })), done: {} },
+      { id: uid(), name: 'Cierre', items: ['Apuntar recados sin entregar', 'Comprobar préstamos sin devolver', 'Apagar equipos', 'Cerrar ventanas y luces'].map(text => ({ id: uid(), text })), done: {} }
+    ],
+    messages: [],
+    loans: [],
+    replies: [
+      { id: uid(), title: 'Horario de recepción',
+        es: 'Hola, la recepción está abierta de lunes a viernes de [hora] a [hora] y los sábados de [hora] a [hora]. ¡Gracias!',
+        ca: 'Hola, la recepció està oberta de dilluns a divendres de [hora] a [hora] i els dissabtes de [hora] a [hora]. Gràcies!' },
+      { id: uid(), title: 'Te devolvemos la llamada',
+        es: 'Hola, hemos visto tu llamada. Te llamamos en cuanto podamos, o si lo prefieres escríbenos por aquí qué necesitas.',
+        ca: 'Hola, hem vist la teva trucada. Et truquem tan aviat com puguem, o si ho prefereixes escriu-nos per aquí què necessites.' },
+      { id: uid(), title: 'Cómo inscribirse',
+        es: 'Hola, para inscribirte puedes pasar por recepción de [hora] a [hora] o escribirnos a [correo]. Necesitamos tu nombre, un teléfono y [datos].',
+        ca: 'Hola, per inscriure\'t pots passar per recepció de [hora] a [hora] o escriure\'ns a [correu]. Necessitem el teu nom, un telèfon i [dades].' }
+    ],
+    lang: 'es'
+  };
 }
+function load(){
+  const base = defaults();
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if (d && Array.isArray(d.tasks)){
+      for (const k of Object.keys(base)) if (d[k] === undefined) d[k] = base[k];
+      return d;
+    }
+  } catch(e){}
+  return base;
+}
+let db = load();
 function save(){
   try { localStorage.setItem(KEY, JSON.stringify(db)); }
-  catch(e){ toast('err', 'No se ha podido guardar. Libera espacio en el móvil y vuelve a intentarlo.'); }
+  catch(e){ toast('err', 'No se ha podido guardar. Libera espacio en el dispositivo y vuelve a intentarlo.'); }
   render();
 }
 
-/* Fechas */
+/* ---------- Fechas ---------- */
 const pad = n => String(n).padStart(2, '0');
 const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
 const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const today = () => iso(new Date());
 const fmtDay = new Intl.DateTimeFormat('es-ES', { weekday:'short', day:'numeric', month:'short' });
 const fmtLong = new Intl.DateTimeFormat('es-ES', { weekday:'long', day:'numeric', month:'long' });
+const daysBetween = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+function dayWord(s){
+  const t = today();
+  if (s === t) return 'hoy';
+  if (s === iso(addDays(new Date(), 1))) return 'mañana';
+  if (s === iso(addDays(new Date(), -1))) return 'ayer';
+  return fmtDay.format(parse(s));
+}
+function stamp(ts){
+  const d = new Date(ts);
+  return `${dayWord(iso(d))} a las ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+function pickDate(input){
+  try { input.showPicker(); } catch(e){ input.style.pointerEvents = 'auto'; input.focus(); input.click(); }
+}
 
+/* ---------- Tareas ---------- */
 function bucket(t){
   if (!t.due) return 'sin';
-  const now = new Date(), today = iso(now), tomorrow = iso(addDays(now,1)), week = iso(addDays(now,7));
-  if (t.due < today) return 'late';
-  if (t.due === today){
+  const now = new Date(), td = today(), tomorrow = iso(addDays(now,1)), week = iso(addDays(now,7));
+  if (t.due < td) return 'late';
+  if (t.due === td){
     if (t.time && t.time <= `${pad(now.getHours())}:${pad(now.getMinutes())}`) return 'late';
     return 'today';
   }
@@ -328,50 +572,71 @@ function bucket(t){
   return 'later';
 }
 const GROUPS = { late:'Atrasadas', today:'Hoy', tomorrow:'Mañana', week:'Esta semana', later:'Más adelante', sin:'Sin fecha' };
+const REPEAT = { dia:'cada día', laborable:'de lunes a viernes', semana:'cada semana', mes:'cada mes' };
+
+function nextDue(t){
+  const step = d => {
+    if (t.repeat === 'dia') return addDays(d, 1);
+    if (t.repeat === 'semana') return addDays(d, 7);
+    if (t.repeat === 'laborable'){ let x = addDays(d, 1); while (x.getDay() === 0 || x.getDay() === 6) x = addDays(x, 1); return x; }
+    if (t.repeat === 'mes'){
+      const day = t.repDay || d.getDate();
+      const y = d.getFullYear(), m = d.getMonth() + 1;
+      const last = new Date(y, m + 1, 0).getDate();
+      return new Date(y, m, Math.min(day, last));
+    }
+  };
+  let n = step(parse(t.due || today()));
+  while (iso(n) < today()) n = step(n);
+  return iso(n);
+}
 
 function dueLabel(t){
   if (!t.due) return '';
-  const b = bucket(t), d = parse(t.due), now = new Date();
-  let txt;
-  if (t.due === iso(now)) txt = 'Hoy';
-  else if (t.due === iso(addDays(now,1))) txt = 'Mañana';
-  else if (t.due === iso(addDays(now,-1))) txt = 'Ayer';
-  else txt = fmtDay.format(d);
+  const b = bucket(t);
+  let txt = dayWord(t.due);
+  txt = txt.charAt(0).toUpperCase() + txt.slice(1);
   if (t.time) txt += ' a las ' + t.time;
-  if (b === 'late' && t.due < iso(now)){
-    const days = Math.round((parse(iso(now)) - d) / 864e5);
+  if (b === 'late' && t.due < today()){
+    const days = daysBetween(t.due, today());
     txt += days === 1 ? ' · hace 1 día' : ` · hace ${days} días`;
   }
   return `<span class="${b === 'late' ? 'late' : ''}">${esc(txt)}</span>`;
 }
-
 function sortTasks(a, b){
   const ka = (a.due || '9999') + (a.time || '99'), kb = (b.due || '9999') + (b.time || '99');
   if (ka !== kb) return ka < kb ? -1 : 1;
-  if (a.star !== b.star) return a.star ? -1 : 1;
+  if (!!a.star !== !!b.star) return a.star ? -1 : 1;
   return a.created - b.created;
 }
-
 function rowHTML(t){
-  const meta = [dueLabel(t), t.tag ? `<span class="tag">${esc(t.tag)}</span>` : '', t.notes ? '<span class="notes">Notas</span>' : ''].join('');
-  return `<div class="row${t.done ? ' done' : ''}" data-id="${t.id}">
+  const meta = [dueLabel(t), t.repeat ? `<span>↻ ${REPEAT[t.repeat]}</span>` : '', t.tag ? `<span class="tag">${esc(t.tag)}</span>` : '', t.notes ? '<span class="notes">Notas</span>' : ''].join('');
+  return `<div class="row${t.done ? ' done' : ''}" data-task="${t.id}">
     <button class="check" type="button" aria-label="${t.done ? 'Marcar como pendiente' : 'Marcar como hecha'}: ${esc(t.title)}"><i>${CHECK}</i></button>
     <button class="body" type="button"><span class="t">${esc(t.title)}</span><span class="meta">${meta}</span></button>
     ${t.star ? '<span class="star" aria-label="Importante">★</span>' : ''}
   </div>`;
 }
-
 function groupHTML(key, list, label){
   if (!list.length) return '';
   return `<div class="group ${key}"><h2>${label || GROUPS[key]} <span class="n num">${list.length}</span></h2><div class="list">${list.map(rowHTML).join('')}</div></div>`;
 }
-
 function grouped(list){
   const g = { late:[], today:[], tomorrow:[], week:[], later:[], sin:[] };
   list.slice().sort(sortTasks).forEach(t => g[bucket(t)].push(t));
   return g;
 }
 
+/* ---------- Estado de la vista ---------- */
+let tab = 'hoy', filter = 'pend', query = '', recQuery = '', resQuery = '', editingId = null, editingReply = null, editingRoutine = null;
+let addWhen = null, addStar = false, preWhen = { d: 0 };
+
+const loansOut = () => db.loans.filter(l => !l.returned);
+const loanLate = l => !l.returned && l.due && l.due < today();
+const msgsOpen = () => db.messages.filter(m => !m.delivered);
+const routineDone = r => r.items.filter(i => r.done[i.id] === today()).length;
+
+/* ---------- Pintar ---------- */
 function render(){
   const now = new Date();
   $('#todayDate').textContent = fmtLong.format(now).replace(/^./, c => c.toUpperCase());
@@ -386,42 +651,170 @@ function render(){
     (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(()=>{});
   }
 
+  /* Contadores de las pestañas */
+  const open = msgsOpen().length, out = loansOut(), lateLoans = out.filter(loanLate).length;
+  $('#cRec').textContent = open || '';
+  $('#cPre').textContent = out.length || '';
+  $('#cPre').classList.toggle('late', lateLoans > 0);
+  $('#cRut').textContent = '';
+
   /* Hoy */
-  const starredNoDate = g.sin.filter(t => t.star);
-  let hoy = groupHTML('late', g.late) + groupHTML('today', g.today) + groupHTML('tomorrow', g.tomorrow) + groupHTML('sin', starredNoDate, 'Importantes sin fecha');
+  const notes = [];
+  if (open) notes.push(`<button class="note warn" type="button" data-go="recados"><span>${plural(open, 'recado por entregar', 'recados por entregar')}</span><u>Ver recados</u></button>`);
+  if (lateLoans) notes.push(`<button class="note err" type="button" data-go="prestamos"><span>${plural(lateLoans, 'préstamo sin devolver a tiempo', 'préstamos sin devolver a tiempo')}</span><u>Ver préstamos</u></button>`);
+  const pendingR = db.routines.filter(r => r.items.length && routineDone(r) < r.items.length);
+  if (pendingR.length) notes.push(`<button class="note warn" type="button" data-go="rutinas"><span>${pendingR.map(r => `${esc(r.name)}: ${routineDone(r)} de ${r.items.length}`).join(' · ')}</span><u>Ver rutinas</u></button>`);
+  $('#hoyNotes').innerHTML = notes.join('');
+  let hoy = groupHTML('late', g.late) + groupHTML('today', g.today) + groupHTML('tomorrow', g.tomorrow) + groupHTML('sin', g.sin.filter(t => t.star), 'Importantes sin fecha');
   if (!hoy){
     const rest = g.week.length + g.later.length + g.sin.length;
-    hoy = `<div class="empty"><p><b>Nada para hoy ni para mañana.</b></p><small>${rest ? `Tienes ${rest} ${rest === 1 ? 'tarea' : 'tareas'} para más adelante en <a href="#" data-go="todas">Todas</a>.` : 'Escribe una tarea abajo para empezar.'}</small></div>`;
+    hoy = `<div class="empty"><p><b>Nada para hoy ni para mañana.</b></p><small>${rest ? `Tienes ${plural(rest, 'tarea', 'tareas')} para más adelante en <a href="#" data-go="todas">Todas</a>.` : 'Escribe una tarea para empezar.'}</small></div>`;
   }
-  $('#v-hoy').innerHTML = hoy;
+  $('#hoyList').innerHTML = hoy;
 
-  /* Todas */
+  renderAll(pend);
+  renderRoutines();
+  renderMessages();
+  renderLoans();
+  renderReplies();
+  renderSettings();
+}
+
+function renderAll(pend){
   const tags = db.tags.filter(tag => db.tasks.some(t => t.tag === tag));
-  const f = [['pend','Pendientes'],['star','Importantes'],...tags.map(t => ['tag:'+t, t])];
+  const f = [['pend','Pendientes'],['star','Importantes'],['rep','Se repiten'],...tags.map(t => ['tag:'+t, t])];
   if (!f.some(x => x[0] === filter)) filter = 'pend';
   $('#filters').innerHTML = f.map(([k,l]) => `<button class="pill" type="button" data-f="${esc(k)}" aria-pressed="${k === filter}">${esc(l)}</button>`).join('');
   const q = query.trim().toLowerCase();
   const match = t => !q || (t.title + ' ' + (t.notes || '') + ' ' + (t.tag || '')).toLowerCase().includes(q);
-  const pass = t => filter === 'pend' ? true : filter === 'star' ? t.star : t.tag === filter.slice(4);
-  const shown = pend.filter(t => match(t) && pass(t));
-  const sg = grouped(shown);
+  const pass = t => filter === 'pend' ? true : filter === 'star' ? t.star : filter === 'rep' ? !!t.repeat : t.tag === filter.slice(4);
+  const sg = grouped(pend.filter(t => match(t) && pass(t)));
   let all = Object.keys(GROUPS).map(k => groupHTML(k, sg[k])).join('');
   const done = db.tasks.filter(t => t.done && match(t) && pass(t)).sort((a,b) => b.doneAt - a.doneAt);
-  if (!all) all = `<div class="empty"><p><b>${q ? 'No hay tareas con «' + esc(query.trim()) + '».' : 'No hay tareas pendientes.'}</b></p><small>${q ? 'Prueba con otra palabra.' : 'Escribe una tarea abajo para empezar.'}</small></div>`;
+  if (!all) all = `<div class="empty"><p><b>${q ? 'No hay tareas con «' + esc(query.trim()) + '».' : 'No hay tareas pendientes.'}</b></p><small>${q ? 'Prueba con otra palabra.' : 'Escribe una tarea para empezar.'}</small></div>`;
   if (done.length) all += `<details class="done-box group" style="margin-top:18px"><summary>Hechas <span class="num" style="font-weight:400">${done.length}</span></summary><div class="list">${done.slice(0,100).map(rowHTML).join('')}</div></details>`;
-  const openDone = $('#allList details[open]');
+  const wasOpen = !!$('#allList details[open]');
   $('#allList').innerHTML = all;
-  if (openDone && $('#allList details')) $('#allList details').open = true;
+  if (wasOpen && $('#allList details')) $('#allList details').open = true;
+}
 
-  /* Ajustes */
+function renderRoutines(){
+  if (!db.routines.length){
+    $('#routines').innerHTML = `<div class="empty"><p><b>No tienes listas.</b></p><small>Crea una para lo que haces cada día al abrir o al cerrar.</small></div>`;
+    return;
+  }
+  $('#routines').innerHTML = db.routines.map(r => {
+    const d = routineDone(r), n = r.items.length, complete = n && d === n;
+    const editing = editingRoutine === r.id;
+    const items = r.items.map(i => {
+      const isDone = r.done[i.id] === today();
+      return `<div class="row${isDone ? ' done' : ''}" data-routine="${r.id}" data-item="${i.id}">
+        <button class="check" type="button" aria-label="${isDone ? 'Desmarcar' : 'Marcar'}: ${esc(i.text)}"><i>${CHECK}</i></button>
+        <div class="body"><span class="t">${esc(i.text)}</span></div>
+        ${editing ? `<button class="row-x" type="button" data-del-item aria-label="Quitar paso: ${esc(i.text)}">×</button>` : ''}
+      </div>`;
+    }).join('');
+    return `<div class="panel routine${complete ? ' complete' : ''}" data-r="${r.id}">
+      <div class="routine-head"><h2>${esc(r.name)}</h2><span class="progress num">${complete ? 'Terminada' : `${d} de ${n}`}</span></div>
+      <div class="bar"><i style="width:${n ? Math.round(d / n * 100) : 0}%"></i></div>
+      ${n ? `<div class="list">${items}</div>` : '<p class="help" style="padding:0 20px 12px">Esta lista está vacía. Toca «Editar lista» para añadir pasos.</p>'}
+      ${editing ? `<div class="routine-edit">
+          <form data-add-item><input type="text" placeholder="Añade un paso" aria-label="Nuevo paso" maxlength="120"><button class="btn sec" type="submit">Añadir</button></form>
+          <form data-rename><input type="text" value="${esc(r.name)}" aria-label="Nombre de la lista" maxlength="40"><button class="btn sec" type="submit">Cambiar nombre</button></form>
+          <div class="actions" style="margin-top:4px"><button class="link" type="button" data-del-routine>Borrar lista</button><button class="btn small" type="button" data-edit>Listo</button></div>
+        </div>`
+      : `<div class="routine-foot"><button class="link quiet" type="button" data-reset${d ? '' : ' hidden'}>Empezar de nuevo</button><button class="link quiet" type="button" data-edit>Editar lista</button></div>`}
+    </div>`;
+  }).join('');
+}
+
+function renderMessages(){
+  const names = [...new Set(db.messages.map(m => m.para).filter(Boolean))];
+  $('#dlPara').innerHTML = names.map(n => `<option value="${esc(n)}">`).join('');
+  const q = recQuery.trim().toLowerCase();
+  const match = m => !q || [m.para, m.de, m.tel, m.text].join(' ').toLowerCase().includes(q);
+  const open = db.messages.filter(m => !m.delivered && match(m)).sort((a,b) => b.created - a.created);
+  const done = db.messages.filter(m => m.delivered && match(m)).sort((a,b) => b.delivered - a.delivered);
+  const card = m => `<div class="card${m.delivered ? ' done' : ''}" data-msg="${m.id}">
+      <div class="card-head"><b>Para ${esc(m.para)}</b><span class="when-txt">${esc(stamp(m.created))}</span></div>
+      ${m.de || m.tel ? `<div class="from">${m.de ? 'De parte de ' + esc(m.de) : 'Teléfono'}${m.tel ? ` · <a href="tel:${esc(m.tel.replace(/[^\d+]/g,''))}">${esc(m.tel)}</a>` : ''}</div>` : ''}
+      ${m.text ? `<p class="text">${esc(m.text)}</p>` : ''}
+      <div class="card-actions">
+        <button class="link quiet" type="button" data-del>Borrar</button>
+        <div class="r">${m.delivered
+          ? `<span class="when-txt">Entregado ${esc(stamp(m.delivered))}</span> <button class="btn sec small" type="button" data-undeliver>Volver a pendiente</button>`
+          : `<button class="btn small" type="button" data-deliver>Entregado</button>`}</div>
+      </div></div>`;
+  let html = open.length
+    ? `<h2 class="sec-title">Por entregar <span class="n num">${open.length}</span></h2>` + open.map(card).join('')
+    : `<div class="empty"><p><b>${q ? 'No hay recados con «' + esc(recQuery.trim()) + '».' : 'No hay recados por entregar.'}</b></p><small>${q ? 'Prueba con otra palabra.' : 'Cuando alguien llame o pase, apúntalo en «Nuevo recado».'}</small></div>`;
+  if (done.length) html += `<details class="done-box group" style="margin-top:18px"><summary>Entregados <span class="num" style="font-weight:400">${done.length}</span></summary>${done.slice(0,50).map(card).join('')}</details>`;
+  const wasOpen = !!$('#recList details[open]');
+  $('#recList').innerHTML = html;
+  if (wasOpen && $('#recList details')) $('#recList details').open = true;
+}
+
+function renderLoans(){
+  $('#dlQue').innerHTML = [...new Set(db.loans.map(l => l.que))].map(n => `<option value="${esc(n)}">`).join('');
+  $('#dlQuien').innerHTML = [...new Set(db.loans.map(l => l.quien))].map(n => `<option value="${esc(n)}">`).join('');
+  const out = loansOut().sort((a,b) => (a.due || '9999').localeCompare(b.due || '9999') || a.out - b.out);
+  const back = db.loans.filter(l => l.returned).sort((a,b) => b.returned - a.returned);
+  const card = l => {
+    const late = loanLate(l);
+    let dueTxt = '';
+    if (!l.returned && l.due){
+      if (late){ const n = daysBetween(l.due, today()); dueTxt = `<div class="late-txt">Tenía que devolverlo ${n === 1 ? 'ayer' : `hace ${n} días`}</div>`; }
+      else dueTxt = `<div class="from">Lo devuelve ${esc(dayWord(l.due))}</div>`;
+    }
+    return `<div class="card${late ? ' late' : ''}${l.returned ? ' done' : ''}" data-loan="${l.id}">
+      <div class="card-head"><b>${esc(l.que)}</b><span class="when-txt">Prestado ${esc(stamp(l.out))}</span></div>
+      <div class="from">Se lo ha llevado ${esc(l.quien)}</div>
+      ${dueTxt}
+      <div class="card-actions">
+        <button class="link quiet" type="button" data-del>Borrar</button>
+        <div class="r">${l.returned
+          ? `<span class="when-txt">Devuelto ${esc(stamp(l.returned))}</span>`
+          : `<button class="btn small" type="button" data-return>Devuelto</button>`}</div>
+      </div></div>`;
+  };
+  const late = out.filter(loanLate), ok = out.filter(l => !loanLate(l));
+  let html = '';
+  if (late.length) html += `<div class="group late"><h2>Sin devolver a tiempo <span class="n num">${late.length}</span></h2>${late.map(card).join('')}</div>`;
+  if (ok.length) html += `<div class="group"><h2>Prestado ahora <span class="n num">${ok.length}</span></h2>${ok.map(card).join('')}</div>`;
+  if (!out.length) html = `<div class="empty"><p><b>No hay nada prestado.</b></p><small>Cuando alguien se lleve una llave o un material, apúntalo en «Nuevo préstamo».</small></div>`;
+  if (back.length) html += `<details class="done-box group" style="margin-top:18px"><summary>Devueltos <span class="num" style="font-weight:400">${back.length}</span></summary>${back.slice(0,50).map(card).join('')}</details>`;
+  const wasOpen = !!$('#preList details[open]');
+  $('#preList').innerHTML = html;
+  if (wasOpen && $('#preList details')) $('#preList details').open = true;
+}
+
+function renderReplies(){
+  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === db.lang));
+  const q = resQuery.trim().toLowerCase();
+  const list = db.replies.filter(r => !q || [r.title, r.es, r.ca].join(' ').toLowerCase().includes(q));
+  $('#resList').innerHTML = list.length ? list.map(r => {
+    const txt = r[db.lang] || '';
+    return `<div class="card" data-reply="${r.id}">
+      <div class="card-head"><b>${esc(r.title)}</b></div>
+      ${txt ? `<p class="reply-text">${esc(txt)}</p>` : `<p class="help">No tiene texto en ${db.lang === 'ca' ? 'catalán' : 'castellano'}. Toca «Editar» para escribirlo.</p>`}
+      <div class="card-actions">
+        <button class="link quiet" type="button" data-edit-reply>Editar</button>
+        <div class="r"><button class="btn small" type="button" data-copy${txt ? '' : ' disabled'}>Copiar</button></div>
+      </div></div>`;
+  }).join('') : `<div class="empty"><p><b>${q ? 'No hay respuestas con «' + esc(resQuery.trim()) + '».' : 'No tienes respuestas guardadas.'}</b></p><small>${q ? 'Prueba con otra palabra.' : 'Escribe la primera en «Nueva respuesta».'}</small></div>`;
+}
+
+function renderSettings(){
   $('#tagList').innerHTML = db.tags.length ? db.tags.map(t => `<span class="tag">${esc(t)}<button type="button" data-deltag="${esc(t)}" aria-label="Quitar etiqueta ${esc(t)}">×</button></span>`).join('') : '<span class="help">No tienes etiquetas.</span>';
   const nd = db.tasks.filter(t => t.done).length;
-  $('#doneInfo').textContent = nd ? `Tienes ${nd} ${nd === 1 ? 'tarea hecha' : 'tareas hechas'} guardadas.` : 'No tienes tareas hechas guardadas.';
+  const closed = db.messages.filter(m => m.delivered).length + db.loans.filter(l => l.returned).length;
+  $('#doneInfo').textContent = `Tienes ${plural(nd, 'tarea hecha', 'tareas hechas')} y ${plural(closed, 'recado o préstamo cerrado', 'recados y préstamos cerrados')}.`;
   $('#clearDone').disabled = !nd;
+  $('#clearOld').disabled = !closed;
   $('#eTag').innerHTML = '<option value="">Sin etiqueta</option>' + db.tags.map(t => `<option>${esc(t)}</option>`).join('');
 }
 
-/* Mensajes */
+/* ---------- Mensajes ---------- */
 let toastTimer;
 function toast(kind, text, undo){
   clearTimeout(toastTimer);
@@ -430,75 +823,91 @@ function toast(kind, text, undo){
   toastTimer = setTimeout(() => $('#toast').innerHTML = '', undo ? 6000 : 3500);
 }
 
-/* Pestañas */
+/* ---------- Pestañas ---------- */
+const TABS = ['hoy','todas','rutinas','recados','prestamos','respuestas','ajustes'];
 function go(t){
   tab = t;
-  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
-  ['hoy','todas','ajustes'].forEach(k => $('#v-' + k).hidden = k !== t);
-  document.body.className = 'tab-' + t;
+  $$('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
+  TABS.forEach(k => $('#v-' + k).hidden = k !== t);
+  const withAdd = t === 'hoy' || t === 'todas';
+  document.body.classList.toggle('with-add', withAdd);
+  $('.add').hidden = !withAdd;
+  const btn = $(`nav [data-tab="${t}"]`);
+  btn.scrollIntoView({ block:'nearest', inline:'nearest' });
   window.scrollTo(0, 0);
 }
-document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.tab));
+$$('nav button').forEach(b => b.onclick = () => go(b.dataset.tab));
 $('#tkLate').onclick = $('#tkToday').onclick = () => go('hoy');
 document.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (a){ e.preventDefault(); go(a.dataset.go); } });
 
-/* Añadir */
+/* ---------- Añadir tarea ---------- */
 function setWhen(w){
-  addWhen = addWhen && addWhen.key === w.key ? null : w;
-  document.querySelectorAll('.when [data-when]').forEach(b => b.setAttribute('aria-pressed', !!addWhen && b.dataset.when === addWhen.key));
-  const fb = $('.when [data-when="fecha"]');
-  fb.textContent = addWhen && addWhen.key === 'fecha' ? fmtDay.format(parse(addWhen.date)) : 'Elegir fecha';
+  addWhen = w && !(addWhen && addWhen.key === w.key) ? w : null;
+  $$('.add [data-when]').forEach(b => b.setAttribute('aria-pressed', !!addWhen && b.dataset.when === addWhen.key));
+  $('.add [data-when="fecha"]').textContent = addWhen && addWhen.key === 'fecha' ? fmtDay.format(parse(addWhen.date)) : 'Elegir fecha';
 }
-$('.when [data-when="hoy"]').onclick = () => setWhen({ key:'hoy', date: iso(new Date()) });
-$('.when [data-when="manana"]').onclick = () => setWhen({ key:'manana', date: iso(addDays(new Date(),1)) });
-$('.when [data-when="fecha"]').onclick = () => { const i = $('#addDate'); try { i.showPicker(); } catch(e){ i.style.pointerEvents='auto'; i.focus(); i.click(); } };
+$('.add [data-when="hoy"]').onclick = () => setWhen({ key:'hoy', date: today() });
+$('.add [data-when="manana"]').onclick = () => setWhen({ key:'manana', date: iso(addDays(new Date(),1)) });
+$('.add [data-when="fecha"]').onclick = () => pickDate($('#addDate'));
 $('#addDate').onchange = e => { if (e.target.value){ addWhen = null; setWhen({ key:'fecha', date: e.target.value }); } e.target.value = ''; };
 $('#addStar').onclick = () => { addStar = !addStar; $('#addStar').setAttribute('aria-pressed', addStar); };
-
 $('#addForm').onsubmit = e => {
   e.preventDefault();
   const title = $('#addInput').value.trim();
   if (!title){ toast('err', 'Escribe la tarea antes de añadirla.'); $('#addInput').focus(); return; }
-  const t = { id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), title, notes:'', due: addWhen ? addWhen.date : null, time:null, star: addStar, tag:'', done:false, doneAt:null, created: Date.now() };
+  const t = { id: uid(), title, notes:'', due: addWhen ? addWhen.date : null, time:null, star: addStar, tag:'', repeat:'', done:false, doneAt:null, created: Date.now() };
   db.tasks.push(t);
   $('#addInput').value = '';
-  addWhen = { key: '' }; setWhen({ key: '' }); addWhen = null;
+  setWhen(null);
   addStar = false; $('#addStar').setAttribute('aria-pressed', false);
   save();
-  toast('ok', 'Añadida: ' + title + (t.due ? ' (' + dueLabel(t).replace(/<[^>]+>/g,'').toLowerCase() + ')' : ''));
+  toast('ok', 'Añadida: ' + title + (t.due ? ' (' + dayWord(t.due) + ')' : ''));
 };
 
-/* Marcar y editar */
+/* ---------- Marcar y editar tareas ---------- */
 document.addEventListener('click', e => {
-  const row = e.target.closest('.row'); if (!row) return;
-  const t = db.tasks.find(x => x.id === row.dataset.id); if (!t) return;
+  const row = e.target.closest('[data-task]'); if (!row) return;
+  const t = db.tasks.find(x => x.id === row.dataset.task); if (!t) return;
   if (e.target.closest('.check')){
     if (t.done){ t.done = false; t.doneAt = null; save(); toast('ok', 'Pendiente otra vez: ' + t.title); return; }
     row.classList.add('done');
     setTimeout(() => {
-      t.done = true; t.doneAt = Date.now(); save();
-      toast('ok', 'Hecha: ' + t.title, () => { t.done = false; t.doneAt = null; save(); });
+      t.done = true; t.doneAt = Date.now();
+      let next = null;
+      if (t.repeat){
+        next = { ...t, id: uid(), due: nextDue(t), done:false, doneAt:null, created: Date.now() };
+        db.tasks.push(next);
+      }
+      save();
+      toast('ok', 'Hecha: ' + t.title + (next ? `. La siguiente es ${dayWord(next.due)}.` : ''), () => {
+        t.done = false; t.doneAt = null;
+        if (next) db.tasks = db.tasks.filter(x => x.id !== next.id);
+        save();
+      });
     }, 350);
   } else if (e.target.closest('.body')) openEdit(t);
 });
-
 function openEdit(t){
   editingId = t.id;
   $('#eTitle').value = t.title; $('#eDate').value = t.due || ''; $('#eTime').value = t.time || '';
-  $('#eNotes').value = t.notes || ''; $('#eStar').checked = !!t.star;
+  $('#eNotes').value = t.notes || ''; $('#eStar').checked = !!t.star; $('#eRepeat').value = t.repeat || '';
   if (t.tag && !db.tags.includes(t.tag)) $('#eTag').insertAdjacentHTML('beforeend', `<option>${esc(t.tag)}</option>`);
   $('#eTag').value = t.tag || '';
   $('#sheet').showModal();
 }
-$('#cancelBtn').onclick = () => $('#sheet').close();
-$('#sheet').addEventListener('click', e => { if (e.target === $('#sheet')) $('#sheet').close(); });
+$$('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+$$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 $('#editForm').onsubmit = e => {
   e.preventDefault();
   const t = db.tasks.find(x => x.id === editingId); if (!t) return;
   const title = $('#eTitle').value.trim();
   if (!title){ $('#eTitle').focus(); return; }
-  Object.assign(t, { title, due: $('#eDate').value || null, time: $('#eDate').value ? ($('#eTime').value || null) : null, notes: $('#eNotes').value.trim(), star: $('#eStar').checked, tag: $('#eTag').value });
-  $('#sheet').close(); save(); toast('ok', 'Guardada: ' + title);
+  const repeat = $('#eRepeat').value;
+  let due = $('#eDate').value || null;
+  if (repeat && !due) due = today();
+  Object.assign(t, { title, due, time: due ? ($('#eTime').value || null) : null, notes: $('#eNotes').value.trim(), star: $('#eStar').checked, tag: $('#eTag').value, repeat, repDay: due ? parse(due).getDate() : null });
+  $('#sheet').close(); save();
+  toast('ok', 'Guardada: ' + title + (repeat ? ` (se repite ${REPEAT[repeat]})` : ''));
 };
 $('#delBtn').onclick = () => {
   const i = db.tasks.findIndex(x => x.id === editingId); if (i < 0) return;
@@ -506,16 +915,156 @@ $('#delBtn').onclick = () => {
   $('#sheet').close(); save();
   toast('warn', 'Borrada: ' + t.title, () => { db.tasks.splice(i, 0, t); save(); });
 };
-
-/* Listado */
-$('#q').oninput = e => { query = e.target.value; render(); };
+$('#q').oninput = e => { query = e.target.value; renderAll(db.tasks.filter(t => !t.done)); };
 $('#filters').onclick = e => { const b = e.target.closest('[data-f]'); if (b){ filter = b.dataset.f; render(); } };
 
-/* Ajustes */
+/* ---------- Rutinas ---------- */
+$('#routines').addEventListener('click', e => {
+  const panel = e.target.closest('[data-r]'); if (!panel) return;
+  const r = db.routines.find(x => x.id === panel.dataset.r); if (!r) return;
+  const row = e.target.closest('[data-item]');
+  if (row && e.target.closest('[data-del-item]')){
+    const i = r.items.findIndex(x => x.id === row.dataset.item);
+    const [item] = r.items.splice(i, 1); save();
+    toast('warn', 'Paso quitado: ' + item.text, () => { r.items.splice(i, 0, item); save(); });
+  } else if (row && e.target.closest('.check, .body')){
+    const id = row.dataset.item;
+    if (r.done[id] === today()) delete r.done[id]; else r.done[id] = today();
+    save();
+    if (r.done[id] === today() && routineDone(r) === r.items.length) toast('ok', `${r.name}: terminada.`);
+  } else if (e.target.closest('[data-edit]')){
+    editingRoutine = editingRoutine === r.id ? null : r.id; renderRoutines();
+    if (editingRoutine) $(`[data-r="${r.id}"] [data-add-item] input`).focus();
+  } else if (e.target.closest('[data-reset]')){
+    const before = { ...r.done }; r.done = {}; save();
+    toast('ok', `${r.name}: empieza de nuevo.`, () => { r.done = before; save(); });
+  } else if (e.target.closest('[data-del-routine]')){
+    const i = db.routines.indexOf(r); db.routines.splice(i, 1); editingRoutine = null; save();
+    toast('warn', 'Lista borrada: ' + r.name, () => { db.routines.splice(i, 0, r); save(); });
+  }
+});
+$('#routines').addEventListener('submit', e => {
+  e.preventDefault();
+  const r = db.routines.find(x => x.id === e.target.closest('[data-r]').dataset.r); if (!r) return;
+  const v = e.target.querySelector('input').value.trim(); if (!v) return;
+  if (e.target.matches('[data-add-item]')){ r.items.push({ id: uid(), text: v }); save(); $(`[data-r="${r.id}"] [data-add-item] input`).focus(); }
+  else { r.name = v; save(); toast('ok', 'Nombre cambiado: ' + v); }
+});
+$('#newRoutine').onclick = () => {
+  const r = { id: uid(), name: 'Nueva lista', items: [], done: {} };
+  db.routines.push(r); editingRoutine = r.id; save();
+  const input = $(`[data-r="${r.id}"] [data-rename] input`);
+  input.scrollIntoView({ block:'center' }); input.select();
+};
+
+document.addEventListener('click', e => {
+  const j = e.target.closest('[data-jump]'); if (!j) return;
+  const f = $(j.dataset.jump); f.closest('form').scrollIntoView({ behavior:'smooth', block:'start' }); setTimeout(() => f.focus({ preventScroll:true }), 350);
+});
+
+/* ---------- Recados ---------- */
+$('#recForm').onsubmit = e => {
+  e.preventDefault();
+  const para = $('#recPara').value.trim();
+  if (!para){ toast('err', 'Escribe para quién es el recado.'); $('#recPara').focus(); return; }
+  if (!$('#recTxt').value.trim() && !$('#recTel').value.trim() && !$('#recDe').value.trim()){ toast('err', 'Escribe el mensaje o al menos quién ha llamado.'); $('#recTxt').focus(); return; }
+  db.messages.push({ id: uid(), para, de: $('#recDe').value.trim(), tel: $('#recTel').value.trim(), text: $('#recTxt').value.trim(), created: Date.now(), delivered: null });
+  e.target.reset(); save(); toast('ok', 'Recado guardado para ' + para + '.');
+};
+$('#recQ').oninput = e => { recQuery = e.target.value; renderMessages(); };
+$('#recList').addEventListener('click', e => {
+  const c = e.target.closest('[data-msg]'); if (!c) return;
+  const m = db.messages.find(x => x.id === c.dataset.msg); if (!m) return;
+  if (e.target.closest('[data-deliver]')){ m.delivered = Date.now(); save(); toast('ok', 'Entregado a ' + m.para + '.', () => { m.delivered = null; save(); }); }
+  else if (e.target.closest('[data-undeliver]')){ m.delivered = null; save(); toast('ok', 'Recado pendiente otra vez.'); }
+  else if (e.target.closest('[data-del]')){
+    const i = db.messages.indexOf(m); db.messages.splice(i, 1); save();
+    toast('warn', 'Recado borrado.', () => { db.messages.splice(i, 0, m); save(); });
+  }
+});
+
+/* ---------- Préstamos ---------- */
+function setPreWhen(d, date){
+  preWhen = { d, date };
+  $$('#preWhen [data-d]').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === String(d)));
+  $('#preWhen [data-d="fecha"]').textContent = d === 'fecha' ? fmtDay.format(parse(date)) : 'Elegir fecha';
+}
+$('#preWhen').onclick = e => {
+  const b = e.target.closest('[data-d]'); if (!b) return;
+  if (b.dataset.d === 'fecha') pickDate($('#preDate'));
+  else setPreWhen(b.dataset.d === 'none' ? 'none' : Number(b.dataset.d));
+};
+$('#preDate').onchange = e => { if (e.target.value) setPreWhen('fecha', e.target.value); e.target.value = ''; };
+$('#preForm').onsubmit = e => {
+  e.preventDefault();
+  const que = $('#preQue').value.trim(), quien = $('#preQuien').value.trim();
+  if (!que){ toast('err', 'Escribe qué se lleva.'); $('#preQue').focus(); return; }
+  if (!quien){ toast('err', 'Escribe quién se lo lleva.'); $('#preQuien').focus(); return; }
+  const due = preWhen.d === 'none' ? null : preWhen.d === 'fecha' ? preWhen.date : iso(addDays(new Date(), preWhen.d));
+  db.loans.push({ id: uid(), que, quien, out: Date.now(), due, returned: null });
+  e.target.reset(); setPreWhen(0); save();
+  toast('ok', `Préstamo apuntado: ${que} (${quien}).`);
+};
+$('#preList').addEventListener('click', e => {
+  const c = e.target.closest('[data-loan]'); if (!c) return;
+  const l = db.loans.find(x => x.id === c.dataset.loan); if (!l) return;
+  if (e.target.closest('[data-return]')){ l.returned = Date.now(); save(); toast('ok', 'Devuelto: ' + l.que + '.', () => { l.returned = null; save(); }); }
+  else if (e.target.closest('[data-del]')){
+    const i = db.loans.indexOf(l); db.loans.splice(i, 1); save();
+    toast('warn', 'Préstamo borrado.', () => { db.loans.splice(i, 0, l); save(); });
+  }
+});
+
+/* ---------- Respuestas ---------- */
+$$('[data-lang]').forEach(b => b.onclick = () => { db.lang = b.dataset.lang; save(); });
+$('#resQ').oninput = e => { resQuery = e.target.value; renderReplies(); };
+$('#resForm').onsubmit = e => {
+  e.preventDefault();
+  const title = $('#resTitle').value.trim(), es = $('#resEs').value.trim(), ca = $('#resCa').value.trim();
+  if (!title){ toast('err', 'Ponle un nombre a la respuesta.'); $('#resTitle').focus(); return; }
+  if (!es && !ca){ toast('err', 'Escribe el texto en castellano, en catalán o en los dos.'); $('#resEs').focus(); return; }
+  db.replies.push({ id: uid(), title, es, ca });
+  e.target.reset(); save(); toast('ok', 'Respuesta guardada: ' + title);
+};
+async function copyText(txt){
+  try { await navigator.clipboard.writeText(txt); return true; }
+  catch(e){
+    const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch(_){}
+    ta.remove(); return ok;
+  }
+}
+$('#resList').addEventListener('click', async e => {
+  const c = e.target.closest('[data-reply]'); if (!c) return;
+  const r = db.replies.find(x => x.id === c.dataset.reply); if (!r) return;
+  if (e.target.closest('[data-copy]')){
+    const txt = r[db.lang] || '';
+    if (await copyText(txt)) toast('ok', 'Copiado: ' + r.title + (/\[[^\]]+\]/.test(txt) ? '. Cambia lo que va entre corchetes.' : ''));
+    else toast('err', 'No se ha podido copiar. Mantén pulsado el texto para copiarlo a mano.');
+  } else if (e.target.closest('[data-edit-reply]')){
+    editingReply = r.id;
+    $('#rTitle').value = r.title; $('#rEs').value = r.es || ''; $('#rCa').value = r.ca || '';
+    $('#resSheet').showModal();
+  }
+});
+$('#resEditForm').onsubmit = e => {
+  e.preventDefault();
+  const r = db.replies.find(x => x.id === editingReply); if (!r) return;
+  const title = $('#rTitle').value.trim(); if (!title){ $('#rTitle').focus(); return; }
+  Object.assign(r, { title, es: $('#rEs').value.trim(), ca: $('#rCa').value.trim() });
+  $('#resSheet').close(); save(); toast('ok', 'Respuesta guardada: ' + title);
+};
+$('#rDel').onclick = () => {
+  const i = db.replies.findIndex(x => x.id === editingReply); if (i < 0) return;
+  const [r] = db.replies.splice(i, 1); $('#resSheet').close(); save();
+  toast('warn', 'Respuesta borrada: ' + r.title, () => { db.replies.splice(i, 0, r); save(); });
+};
+
+/* ---------- Ajustes ---------- */
 $('#tagForm').onsubmit = e => {
   e.preventDefault();
-  const v = $('#tagInput').value.trim();
-  if (!v) return;
+  const v = $('#tagInput').value.trim(); if (!v) return;
   if (db.tags.some(t => t.toLowerCase() === v.toLowerCase())){ toast('warn', 'Ya tienes la etiqueta «' + v + '».'); return; }
   db.tags.push(v); $('#tagInput').value = ''; save(); toast('ok', 'Etiqueta añadida: ' + v);
 };
@@ -526,18 +1075,23 @@ $('#tagList').onclick = e => {
   toast('ok', 'Etiqueta quitada: ' + name + '. Las tareas la conservan.');
 };
 $('#clearDone').onclick = () => {
-  const before = db.tasks;
-  const n = before.filter(t => t.done).length;
+  const before = db.tasks, n = before.filter(t => t.done).length;
   db.tasks = before.filter(t => !t.done); save();
-  toast('warn', `Borradas ${n} ${n === 1 ? 'tarea hecha' : 'tareas hechas'}.`, () => { db.tasks = before; save(); });
+  toast('warn', `Borradas ${plural(n, 'tarea hecha', 'tareas hechas')}.`, () => { db.tasks = before; save(); });
+};
+$('#clearOld').onclick = () => {
+  const m = db.messages, l = db.loans;
+  const n = m.filter(x => x.delivered).length + l.filter(x => x.returned).length;
+  db.messages = m.filter(x => !x.delivered); db.loans = l.filter(x => !x.returned); save();
+  toast('warn', `Borrados ${n} recados y préstamos cerrados.`, () => { db.messages = m; db.loans = l; save(); });
 };
 $('#exportBtn').onclick = () => {
-  const blob = new Blob([JSON.stringify({ app:'tareas', version:1, exported:new Date().toISOString(), ...db }, null, 2)], { type:'application/json' });
+  const blob = new Blob([JSON.stringify({ app:'tareas', version:3, exported:new Date().toISOString(), ...db }, null, 2)], { type:'application/json' });
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = `tareas-copia-${iso(new Date())}.json`;
+  a.href = URL.createObjectURL(blob); a.download = `tareas-copia-${today()}.json`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  $('#backupMsg').innerHTML = `<div class="msg ok" style="margin-top:12px">Copia descargada. La tienes en la carpeta Descargas.</div>`;
+  $('#backupMsg').innerHTML = `<div class="msg ok inline-msg">Copia descargada. La tienes en la carpeta Descargas.</div>`;
 };
 $('#importBtn').onclick = () => $('#importFile').click();
 $('#importFile').onchange = async e => {
@@ -546,31 +1100,33 @@ $('#importFile').onchange = async e => {
   try {
     const d = JSON.parse(await file.text());
     if (!Array.isArray(d.tasks)) throw 0;
-    if (!confirm(`La copia tiene ${d.tasks.length} tareas. Sustituirá las que tienes ahora. ¿Seguir?`)) return;
-    db = { tasks: d.tasks, tags: Array.isArray(d.tags) ? d.tags : db.tags }; save();
-    $('#backupMsg').innerHTML = `<div class="msg ok" style="margin-top:12px">Copia cargada: ${d.tasks.length} tareas.</div>`;
+    if (!confirm(`La copia tiene ${plural(d.tasks.length, 'tarea', 'tareas')}. Sustituirá todo lo que tienes ahora. ¿Seguir?`)) return;
+    const base = defaults();
+    db = {};
+    for (const k of Object.keys(base)) db[k] = d[k] !== undefined ? d[k] : base[k];
+    save();
+    $('#backupMsg').innerHTML = `<div class="msg ok inline-msg">Copia cargada: ${plural(d.tasks.length, 'tarea', 'tareas')}.</div>`;
   } catch(err){
-    $('#backupMsg').innerHTML = `<div class="msg err" style="margin-top:12px">Ese archivo no es una copia de Tareas. Elige el archivo «tareas-copia-…json».</div>`;
+    $('#backupMsg').innerHTML = `<div class="msg err inline-msg">Ese archivo no es una copia de Tareas. Elige el archivo «tareas-copia-…json».</div>`;
   }
 };
 
-/* Instalación y modo sin conexión */
+/* ---------- Instalación, teclado y actualización ---------- */
 let installEvt;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('#installBtn').hidden = false; });
 $('#installBtn').onclick = async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $('#installBtn').hidden = true; };
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
 
-/* Atajo de teclado: N para escribir una tarea */
 document.addEventListener('keydown', e => {
   if (e.key.toLowerCase() !== 'n' || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.target.closest('input,textarea,select,dialog')) return;
-  e.preventDefault(); if (tab === 'ajustes') go('hoy'); $('#addInput').focus();
+  e.preventDefault(); if (tab !== 'hoy' && tab !== 'todas') go('hoy'); $('#addInput').focus();
 });
-
-/* Al volver a la app, recalcula "hoy" y "atrasadas" */
-document.addEventListener('visibilitychange', () => { if (!document.hidden){ db = load(); render(); } });
-setInterval(render, 60000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && !document.querySelector('dialog[open]')){ db = load(); render(); }
+});
+setInterval(() => { if (!document.querySelector('dialog[open]') && !document.activeElement.closest('form')) render(); }, 60000);
 
 render();
 </script>
