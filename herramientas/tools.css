@@ -111,3 +111,51 @@ tbody tr{transition:background .15s}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (prefers-reduced-transparency:reduce){.top{background:#fff!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media print{html,body{background:#fff!important}.panel{box-shadow:none!important}}
+
+/* ===== Caja táctil (caja23.js) ===== */
+#v-cie > *{min-width:0}
+.t-caja .d{grid-template-columns:56px 44px minmax(52px,1fr) 44px minmax(64px,auto)!important;gap:6px!important;padding:4px 0!important;border-radius:12px;transition:background .25s}
+.t-caja .d .v{font-size:15.5px}
+.t-caja .d input{text-align:center!important;height:44px;padding:4px!important;font-size:17px!important;font-weight:700;font-variant-numeric:tabular-nums}
+.t-caja .d.has{background:rgba(221,243,231,.55)}
+.t-caja .d.has input{border-color:var(--freeb)!important;background:#fff!important}
+.t-caja .d.bump input{animation:bump23 .35s var(--spring)}
+@keyframes bump23{40%{transform:scale(1.08)}}
+.stp{width:44px;height:44px;padding:0!important;border-radius:12px!important;font-size:22px!important;font-weight:700;line-height:1;display:grid;place-items:center;
+  user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.stp.plus{background:linear-gradient(180deg,#283848,var(--ink))!important;color:#fff!important;border-color:var(--ink)!important}
+.stp:active{transform:scale(.9)}
+.t-caja .denoms{gap:0 36px!important}
+@media (min-width:561px) and (max-width:1100px){.t-caja .denoms{grid-template-columns:1fr!important}}
+
+/* Pasos */
+.steps23{grid-column:1/-1;min-width:0;max-width:100%;position:sticky;top:0;z-index:6;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+  margin:0 -2px 6px;padding:8px 2px;background:rgba(238,241,244,.78);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border-radius:0 0 14px 14px}
+.steps23::-webkit-scrollbar{display:none}
+.steps23 button{flex:none;display:inline-flex;align-items:center;gap:7px;border-radius:99px!important;padding:5px 13px 5px 6px!important;font-size:14px;font-weight:700;color:var(--soft)}
+.steps23 i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#e6ebf0;color:var(--ink);font-size:12.5px;font-variant-numeric:tabular-nums;transition:background .25s,color .25s}
+.steps23 .done i{background:var(--freet);color:#fff}
+.steps23 .cur{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+.steps23 .cur i{background:rgba(255,255,255,.2);color:#fff}
+.steps23 .cur.done i{background:#7fd1a8;color:var(--ink)}
+.t-caja #v-cie .sec{scroll-margin-top:64px}
+
+/* Resultado siempre a la vista */
+#cbar23{position:fixed;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;
+  padding:10px 14px!important;border-radius:18px!important;border:1px solid rgba(255,255,255,.8)!important;text-align:left;
+  background:rgba(255,255,255,.84)!important;-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:var(--sh-3),inset 0 1px 0 #fff!important;animation:in23 .5s var(--spring)}
+#cbar23[hidden]{display:none}
+#cbar23 small{display:block;font-size:12px;color:var(--soft);font-weight:400}
+#cbar23 b{display:block;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cbar23 .r{border-radius:12px;padding:0 10px;margin:-4px -8px -4px 0;display:flex;flex-direction:column;justify-content:center}
+#cbar23.ok .r{background:var(--free);color:var(--freet)}
+#cbar23.bad .r{background:var(--errl);color:var(--err)}
+#cbar23.idle .r b{color:var(--soft)}
+#cbar23.ok .r small,#cbar23.bad .r small{color:inherit;opacity:.8}
+html.embedded.t-caja #cbar23{bottom:96px}
+html.t-caja body{padding-bottom:110px}
+html.embedded.t-caja body{padding-bottom:200px}
+@media (max-width:899px){html.embedded.t-caja .top{display:none}}
+@media (min-width:900px){#cbar23{display:none!important}html.t-caja body{padding-bottom:0}html.embedded.t-caja body{padding-bottom:40px}}
+@media print{.steps23,#cbar23,.stp{display:none!important}}

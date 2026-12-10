@@ -1567,7 +1567,7 @@ function renderSubtabs(){
     const p = pageOf(id), b = badgeFor(id);
     return `<button class="stb" type="button" data-nav="${id}"${id === tab ? ' aria-current="page"' : ''}>${p.label}${b.n ? `<span class="badge num${b.late ? ' late' : ''}">${b.n}</span>` : ''}</button>`;
   }).join('') : '';
-  const cur = $('#subtabs [aria-current]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  const cur = $('#subtabs [aria-current]'); if (cur){ const st = $('#subtabs'); st.scrollLeft = Math.max(0, cur.offsetLeft - 14); }
 }
 let navSig = '';
 function renderNav(){
@@ -1717,8 +1717,9 @@ async function openToolSettings(id){
 }
 
 /* ---------- Sobre este software ---------- */
-const APP_VERSION = '2.0', APP_DATE = '2026-12-10';
+const APP_VERSION = '2.1', APP_DATE = '2026-12-11';
 const CHANGELOG = [
+  ['2.1', 'diciembre de 2026', 'Caja pensada para el dedo: botones − / + para contar, pasos del cierre arriba y el resultado siempre a la vista.'],
   ['2.0', 'diciembre de 2026', 'Todo ordenado en seis áreas con un mismo estilo. Caja, Horas y Festival dentro de la app. «Hoy» con las clases del día. Copia de seguridad única. Este apartado.'],
   ['1.5', 'diciembre de 2026', 'Tickets, Difusión, logo /23, cristal y movimiento, deslizar para completar.'],
   ['1.0', 'diciembre de 2026', 'Tareas con fechas, rutinas, recados, préstamos, listados, eventos y respuestas rápidas.']
