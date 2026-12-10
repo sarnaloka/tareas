@@ -591,6 +591,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
   .topbar,.bottomnav,.side,.detail,dialog,.toasts .msg{background:#fff!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 
+/* Herramientas dentro de /23 */
+.tool-sec iframe{display:block;width:100%;height:var(--tool-h,80vh);border:0;background:transparent;color-scheme:light}
+body.tool-mode main{padding:0;max-width:none}
+body.tool-mode .fab{display:none}
+@media (min-width:1200px){
+  body.tool-mode{grid-template-columns:252px minmax(0,1fr)}
+  body.tool-mode .detail{display:none}
+}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -688,6 +697,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
       <div id="resList"></div>
     </section>
 
+    <!-- HERRAMIENTAS (cada una en su propia página, dentro de /23) -->
+    <section id="v-caja" class="tool-sec" hidden><iframe data-src="herramientas/caja.html" title="Cierre de caja"></iframe></section>
+    <section id="v-horas" class="tool-sec" hidden><iframe data-src="herramientas/horas.html" title="Horas de profes"></iframe></section>
+    <section id="v-festival" class="tool-sec" hidden><iframe data-src="herramientas/festival.html" title="Registro del festival"></iframe></section>
+
     <!-- AJUSTES -->
     <section id="v-ajustes" hidden>
       <div class="panel">
@@ -715,12 +729,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
       </div>
       <div class="panel">
         <h2>Copia de seguridad</h2>
-        <p>Todo se guarda solo en este dispositivo: lo del móvil y lo del ordenador va por separado. Descarga una copia de vez en cuando y siempre antes de cambiar de versión. La copia lleva nombres y datos de las fichas: guárdala en un sitio privado.</p>
+        <p>Todo se guarda solo en este dispositivo: lo del móvil y lo del ordenador va por separado. La copia incluye también Caja, Horas y Festival. Descarga una de vez en cuando y siempre antes de cambiar de versión. La copia lleva nombres y datos de las fichas: guárdala en un sitio privado.</p>
         <div class="row-btns">
           <button class="btn" id="exportBtn" type="button">Descargar copia</button>
           <button class="btn sec" id="importBtn" type="button">Cargar copia</button>
-          <input type="file" id="importFile" accept="application/json,.json" hidden>
+          <input type="file" id="importFile" accept="application/json,.json" multiple hidden>
         </div>
+        <p class="help">«Cargar copia» acepta la copia de /23 y también las copias antiguas de Caja, Horas y Festival (las de su apartado Ajustes). Puedes elegir varias a la vez.</p>
         <div id="backupMsg"></div>
       </div>
       <div class="panel">
@@ -1361,6 +1376,9 @@ const ICONS = {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/>',
   mega: '<path d="M3.5 10v4h3l7 4.5v-13L6.5 10z"/><path d="M17 9a4.5 4.5 0 0 1 0 6M19.3 6.6a8 8 0 0 1 0 10.8"/>',
   text: '<rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  cash: '<rect x="3" y="6.5" width="18" height="12" rx="2"/><circle cx="12" cy="12.5" r="2.4"/><path d="M6.5 9.5v6M17.5 9.5v6"/>',
+  hourglass: '<path d="M7 3.5h10M7 20.5h10M8 3.5c0 4.5 8 5 8 8.5s-8 4-8 8.5M16 3.5c0 4.5-8 5-8 8.5s8 4 8 8.5"/>',
+  star: '<path d="M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/>',
   gear: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
   ticket: '<path d="M3.5 7h17v3a2 2 0 0 0 0 4v3h-17v-3a2 2 0 0 0 0-4z"/><path d="M9 10.5h6M9 13.5h4"/>',
   dots: '<circle cx="5.5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor"/>'
@@ -1377,6 +1395,9 @@ const NAV = [
   { id:'eventos', label:'Eventos', icon:'clock', group:'Recepción' },
   { id:'difusion', label:'Difusión', icon:'mega', group:'Comunicación' },
   { id:'respuestas', label:'Respuestas', icon:'text', group:'Comunicación' },
+  { id:'caja', label:'Caja', icon:'cash', group:'Gestión' },
+  { id:'horas', label:'Horas', icon:'hourglass', group:'Gestión' },
+  { id:'festival', label:'Festival', icon:'star', group:'Gestión' },
   { id:'ajustes', label:'Ajustes', icon:'gear', group:'' }
 ];
 const TABS = NAV.map(n => n.id);
@@ -1416,6 +1437,9 @@ function subFor(t){
     case 'eventos': return plural(db.events.length, 'evento', 'eventos');
     case 'difusion': return plural(db.broadcasts.length, 'mensaje enviado', 'mensajes enviados');
     case 'respuestas': return plural(db.replies.length, 'respuesta guardada', 'respuestas guardadas');
+    case 'caja': return 'Cierre de caja';
+    case 'horas': return 'Horas de profes';
+    case 'festival': return 'Registro de entradas';
     default: return '';
   }
 }
@@ -1555,6 +1579,28 @@ document.addEventListener('pointerdown', e => {
   clearTimeout(el._rt); el._rt = setTimeout(() => el.classList.remove('rippling'), 700);
 });
 
+/* ---------- Herramientas: Caja, Horas y Festival ---------- */
+const TOOLS = { caja: { key: 'caja.', app: 'cierre-caja', msg: 'bkMsg', name: 'Caja' }, horas: { key: 'profes.', app: 'horas-profes', msg: 'bmsg', name: 'Horas' }, festival: { key: 'fest.', app: 'registro-festival', msg: 'bmsg', name: 'Festival' } };
+const TOOL_PREFIXES = ['caja.', 'profes.', 'fest.'];
+function toolFrame(id){ return $('#v-' + id + ' iframe'); }
+function loadTool(id){
+  const fr = toolFrame(id);
+  if (fr.src) return fr._ready || Promise.resolve(fr);
+  fr._ready = new Promise(res => fr.addEventListener('load', () => res(fr), { once: true }));
+  fr.src = fr.dataset.src;
+  return fr._ready;
+}
+function sizeTools(){
+  const top = $('.topbar').getBoundingClientRect().height;
+  document.documentElement.style.setProperty('--tool-h', Math.max(320, innerHeight - top) + 'px');
+}
+function setToolMode(t){
+  const isTool = !!TOOLS[t];
+  document.body.classList.toggle('tool-mode', isTool);
+  if (isTool){ loadTool(t); requestAnimationFrame(sizeTools); }
+}
+addEventListener('resize', () => { if (TOOLS[tab]) sizeTools(); });
+
 function goNow(t, push){
   tab = t;
   TABS.forEach(k => $('#v-' + k).hidden = k !== t);
@@ -1562,6 +1608,7 @@ function goNow(t, push){
   $('#secTitle').textContent = item.label;
   document.title = item.label + ' · Tareas';
   $('#tickets').hidden = t !== 'hoy';
+  setToolMode(t);
   $('#fab').hidden = !FAB_LABEL[t];
   $('#fab').setAttribute('aria-label', FAB_LABEL[t] || '');
   $('#fab').title = FAB_LABEL[t] || '';
@@ -2258,30 +2305,78 @@ $('#clearOld').onclick = () => {
   db.messages = m.filter(x => !x.delivered); db.loans = l.filter(x => !x.returned); save();
   toast('warn', `Borrados ${n} recados y préstamos cerrados.`, () => { db.messages = m; db.loans = l; save(); });
 };
+function toolSnapshot(){
+  const out = {};
+  for (let i = 0; i < localStorage.length; i++){
+    const k = localStorage.key(i);
+    if (TOOL_PREFIXES.some(p => k.startsWith(p))) out[k] = localStorage.getItem(k);
+  }
+  return out;
+}
 $('#exportBtn').onclick = () => {
-  const blob = new Blob([JSON.stringify({ app:'tareas', version:6, exported:new Date().toISOString(), ...db }, null, 2)], { type:'application/json' });
+  const tools = toolSnapshot();
+  const blob = new Blob([JSON.stringify({ app:'tareas', version:7, exported:new Date().toISOString(), ...db, tools }, null, 2)], { type:'application/json' });
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = `tareas-copia-${today()}.json`;
+  a.href = URL.createObjectURL(blob); a.download = `23-copia-${today()}.json`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  $('#backupMsg').innerHTML = `<div class="msg ok inline-msg">Copia descargada. La tienes en la carpeta Descargas.</div>`;
+  const n = Object.keys(tools).length;
+  $('#backupMsg').innerHTML = `<div class="msg ok inline-msg">Copia descargada${n ? ', con Caja, Horas y Festival incluidos' : ''}. La tienes en la carpeta Descargas.</div>`;
 };
 $('#importBtn').onclick = () => $('#importFile').click();
-$('#importFile').onchange = async e => {
-  const file = e.target.files[0]; e.target.value = '';
-  if (!file) return;
-  try {
-    const d = JSON.parse(await file.text());
-    if (!Array.isArray(d.tasks)) throw 0;
-    if (!confirm(`La copia tiene ${plural(d.tasks.length, 'tarea', 'tareas')}. Sustituirá todo lo que tienes ahora. ¿Seguir?`)) return;
-    const base = defaults();
-    db = {};
-    for (const k of Object.keys(base)) db[k] = d[k] !== undefined ? d[k] : base[k];
-    save();
-    $('#backupMsg').innerHTML = `<div class="msg ok inline-msg">Copia cargada: ${plural(d.tasks.length, 'tarea', 'tareas')}.</div>`;
-  } catch(err){
-    $('#backupMsg').innerHTML = `<div class="msg err inline-msg">Ese archivo no es una copia de Tareas. Elige el archivo «tareas-copia-…json».</div>`;
+
+/* Una copia antigua de Caja, Horas o Festival la carga la propia herramienta, con su mismo código de siempre */
+async function restoreInTool(id, file){
+  const fr = await loadTool(id);
+  const doc = fr.contentDocument, input = doc && doc.getElementById('rsf');
+  if (!input) return 'err';
+  const box = doc.getElementById(TOOLS[id].msg); if (box) box.innerHTML = '';
+  const dt = new DataTransfer(); dt.items.add(file);
+  input.files = dt.files;
+  input.dispatchEvent(new Event('change', { bubbles: true }));
+  for (let i = 0; i < 40; i++){
+    await new Promise(r => setTimeout(r, 150));
+    const t = box ? box.textContent : '';
+    if (/restaurada/i.test(t)) return 'ok';
+    if (/no es una copia/i.test(t)) return 'err';
   }
+  return 'cancel';
+}
+function reloadTools(){ Object.keys(TOOLS).forEach(id => { const fr = toolFrame(id); if (fr.src){ fr._ready = new Promise(res => fr.addEventListener('load', () => res(fr), { once: true })); fr.contentWindow.location.reload(); } }); }
+
+async function importOne(file){
+  let d;
+  try { d = JSON.parse(await file.text()); } catch(e){ return `«${file.name}» no es una copia.`; }
+  const tool = Object.keys(TOOLS).find(id => d && d.app === TOOLS[id].app);
+  if (tool){
+    const r = await restoreInTool(tool, file);
+    return r === 'ok' ? `${TOOLS[tool].name}: copia cargada.` : r === 'cancel' ? `${TOOLS[tool].name}: no se ha cargado.` : `«${file.name}» no es una copia válida de ${TOOLS[tool].name}.`;
+  }
+  if (!d || !Array.isArray(d.tasks)) return `«${file.name}» no es una copia de /23 ni de Caja, Horas o Festival.`;
+  const hasTools = d.tools && typeof d.tools === 'object' && Object.keys(d.tools).length;
+  if (!confirm(`La copia tiene ${plural(d.tasks.length, 'tarea', 'tareas')}${hasTools ? ' y los datos de Caja, Horas y Festival' : ''}. Sustituirá lo que tienes ahora. ¿Seguir?`)) return 'Copia de /23: no se ha cargado.';
+  const base = defaults();
+  db = {};
+  for (const k of Object.keys(base)) db[k] = d[k] !== undefined ? d[k] : base[k];
+  save();
+  if (hasTools){
+    Object.keys(toolSnapshot()).forEach(k => localStorage.removeItem(k));
+    Object.entries(d.tools).forEach(([k, v]) => { if (TOOL_PREFIXES.some(p => k.startsWith(p)) && typeof v === 'string') localStorage.setItem(k, v); });
+    reloadTools();
+  }
+  return `Copia de /23 cargada: ${plural(d.tasks.length, 'tarea', 'tareas')}${hasTools ? ', con Caja, Horas y Festival' : ''}.`;
+}
+$('#importFile').onchange = async e => {
+  const files = [...e.target.files]; e.target.value = '';
+  if (!files.length) return;
+  // primero la copia general de /23 y después las de cada herramienta, para que no se pisen
+  const rank = async f => { try { const d = JSON.parse(await f.text()); return d && d.app === 'tareas' || (d && Array.isArray(d.tasks)) ? 0 : 1; } catch(_){ return 2; } };
+  const ranked = await Promise.all(files.map(async f => [await rank(f), f]));
+  ranked.sort((a, b) => a[0] - b[0]);
+  const out = [];
+  for (const [, f] of ranked) out.push(await importOne(f));
+  const bad = out.some(x => /no es|no se ha/.test(x));
+  $('#backupMsg').innerHTML = `<div class="msg ${bad ? 'warn' : 'ok'} inline-msg">${out.map(esc).join('<br>')}</div>`;
 };
 
 /* ---------- Instalación, teclado y actualización ---------- */

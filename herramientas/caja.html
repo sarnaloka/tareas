@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#eef1f4">
+<script>if(window.top!==window.self)document.documentElement.classList.add("embedded")</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cierre de caja</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--paper:#fff;--ink:#1b2733;--soft:#5d6b79;--line:#d6dde4;--t0:#3d4fc4;--t0l:#e6e9fb;--t1:#d4731f;--t1l:#fcecdd;
+--free:#ddf3e7;--freeb:#9fd3b6;--freet:#22694a;--sel:#ffd84d;--selb:#b58b00;--err:#a3321e;--errl:#fbe4de;--warn:#fff4d1;--warnt:#6a4a00}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid #7aa2ff;outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+.top h1{margin:0;font-size:26px;line-height:1.1;flex:1;min-width:180px}
+.ticks{display:flex;gap:10px;flex-wrap:wrap}
+.tick{padding:10px 26px 10px 22px;min-width:150px;background:var(--t0l);color:var(--t0);border-radius:6px;
+ -webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+ mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.tick b{display:block;font-size:17px}.tick small{font-size:13.5px;opacity:.9}
+.tick.ok{background:var(--free);color:var(--freet)}.tick.bad{background:var(--errl);color:var(--err)}
+.views{display:flex;gap:4px;margin:18px 0 16px}
+.views button{background:none;border:0;padding:8px 14px;border-radius:8px;cursor:pointer;color:var(--soft);font-weight:700}
+.views button[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+.reg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:start}@media(max-width:860px){.reg{grid-template-columns:1fr}}
+.reg>div>.panel:last-child{margin-bottom:0}
+h2{font-size:19px;margin:0 0 4px}.sec+.sec{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+label{display:block;font-weight:700;font-size:14.5px;margin:12px 0 5px}
+input[type=text]{width:100%;padding:10px 12px;border:1px solid #b9c4cf;border-radius:8px;background:#fff}input[type=text]:focus{border-color:var(--t0)}
+input[type=checkbox]{width:18px;height:18px}
+.help,.hint{font-size:13.5px;color:var(--soft);margin-top:5px}
+button{background:none;border:1px solid #b9c4cf;border-radius:8px;padding:8px 14px;cursor:pointer}button:hover{background:#f5f7fa}
+.btn{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700;padding:11px 18px}.btn:hover{background:var(--ink);filter:brightness(1.12)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}.sm{padding:4px 10px;font-size:14px}
+.eur{position:relative}.eur input{padding-right:28px;text-align:right}.eur::after{content:"€";position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.drop{border:2px dashed #b9c4cf;border-radius:10px;padding:22px 14px;text-align:center;cursor:pointer;color:var(--soft);margin-top:10px}.drop:hover,.drop.over{border-color:var(--t0);background:var(--t0l)}.drop strong{color:var(--ink)}
+.loaded{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px}
+.pill{font-size:13.5px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--t0l);color:var(--t0)}
+.denoms{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:8px}@media(max-width:560px){.denoms{grid-template-columns:1fr}}
+.denoms h3{font-size:13.5px;color:var(--soft);margin:0 0 4px}
+.d{display:grid;grid-template-columns:58px 74px 1fr;gap:8px;align-items:center;padding:3px 0}.d .v{font-weight:700}.d input{text-align:right;padding:6px 8px}.d .sub2{text-align:right;color:var(--soft)}.d.has .sub2{color:var(--ink);font-weight:700}
+.total-line{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-weight:700}
+.eg-add{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:8px;margin-top:10px}@media(max-width:560px){.eg-add{grid-template-columns:1fr 1fr}.eg-add button{grid-column:1/-1}}
+.eg-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #e6ebf0}
+.line{display:flex;justify-content:space-between;gap:10px;padding:5px 0}.line.sep{border-top:1px solid var(--line);margin-top:6px;padding-top:10px}.big{font-size:18px;font-weight:700}
+.verdict,.note{border-radius:8px;padding:10px 14px;margin-top:12px;font-size:15px}
+.verdict{font-weight:700;text-align:center}.verdict.ok,.note.ok{background:var(--free);color:var(--freet)}.verdict.bad,.note.err,.err{background:var(--errl);color:var(--err)}.verdict.idle{background:#f1f4f7;color:var(--soft);font-weight:400}
+.note.warn,.warn{background:var(--warn);color:var(--warnt)}.warn,.err{border-radius:8px;padding:9px 12px;margin-top:10px;font-size:14.5px}
+table{width:100%;border-collapse:collapse}th,td{padding:8px;text-align:left;border-bottom:1px solid #e6ebf0;font-size:15px;vertical-align:top}th{font-size:13.5px;color:var(--soft)}td.r,th.r{text-align:right}
+tr.cash td{background:var(--t0l)}tr.neg td.imp{color:var(--err)}.scroll{overflow-x:auto}
+@media print{body{background:#fff}.views,.btns,.drop,.top .ticks,button{display:none!important}.panel{border:0;padding:0}#v-his,#v-aju{display:none!important}}
+</style>
+<link rel="stylesheet" href="tools.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>Cierre de caja</h1>
+<div class="ticks"><div class="tick"><b>Debería haber</b><small class="num" id="hExp">0,00 €</small></div><div class="tick"><b>Contado</b><small class="num" id="hCnt">0,00 €</small></div><div class="tick idle" id="hDif"><b>Diferencia</b><small id="hDifV">–</small></div></div>
+</div></header>
+<div class="wrap">
+<nav class="views"><button data-v="cie" aria-selected="true">Cierre</button><button data-v="his" aria-selected="false">Historial</button><button data-v="aju" aria-selected="false">Ajustes</button></nav>
+
+<main>
+<section id="v-cie" class="reg">
+<div class="panel">
+ <div class="sec"><h2>Archivo de Kydemy</h2>
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Elegir archivo"><div><strong>Arrastra aquí el archivo</strong> o toca para elegirlo</div><div class="help">.numbers, .xlsx, .xls o .csv</div></div>
+  <input type="file" id="file" hidden accept=".numbers,.xlsx,.xls,.csv,.ods"><div id="loadMsg"></div>
+  <div id="fileInfo" hidden><div class="loaded"><div><b id="fName"></b><div class="help" id="fRange" style="margin:0"></div></div><span class="pill num" id="fCount"></span></div><div id="warns"></div></div></div>
+ <div class="sec"><h2>Fondo de apertura</h2><label for="apertura">Con cuánto se abrió la caja</label>
+  <div class="eur" style="max-width:220px"><input type="text" id="apertura" inputmode="decimal" placeholder="0,00" autocomplete="off"></div><div class="help" id="aperturaHint"></div></div>
+ <div class="sec"><h2>Egresos</h2><div class="help" style="margin:0 0 6px">Lo que ha salido de la caja y no está en el archivo.</div><div id="egList"></div>
+  <div class="eg-add"><input type="text" id="egConcept" placeholder="Concepto (ej. limpieza)" autocomplete="off" aria-label="Concepto"><div class="eur"><input type="text" id="egAmount" inputmode="decimal" placeholder="0,00" autocomplete="off" aria-label="Importe"></div><button type="button" id="egAdd">Añadir egreso</button></div>
+  <div class="total-line"><span>Total egresos</span><span class="num" id="egTotal">0,00 €</span></div></div>
+ <div class="sec"><h2>Efectivo contado</h2>
+  <div class="denoms"><div><h3>Billetes</h3><div id="bills"></div></div><div><h3>Monedas</h3><div id="coins"></div></div></div>
+  <div class="total-line"><span>Total contado</span><span class="num" id="countedTotal">0,00 €</span></div>
+  <div class="btns"><button id="clearCount" type="button" class="sm">Poner a cero</button></div></div>
+ <div class="sec"><h2>Fondo para mañana</h2><label for="leave">Cuánto dejas en la caja</label>
+  <div class="eur" style="max-width:220px"><input type="text" id="leave" inputmode="decimal" placeholder="0,00" autocomplete="off"></div>
+  <div class="eg-row" id="autoEgRow" hidden style="margin-top:10px"><span><b>Egreso automático:</b> retirada de caja</span><span class="num" id="autoEg">0,00 €</span><span></span></div>
+  <div class="help">Se calcula solo (lo contado menos el fondo) y no cambia el cuadre.</div>
+  <label style="margin-top:18px">Cuenta lo que se queda en la caja</label>
+  <div class="denoms"><div><h3>Billetes</h3><div id="kbills"></div></div><div><h3>Monedas</h3><div id="kcoins"></div></div></div>
+  <div class="total-line"><span>Total que se queda</span><span class="num" id="keepTotal">0,00 €</span></div>
+  <div class="verdict idle" id="keepCheck">Indica el fondo y cuenta lo que dejas.</div><div id="keepWarn"></div>
+  <div class="btns"><button id="clearKeep" type="button" class="sm">Poner a cero</button></div></div>
+ <div class="sec"><h2>Cerrar caja</h2>
+  <div class="btns" style="margin-top:8px"><button class="btn" id="closeBtn" type="button">Cerrar caja y descargar PDF</button></div>
+  <div id="actionMsg" role="status"></div><div class="help">El nombre de quien cierra se pone en Ajustes.</div></div>
+</div>
+
+<div>
+ <div class="panel" id="receipt"><h2>Resultado del cuadre</h2>
+  <div class="line"><span>Fondo de apertura</span><span class="num" id="rOpen">0,00 €</span></div>
+  <div class="line"><span>Cobros en efectivo</span><span class="num" id="rCash">0,00 €</span></div>
+  <div class="line"><span>Egresos</span><span class="num" id="rEg">0,00 €</span></div>
+  <div class="line sep big"><span>Debería haber</span><span class="num" id="rExpected">0,00 €</span></div>
+  <div class="line"><span>Contado</span><span class="num" id="rCounted">0,00 €</span></div>
+  <div class="line big"><span>Diferencia</span><span class="num" id="rDiff">0,00 €</span></div>
+  <div class="verdict idle" id="verdict">Carga el archivo y cuenta el efectivo.</div>
+  <div class="btns"><button id="copyBtn" type="button">Copiar resumen</button><button id="printBtn" type="button">Imprimir</button></div></div>
+ <div class="panel" id="methodsCard" hidden><h2>Ventas del día</h2><div class="scroll"><table id="methodsTable"></table></div><div class="help">Marca como efectivo lo que entra en la caja. Por defecto, solo «Metálico».</div></div>
+ <div class="panel" id="breakCard" hidden><h2>Efectivo por cajero y concepto</h2><div class="scroll"><table id="breakTable"></table></div></div>
+ <div class="panel" id="listCard" hidden><h2>Cobros del día (<span id="listN"></span>)</h2><div class="scroll"><table id="listTable"></table></div><div class="help">En azul, los que cuentan como efectivo.</div></div>
+</div>
+</section>
+
+<section id="v-his" class="panel" hidden>
+ <h2>Historial de cierres</h2>
+ <div class="btns" style="margin-top:10px"><button id="histCsv" type="button">Exportar CSV</button><button id="histImport" type="button">Importar CSV</button><input type="file" id="histFile" hidden accept=".csv,text/csv,text/plain"></div>
+ <div id="histMsg" role="status"></div>
+ <div class="help" id="histEmpty" style="margin:14px 0">Todavía no hay cierres. Se añaden solos al cerrar caja.</div>
+ <div class="scroll"><table id="histTable"></table></div>
+ <div class="help">El CSV se abre con Excel o Numbers. Al importarlo se unen los cierres sin repetir días.</div>
+</section>
+
+<section id="v-aju" class="panel" hidden style="max-width:640px">
+ <div class="sec"><h2>Quién cierra</h2><label for="resp">Nombre en el justificante</label><input type="text" id="resp" autocomplete="off" style="max-width:320px"><div class="help">Se guarda al salir del campo.</div></div>
+ <div class="sec"><h2>Copia de seguridad</h2><div class="help" style="margin:0 0 4px">Guarda el historial, el fondo de mañana y el nombre en un archivo. Los datos viven solo en este navegador: hazla a menudo y guárdala en una carpeta tuya.</div>
+  <div class="btns"><button class="btn" id="bk" type="button">Descargar copia</button><button id="rs" type="button">Restaurar una copia</button><input type="file" id="rsf" hidden accept=".json,application/json"></div><div id="bkMsg" role="status"></div></div>
+</section>
+</main>
+<div style="height:40px"></div>
+</div>
+<div id="bar" hidden><span id="barText"></span></div>
+
+<script src="../vendor/xlsx.full.min.js"></script>
+<script src="../vendor/jspdf.umd.min.js"></script>
+<script src="../vendor/jspdf.plugin.autotable.min.js"></script>
+<script>
+(function(){
+"use strict";
+var $ = function(id){return document.getElementById(id)};
+var BILLS=[10000,5000,2000,1000,500];
+var COINS=[200,100,50,20,10,5,2,1];
+var counts={};
+var egresos=[];
+var state={rows:[],cashMethods:{},fileName:""};
+
+function eur(c){return (c/100).toLocaleString("es-ES",{style:"currency",currency:"EUR"})}
+function denomLabel(c){return c>=100?(c/100).toLocaleString("es-ES")+" €":c+" cts"}
+function parseEuro(s){
+  if(s==null) return 0;
+  s=String(s).trim().replace(/\s/g,"").replace("€","");
+  if(!s) return 0;
+  if(s.indexOf(",")>-1) s=s.replace(/\./g,"").replace(",",".");
+  var n=parseFloat(s);
+  return isNaN(n)?0:Math.round(n*100);
+}
+function norm(s){return String(s==null?"":s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
+function pad(n){return n<10?"0"+n:""+n}
+function dstr(d){return pad(d.getUTCDate())+"/"+pad(d.getUTCMonth()+1)+"/"+d.getUTCFullYear()}
+function tstr(d){return pad(d.getUTCHours())+":"+pad(d.getUTCMinutes())}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function load(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
+
+/* ---------- recuento ---------- */
+var counts2={};
+function buildGrid(P,store,billsEl,coinsEl){
+  function row(c,kind){
+    return '<div class="d '+kind+'" id="'+P+'row'+c+'"><span class="v">'+denomLabel(c)+'</span>'+
+      '<input type="text" inputmode="numeric" pattern="[0-9]*" id="'+P+'q'+c+'" placeholder="0" aria-label="Cantidad de '+denomLabel(c)+'" autocomplete="off">'+
+      '<span class="sub2 num" id="'+P+'s'+c+'">–</span></div>';
+  }
+  $(billsEl).innerHTML=BILLS.map(function(c){return row(c,"bill")}).join("");
+  $(coinsEl).innerHTML=COINS.map(function(c){return row(c,"coin")}).join("");
+  BILLS.concat(COINS).forEach(function(c){
+    $(P+"q"+c).addEventListener("input",function(e){
+      var v=e.target.value.replace(/[^0-9]/g,"");
+      if(v!==e.target.value) e.target.value=v;
+      store[c]=v?parseInt(v,10):0;
+      recalc();
+    });
+  });
+}
+function buildDenoms(){ buildGrid("",counts,"bills","coins"); buildGrid("k",counts2,"kbills","kcoins"); }
+function sumOf(store){ var t=0; BILLS.concat(COINS).forEach(function(c){t+=(store[c]||0)*c}); return t; }
+function paintGrid(P,store){
+  BILLS.concat(COINS).forEach(function(c){
+    var q=store[c]||0;
+    $(P+"s"+c).textContent=q?eur(q*c):"–";
+    $(P+"row"+c).classList.toggle("has",!!q);
+  });
+}
+function countedTotal(){ return sumOf(counts); }
+
+/* ---------- lectura del archivo ---------- */
+function toDate(v){
+  if(v instanceof Date) return v;
+  if(typeof v==="number" && v>20000 && v<80000){ return new Date(Math.round((v-25569)*86400*1000)); }
+  if(typeof v==="string"){
+    var m=v.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);
+    if(m) return new Date(Date.UTC(+m[3],+m[2]-1,+m[1],+(m[4]||0),+(m[5]||0)));
+    var d=new Date(v); if(!isNaN(d)) return d;
+  }
+  return null;
+}
+function toCents(v){
+  if(typeof v==="number") return Math.round(v*100);
+  if(typeof v==="string" && v.trim()) return parseEuro(v);
+  return null;
+}
+function parseWorkbook(wb){
+  var rows=[], foundHeader=false;
+  wb.SheetNames.forEach(function(name){
+    var aoa=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,raw:true,defval:null,blankrows:false});
+    var hi=-1, cols={};
+    for(var i=0;i<aoa.length;i++){
+      var ns=aoa[i].map(norm);
+      if(ns.indexOf("metodo")>-1 && ns.indexOf("importe")>-1){
+        hi=i;
+        ns.forEach(function(n,j){ if(n && cols[n]==null) cols[n]=j; });
+        break;
+      }
+    }
+    if(hi<0) return;
+    foundHeader=true;
+    var C=function(n){return cols[n]};
+    aoa.forEach(function(r,i){
+      if(i===hi) return;
+      var imp=toCents(r[C("importe")]);
+      var met=r[C("metodo")];
+      if(imp===null || met==null || String(met).trim()==="") return;
+      rows.push({
+        fecha: toDate(r[C("fecha")]),
+        numero: r[C("numero")]==null?"":String(r[C("numero")]),
+        alumno: r[C("alumno")]==null?"":String(r[C("alumno")]),
+        metodo: String(met).trim(),
+        tipo: r[C("tipo")]==null?"":String(r[C("tipo")]),
+        concepto: r[C("concepto")]==null?"":String(r[C("concepto")]).replace(/^\{"?|"?\}$/g,""),
+        cajero: r[C("cajero")]==null?"":String(r[C("cajero")]),
+        importe: imp
+      });
+    });
+  });
+  if(!foundHeader) throw new Error("No encuentro las columnas «Método» e «Importe». ¿Es el export de cobros de Kydemy?");
+  rows.sort(function(a,b){return (a.fecha?a.fecha.getTime():0)-(b.fecha?b.fecha.getTime():0)});
+  return rows;
+}
+function handleFile(file){
+  $("loadMsg").innerHTML="";
+  var reader=new FileReader();
+  reader.onerror=function(){showErr("No he podido leer el archivo.")};
+  reader.onload=function(ev){
+    try{
+      var wb=XLSX.read(new Uint8Array(ev.target.result),{type:"array",cellDates:true});
+      var rows=parseWorkbook(wb).filter(function(r){return r.importe!==0});
+      if(!rows.length) throw new Error("El archivo no contiene ningún cobro.");
+      state.rows=rows; state.fileName=file.name;
+      state.cashMethods={};
+      rows.forEach(function(r){ state.cashMethods[r.metodo]= /^(metalico|efectivo|cash)/.test(norm(r.metodo)); });
+      onLoaded();
+    }catch(err){ showErr(err.message||String(err)); }
+  };
+  reader.readAsArrayBuffer(file);
+}
+function showErr(m){ $("loadMsg").innerHTML='<div class="err">'+esc(m)+'</div>'; }
+
+/* ---------- pintar datos ---------- */
+function onLoaded(){
+  var rows=state.rows;
+  $("fileInfo").hidden=false;
+  $("fName").textContent=state.fileName;
+  var ds=rows.filter(function(r){return r.fecha}).map(function(r){return r.fecha});
+  var days={}; ds.forEach(function(d){days[dstr(d)]=1});
+  var keys=Object.keys(days);
+  var min=ds.length?new Date(Math.min.apply(null,ds)):null, max=ds.length?new Date(Math.max.apply(null,ds)):null;
+  $("fRange").textContent= min? (keys.length===1? "Día "+dstr(min)+", de "+tstr(min)+" a "+tstr(max) : "Del "+dstr(min)+" al "+dstr(max)) : "";
+  $("fCount").textContent=rows.length+(rows.length===1?" cobro":" cobros");
+  var w=[];
+  if(keys.length>1) w.push("El archivo abarca "+keys.length+" días distintos. Si solo quieres cerrar uno, exporta de nuevo solo ese día.");
+  var seen={},dup=0; rows.forEach(function(r){ if(r.numero){ if(seen[r.numero]) dup++; seen[r.numero]=1; } });
+  if(dup) w.push("Hay "+dup+" número(s) de recibo repetido(s). Revisa que no haya cobros duplicados.");
+  var neg=rows.filter(function(r){return r.importe<0}).length;
+  if(neg) w.push("Hay "+neg+" importe(s) negativo(s) (devoluciones o anulaciones). Se restan del efectivo esperado.");
+  $("warns").innerHTML=w.map(function(t){return '<div class="warn">'+esc(t)+'</div>'}).join("");
+  renderMethods(); renderList(); recalc();
+  var saved=load("caja.fondo");
+  var hl=histLoad().sort(function(a,b){return a.iso<b.iso?1:a.iso>b.iso?-1:0});
+  if(hl.length && typeof hl[0].leave==="number") saved={fecha:hl[0].fecha,cents:hl[0].leave};
+  if(!$("apertura").value && saved && typeof saved.cents==="number"){
+    $("apertura").value=(saved.cents/100).toFixed(2).replace(".",",");
+    $("aperturaHint").textContent="Rellenado con el fondo que dejaste el "+saved.fecha+". Cámbialo si no es correcto.";
+    recalc();
+  }
+}
+function renderMethods(){
+  var agg={};
+  state.rows.forEach(function(r){ var a=agg[r.metodo]||(agg[r.metodo]={n:0,t:0}); a.n++; a.t+=r.importe; });
+  var h='<tr><th>Método</th><th class="r">Cobros</th><th class="r">Importe</th><th class="r">Efectivo</th></tr>';
+  var tot=0,n=0;
+  Object.keys(agg).forEach(function(m,i){
+    tot+=agg[m].t; n+=agg[m].n;
+    h+='<tr><td>'+esc(m)+'</td><td class="r num">'+agg[m].n+'</td><td class="r num">'+eur(agg[m].t)+'</td>'+
+       '<td class="r"><input type="checkbox" data-m="'+i+'" '+(state.cashMethods[m]?"checked":"")+' aria-label="'+esc(m)+' es efectivo"></td></tr>';
+  });
+  h+='<tr><th>Total ventas</th><th class="r num">'+n+'</th><th class="r num">'+eur(tot)+'</th><th></th></tr>';
+  $("methodsTable").innerHTML=h;
+  $("methodsCard").hidden=false;
+  var names=Object.keys(agg);
+  Array.prototype.forEach.call($("methodsTable").querySelectorAll("input[type=checkbox]"),function(cb){
+    cb.addEventListener("change",function(){ state.cashMethods[names[+cb.dataset.m]]=cb.checked; renderList(); recalc(); });
+  });
+}
+function isCash(r){return !!state.cashMethods[r.metodo]}
+function renderList(){
+  var h='<tr><th>Hora</th><th>Nº</th><th>Alumno</th><th>Concepto</th><th>Cajero</th><th>Método</th><th class="r">Importe</th></tr>';
+  state.rows.forEach(function(r){
+    h+='<tr class="'+(isCash(r)?"cash":"")+(r.importe<0?" neg":"")+'"><td class="num">'+(r.fecha?tstr(r.fecha):"")+'</td><td>'+esc(r.numero)+'</td><td>'+esc(r.alumno)+'</td><td>'+esc((r.tipo?r.tipo+": ":"")+r.concepto)+'</td><td>'+esc(r.cajero)+'</td><td>'+esc(r.metodo)+'</td><td class="r num imp">'+eur(r.importe)+'</td></tr>';
+  });
+  $("listTable").innerHTML=h; $("listN").textContent=state.rows.length; $("listCard").hidden=false;
+}
+function renderBreak(cash){
+  var byC={},byT={};
+  cash.forEach(function(r){
+    byC[r.cajero||"(sin cajero)"]=(byC[r.cajero||"(sin cajero)"]||0)+r.importe;
+    var t=(r.tipo||"(sin tipo)")+(r.concepto?" · "+r.concepto:"");
+    byT[t]=(byT[t]||0)+r.importe;
+  });
+  var h='<tr><th>Cajero</th><th class="r">Efectivo</th></tr>';
+  Object.keys(byC).forEach(function(k){h+='<tr><td>'+esc(k)+'</td><td class="r num">'+eur(byC[k])+'</td></tr>'});
+  h+='<tr><th>Concepto</th><th class="r">Efectivo</th></tr>';
+  Object.keys(byT).forEach(function(k){h+='<tr><td>'+esc(k)+'</td><td class="r num">'+eur(byT[k])+'</td></tr>'});
+  $("breakTable").innerHTML=h; $("breakCard").hidden=!cash.length;
+}
+
+/* ---------- cálculo ---------- */
+var last={};
+function recalc(){
+  paintGrid("",counts); paintGrid("k",counts2);
+  var counted=countedTotal();
+  $("countedTotal").textContent=eur(counted);
+  var open=parseEuro($("apertura").value);
+  var cashRows=state.rows.filter(isCash);
+  var cashIn=cashRows.reduce(function(s,r){return s+r.importe},0);
+  var egT=egresos.reduce(function(s,e){return s+e.cents},0);
+  $("egTotal").textContent=eur(egT);
+  $("rEg").textContent=eur(egT);
+  var expected=open+cashIn-egT;
+  var diff=counted-expected;
+  var leave=parseEuro($("leave").value);
+  var withdraw=counted-leave;
+  $("rOpen").textContent=eur(open);
+  $("rCash").textContent=eur(cashIn);
+  $("rExpected").textContent=eur(expected);
+  $("rCounted").textContent=eur(counted);
+  $("rDiff").textContent=(diff>0?"+":"")+eur(diff);
+  var hasLeave=$("leave").value.trim()!=="";
+  var keep=sumOf(counts2);
+  $("autoEgRow").hidden=!(hasLeave&&counted>0&&withdraw>=0);
+  $("autoEg").textContent=eur(withdraw);
+  $("keepTotal").textContent=eur(keep);
+  var kc=$("keepCheck"), kw=[];
+  if(hasLeave&&counted>0&&withdraw<0){ kc.className="verdict bad"; kc.style.fontSize="15px"; kc.textContent="El fondo es mayor que lo contado ("+eur(counted)+")."; }
+  else if(!hasLeave){ kc.className="verdict idle"; kc.textContent="Indica el fondo y cuenta lo que dejas."; }
+  else if(keep===0){ kc.className="verdict idle"; kc.textContent="Cuenta los billetes y monedas que dejas ("+eur(leave)+")."; }
+  else if(keep===leave){ kc.className="verdict ok"; kc.textContent="Lo que dejas coincide con el fondo."; }
+  else if(keep<leave){ kc.className="verdict bad"; kc.textContent="Faltan "+eur(leave-keep)+" para llegar al fondo."; }
+  else { kc.className="verdict bad"; kc.textContent="Te pasas "+eur(keep-leave)+" del fondo."; }
+  BILLS.concat(COINS).forEach(function(c){ if((counts2[c]||0)>(counts[c]||0)) kw.push("Dejas "+counts2[c]+" de "+denomLabel(c)+" pero contaste "+(counts[c]||0)+"."); });
+  $("keepWarn").innerHTML=kw.map(function(x){return '<div class="warn">'+esc(x)+'</div>'}).join("");
+  var v=$("verdict");
+  if(!state.rows.length){ v.className="verdict idle"; v.textContent="Carga el archivo y cuenta el efectivo."; }
+  else if(counted===0){ v.className="verdict idle"; v.textContent="Introduce el efectivo contado."; }
+  else if(diff===0){ v.className="verdict ok"; v.textContent="La caja cuadra."; }
+  else if(diff>0){ v.className="verdict bad"; v.textContent="Sobran "+eur(diff); }
+  else { v.className="verdict bad"; v.textContent="Faltan "+eur(-diff); }
+  var idle=!state.rows.length||counted===0;
+  $("hExp").textContent=eur(expected);$("hCnt").textContent=eur(counted);
+  $("hDif").className="tick "+(idle?"idle":diff===0?"ok":"bad");
+  $("hDifV").textContent=idle?"–":diff===0?"La caja cuadra":(diff>0?"Sobran ":"Faltan ")+eur(Math.abs(diff));
+  var bar=$("bar"), bt=$("barText");
+  if(!state.rows.length||counted===0){ bar.className="bar no-print"; bt.textContent="sin datos todavía"; }
+  else if(diff===0){ bar.className="bar no-print ok"; bt.textContent="la caja cuadra"; }
+  else { bar.className="bar no-print bad"; bt.textContent=(diff>0?"sobran ":"faltan ")+eur(Math.abs(diff)); }
+  renderBreak(cashRows);
+  last={keep:keep,eg:egT,open:open,cashIn:cashIn,expected:expected,counted:counted,diff:diff,leave:leave,withdraw:withdraw,cashRows:cashRows};
+}
+
+/* ---------- egresos ---------- */
+function renderEg(){
+  $("egList").innerHTML=egresos.map(function(e,i){
+    return '<div class="eg-row"><span>'+esc(e.c)+'</span><span class="num">'+eur(e.cents)+'</span><button type="button" data-i="'+i+'" aria-label="Quitar egreso">Quitar</button></div>';
+  }).join("");
+  Array.prototype.forEach.call($("egList").querySelectorAll("button"),function(b){
+    b.addEventListener("click",function(){ egresos.splice(+b.dataset.i,1); renderEg(); recalc(); });
+  });
+}
+function addEg(){
+  var cents=Math.abs(parseEuro($("egAmount").value));
+  if(!cents){ $("egAmount").focus(); return; }
+  egresos.push({c:$("egConcept").value.trim()||"Egreso",cents:cents});
+  $("egConcept").value=""; $("egAmount").value="";
+  renderEg(); recalc(); $("egConcept").focus();
+}
+$("egAdd").addEventListener("click",addEg);
+["egConcept","egAmount"].forEach(function(id){ $(id).addEventListener("keydown",function(e){ if(e.key==="Enter"){e.preventDefault();addEg();} }); });
+
+
+
+/* ---------- historial de cierres ---------- */
+var HKEY="caja.historial";
+function histLoad(){ var h=load(HKEY); return Array.isArray(h)?h:[]; }
+function histSave(h){ try{ localStorage.setItem(HKEY,JSON.stringify(h)); return true; }catch(e){ return false; } }
+function m2(c){ return (c/100).toFixed(2).replace(".",","); }
+function denomStr(store){
+  return BILLS.concat(COINS).filter(function(c){return store[c]}).map(function(c){return (c>=100?(c/100)+"EUR":c+"c")+" x"+store[c]}).join(" | ");
+}
+var HCOLS=[
+  ["Fecha caja","fecha","t"],["Cerrado el","cerrado","t"],["Responsable","resp","t"],
+  ["Fondo apertura","apertura","m"],["Cobros efectivo","cashIn","m"],["Nº cobros efectivo","nCash","n"],
+  ["Egresos","egresos","m"],["Debería haber","esperado","m"],["Contado","contado","m"],["Diferencia","diff","m"],
+  ["Fondo dejado","leave","m"],["Retirada","withdraw","m"],["Ventas totales","ventas","m"],["Ventas otros métodos","otros","m"],
+  ["Detalle egresos","egDetalle","t"],["Recuento contado","recuento","t"],["Recuento fondo","recuentoFondo","t"]
+];
+function buildRecord(){
+  var d0=dayOfFile()||new Date();
+  var iso=d0.getUTCFullYear()+"-"+pad(d0.getUTCMonth()+1)+"-"+pad(d0.getUTCDate());
+  var n=new Date();
+  var ventas=state.rows.reduce(function(s,r){return s+r.importe},0);
+  return {
+    iso:iso, fecha:dstr(d0),
+    cerrado:pad(n.getDate())+"/"+pad(n.getMonth()+1)+"/"+n.getFullYear()+" "+pad(n.getHours())+":"+pad(n.getMinutes()),
+    resp:$("resp").value.trim(), apertura:last.open, cashIn:last.cashIn, nCash:last.cashRows.length, egresos:last.eg,
+    esperado:last.expected, contado:last.counted, diff:last.diff, leave:last.leave, withdraw:last.withdraw,
+    ventas:ventas, otros:ventas-last.cashIn,
+    egDetalle:egresos.map(function(e){return e.c+" "+m2(e.cents)}).join(" | "),
+    recuento:denomStr(counts), recuentoFondo:denomStr(counts2)
+  };
+}
+function csvCell(v){ v=String(v==null?"":v); return /[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+function histCsv(){
+  var h=histLoad().sort(function(a,b){return a.iso<b.iso?-1:a.iso>b.iso?1:0});
+  var lines=[HCOLS.map(function(c){return csvCell(c[0])}).join(";")];
+  h.forEach(function(r){
+    lines.push(HCOLS.map(function(c){
+      var v=r[c[1]];
+      return csvCell(c[2]==="m"?m2(v||0):c[2]==="n"?(v||0):v);
+    }).join(";"));
+  });
+  return "\ufeff"+lines.join("\r\n")+"\r\n";
+}
+function parseCSV(text){
+  text=text.replace(/^\ufeff/,"");
+  var first=text.split(/\r?\n/)[0]||"";
+  var delim=(first.split(";").length>=first.split(",").length)?";":",";
+  var rows=[],row=[],cur="",q=false;
+  for(var i=0;i<text.length;i++){
+    var ch=text[i];
+    if(q){ if(ch==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=ch; }
+    else if(ch==='"') q=true;
+    else if(ch===delim){ row.push(cur);cur=""; }
+    else if(ch==="\n"){ row.push(cur);cur="";rows.push(row);row=[]; }
+    else if(ch!=="\r") cur+=ch;
+  }
+  if(cur!==""||row.length){ row.push(cur); rows.push(row); }
+  return rows.filter(function(r){return r.some(function(c){return c.trim()!==""})});
+}
+function histImport(text){
+  var rows=parseCSV(text);
+  if(rows.length<2) throw new Error("El CSV está vacío.");
+  var head=rows[0].map(function(x){return norm(x)});
+  var idx=HCOLS.map(function(c){return head.indexOf(norm(c[0]))});
+  if(idx[0]<0) throw new Error("No reconozco este CSV: falta la columna «Fecha caja».");
+  var h=histLoad(), have={}; h.forEach(function(r){have[r.iso]=1});
+  var added=0, skipped=0;
+  rows.slice(1).forEach(function(cells){
+    var rec={};
+    HCOLS.forEach(function(c,k){
+      var raw=idx[k]>-1?(cells[idx[k]]||"").trim():"";
+      rec[c[1]]=c[2]==="m"?parseEuro(raw):c[2]==="n"?(parseInt(raw,10)||0):raw;
+    });
+    var m=String(rec.fecha).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if(!m){ skipped++; return; }
+    rec.iso=m[3]+"-"+pad(+m[2])+"-"+pad(+m[1]);
+    rec.fecha=pad(+m[1])+"/"+pad(+m[2])+"/"+m[3];
+    if(have[rec.iso]){ skipped++; return; }
+    have[rec.iso]=1; h.push(rec); added++;
+  });
+  if(added && !histSave(h)) throw new Error("No se pudo guardar en el navegador.");
+  renderHist();
+  return {added:added,skipped:skipped};
+}
+function renderHist(){
+  var h=histLoad().sort(function(a,b){return a.iso<b.iso?1:a.iso>b.iso?-1:0});
+  $("histEmpty").hidden=h.length>0;
+  var html=h.length?'<tr><th>Día</th><th>Responsable</th><th class="r">Contado</th><th class="r">Diferencia</th><th class="r">Fondo</th><th class="r">Retirada</th><th></th></tr>':"";
+  h.forEach(function(r){
+    html+='<tr><td>'+esc(r.fecha)+'</td><td>'+esc(r.resp||"")+'</td><td class="r num">'+eur(r.contado||0)+'</td>'+
+      '<td class="r num" style="color:'+(r.diff?"#a3321e":"#22694a")+'">'+((r.diff||0)>0?"+":"")+eur(r.diff||0)+'</td>'+
+      '<td class="r num">'+eur(r.leave||0)+'</td><td class="r num">'+eur(r.withdraw||0)+'</td>'+
+      '<td class="r"><button type="button" class="grey" style="padding:2px 9px;font-size:12px" data-iso="'+esc(r.iso)+'" aria-label="Borrar el cierre del '+esc(r.fecha)+'">Borrar</button></td></tr>';
+  });
+  $("histTable").innerHTML=html;
+  Array.prototype.forEach.call($("histTable").querySelectorAll("button"),function(b){
+    b.addEventListener("click",function(){
+      if(!window.confirm("¿Borrar el cierre del "+b.getAttribute("data-iso").split("-").reverse().join("/")+" del historial?")) return;
+      histSave(histLoad().filter(function(r){return r.iso!==b.getAttribute("data-iso")}));
+      renderHist();
+    });
+  });
+}
+function hmsg(t){ var k=/^(Descargado|Importados)/.test(t)?"ok":"err"; $("histMsg").innerHTML=t?'<div class="note '+k+'">'+esc(t)+"</div>":""; }
+function downloadText(name,text,mime){
+  var blob=new Blob([text],{type:mime}), url=URL.createObjectURL(blob), a=document.createElement("a");
+  a.href=url; a.download=name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url)},4000);
+}
+window.__histCsv=histCsv; window.__histImport=histImport; window.__histLoad=histLoad;
+
+/* ---------- PDF y cierre ---------- */
+function dayOfFile(){
+  var ds=state.rows.filter(function(r){return r.fecha}).map(function(r){return r.fecha});
+  return ds.length?ds[0]:null;
+}
+function buildPdf(){
+  var jsPDF=window.jspdf.jsPDF, doc=new jsPDF({unit:"mm",format:"a4"});
+  var W=210, M=15, y=0;
+  var P=function(c){return eur(c).replace(/[\u00a0\u202f]/g," ")};
+  var d0=dayOfFile(), day=d0?dstr(d0):"";
+  var n=new Date(), now=pad(n.getDate())+"/"+pad(n.getMonth()+1)+"/"+n.getFullYear()+" "+pad(n.getHours())+":"+pad(n.getMinutes());
+  var resp=$("resp").value.trim();
+  var BLUE=[47,116,198], NAVY=[31,61,99];
+
+  doc.setFillColor(BLUE[0],BLUE[1],BLUE[2]); doc.rect(0,0,W,27,"F");
+  doc.setFillColor(37,101,179); doc.rect(0,27,W,1,"F");
+  doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(19);
+  doc.text("Justificante de cierre de caja",M,12);
+  doc.setFont("helvetica","normal"); doc.setFontSize(10);
+  doc.text("Fecha de caja: "+day+"     Generado: "+now,M,20);
+  doc.setTextColor(40,40,40);
+  y=37;
+
+  function h(t,x){ if(y>262){doc.addPage();y=20;} doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.setTextColor(NAVY[0],NAVY[1],NAVY[2]); doc.text(t,x==null?M:x,y); doc.setTextColor(40,40,40); y+=3; }
+  function tbl(o){
+    doc.autoTable(Object.assign({startY:y,margin:{left:M,right:M},theme:"grid",
+      styles:{fontSize:9,cellPadding:1.8,textColor:[40,40,40],lineColor:[200,212,226]},
+      headStyles:{fillColor:BLUE,textColor:255},
+      footStyles:{fillColor:[228,240,252],textColor:[31,61,99],fontStyle:"bold"},didParseCell:fixAlign(o.columnStyles)},o));
+    return doc.lastAutoTable.finalY;
+  }
+  function fixAlign(cs){ return function(data){ var s=cs&&cs[data.column.index]; if(s&&s.halign&&data.section!=="body"&&!(data.cell.colSpan>1)) data.cell.styles.halign=s.halign; }; }
+  var B=function(t){return {content:t,styles:{fontStyle:"bold"}}};
+
+  h("Resumen del cuadre");
+  y=tbl({startY:y,body:[
+    ["Fondo de apertura",P(last.open)],
+    ["Cobros en efectivo ("+last.cashRows.length+" cobros)",P(last.cashIn)],
+    ["Egresos manuales",P(last.eg)],
+    [B("Debería haber"),B(P(last.expected))],
+    ["Efectivo contado",P(last.counted)],
+    [B("Diferencia"),B((last.diff>0?"+":"")+P(last.diff))]
+  ],columnStyles:{1:{halign:"right",cellWidth:45}}})+5;
+  doc.setFont("helvetica","bold"); doc.setFontSize(12);
+  if(last.diff===0){ doc.setTextColor(62,125,18); doc.text("La caja cuadra.",M,y); }
+  else { doc.setTextColor(180,50,30); doc.text((last.diff>0?"Sobran ":"Faltan ")+P(Math.abs(last.diff))+".",M,y); }
+  doc.setTextColor(40,40,40); y+=9;
+
+  h("Fondo para mañana");
+  y=tbl({startY:y,body:[
+    ["Fondo que se deja en la caja",P(last.leave)],
+    ["Retirada de caja (egreso automático)",P(last.withdraw)],
+    ["Recuento de lo que se queda",P(last.keep)+(last.keep===last.leave?"  (coincide)":"  (NO coincide con el fondo)")]
+  ],columnStyles:{1:{halign:"right",cellWidth:70}}})+8;
+
+  var agg={},cnt={};
+  state.rows.forEach(function(r){agg[r.metodo]=(agg[r.metodo]||0)+r.importe;cnt[r.metodo]=(cnt[r.metodo]||0)+1});
+  var tot=0,tn=0;
+  h("Ventas del día por método de pago");
+  y=tbl({startY:y,head:[["Método","Cobros","Importe","Efectivo"]],
+    body:Object.keys(agg).map(function(m){tot+=agg[m];tn+=cnt[m];return [m,String(cnt[m]),P(agg[m]),state.cashMethods[m]?"Sí":"No"]}),
+    foot:[["Total",String(tn),P(tot),""]],
+    columnStyles:{1:{halign:"right"},2:{halign:"right"},3:{halign:"center"}}})+8;
+
+  h("Egresos");
+  var eb=egresos.map(function(e){return [e.c,P(e.cents)]});
+  eb.push(["Retirada de caja al cierre (automático)",P(last.withdraw)]);
+  y=tbl({startY:y,head:[["Concepto","Importe"]],body:eb,foot:[["Total salidas de efectivo",P(last.eg+last.withdraw)]],
+    columnStyles:{1:{halign:"right",cellWidth:40}}})+8;
+
+  var drows=[];
+  BILLS.concat(COINS).forEach(function(c){
+    var a=counts[c]||0, b=counts2[c]||0;
+    if(a||b) drows.push([denomLabel(c),a?String(a):"-",a?P(a*c):"-",b?String(b):"-",b?P(b*c):"-"]);
+  });
+  if(!drows.length) drows.push(["-","-","-","-","-"]);
+  if(y+drows.length*6.8+34>280){doc.addPage();y=20;}
+  h("Recuento de efectivo");
+  y=tbl({startY:y,rowPageBreak:"avoid",
+    head:[[{content:"",styles:{}},{content:"Contado al cierre",colSpan:2,styles:{halign:"center"}},{content:"Se queda en la caja",colSpan:2,styles:{halign:"center"}}],
+          ["Valor","Cantidad","Importe","Cantidad","Importe"]],
+    body:drows,
+    foot:[["Total","",P(last.counted),"",P(last.keep)]],
+    columnStyles:{1:{halign:"right"},2:{halign:"right"},3:{halign:"right"},4:{halign:"right"}}})+9;
+
+  h("Cobros en efectivo");
+  var cb=last.cashRows.map(function(r){return [r.fecha?tstr(r.fecha):"",r.numero,(r.tipo?r.tipo+": ":"")+r.concepto,r.cajero,P(r.importe)]});
+  if(!cb.length) cb.push(["","","Sin cobros en efectivo","",""]);
+  y=tbl({startY:y,head:[["Hora","Nº","Concepto","Cajero","Importe"]],body:cb,foot:[["","","","Total",P(last.cashIn)]],
+    columnStyles:{0:{cellWidth:16},1:{cellWidth:26},4:{halign:"right",cellWidth:26}}})+14;
+
+  if(y>250){doc.addPage();y=30;}
+  doc.setFont("helvetica","normal"); doc.setFontSize(10);
+  doc.text("Responsable del cierre: "+(resp||"______________________"),M,y);
+  doc.text("Firma:",M+110,y);
+  doc.setDrawColor(120,120,120); doc.line(M+123,y+1,M+180,y+1);
+
+  var pages=doc.getNumberOfPages();
+  for(var i=1;i<=pages;i++){
+    doc.setPage(i); doc.setFontSize(8); doc.setTextColor(120,120,120);
+    doc.text("Cierre de caja "+day,M,290);
+    doc.text("Página "+i+" de "+pages,W-M,290,{align:"right"});
+  }
+  return doc;
+}
+window.__buildPdf=buildPdf;
+function closeCaja(){
+  recalc();
+  if(!state.rows.length){ msg("Primero carga el archivo de Kydemy (paso 1)."); return; }
+  if(!last.counted){ msg("Cuenta el efectivo antes de cerrar (paso 4)."); return; }
+  if($("leave").value.trim()===""){ msg("Indica el fondo que dejas para mañana (paso 6)."); return; }
+  if(last.withdraw<0){ msg("El fondo para mañana es mayor que lo contado."); return; }
+  var issues=[];
+  if(last.diff!==0) issues.push("la caja no cuadra ("+(last.diff>0?"sobran ":"faltan ")+eur(Math.abs(last.diff))+")");
+  if(last.keep!==last.leave) issues.push("lo que dejas contado ("+eur(last.keep)+") no coincide con el fondo ("+eur(last.leave)+")");
+  if(issues.length && !window.confirm("Ojo: "+issues.join(" y ")+".\n¿Cerrar la caja igualmente?")) return;
+  var rec=buildRecord(), iso=rec.iso;
+  var hist=histLoad(), dupe=hist.some(function(r){return r.iso===rec.iso});
+  if(dupe && !window.confirm("Ya hay un cierre guardado del "+rec.fecha+" en el historial.\n¿Sustituirlo por este?")) return;
+  try{
+    buildPdf().save("cierre-caja-"+iso+".pdf");
+  }catch(err){ msg("No se pudo crear el PDF: "+(err.message||err)); return; }
+  store("caja.fondo",{fecha:rec.fecha,cents:last.leave});
+  store("caja.resp",$("resp").value.trim());
+  hist=hist.filter(function(r){return r.iso!==rec.iso}); hist.push(rec);
+  var ok=histSave(hist); renderHist();
+  msg("Caja cerrada. Justificante descargado y fondo de mañana guardado ("+eur(last.leave)+")."+(ok?" Cierre añadido al historial.":" ¡No se pudo guardar en el historial del navegador! Descarga el CSV cuando puedas."));
+}
+
+/* ---------- acciones ---------- */
+function summaryText(){
+  var ds=state.rows.filter(function(r){return r.fecha}).map(function(r){return r.fecha});
+  var day=ds.length?dstr(ds[0]):"";
+  var L=[];
+  L.push("CIERRE DE CAJA "+day);
+  L.push("Fondo de apertura:   "+eur(last.open));
+  L.push("Cobros en efectivo:  "+eur(last.cashIn)+" ("+last.cashRows.length+" cobros)");
+  L.push("Egresos:             "+eur(last.eg));
+  L.push("Debería haber:       "+eur(last.expected));
+  L.push("Contado:             "+eur(last.counted));
+  L.push("Diferencia:          "+(last.diff>0?"+":"")+eur(last.diff)+(last.diff===0?" (cuadra)":last.diff>0?" (sobra)":" (falta)"));
+  L.push("Fondo para mañana:   "+eur(last.leave));
+  L.push("Retirada de caja:    "+eur(last.withdraw));
+  if(egresos.length){ L.push(""); L.push("Egresos:"); egresos.forEach(function(e){L.push("  "+e.c+": "+eur(e.cents))}); }
+  L.push("");
+  L.push("Recuento:");
+  BILLS.concat(COINS).forEach(function(c){ if(counts[c]) L.push("  "+counts[c]+" × "+denomLabel(c)+" = "+eur(counts[c]*c)); });
+  if(sumOf(counts2)){ L.push(""); L.push("Se queda en la caja:"); BILLS.concat(COINS).forEach(function(c){ if(counts2[c]) L.push("  "+counts2[c]+" × "+denomLabel(c)+" = "+eur(counts2[c]*c)); }); }
+  var agg={}; state.rows.forEach(function(r){agg[r.metodo]=(agg[r.metodo]||0)+r.importe});
+  L.push(""); L.push("Ventas por método:");
+  Object.keys(agg).forEach(function(m){L.push("  "+m+": "+eur(agg[m]))});
+  return L.join("\n");
+}
+function msg(t){ var k=/^(Caja cerrada|Resumen copiado)/.test(t)?"ok":/^No se pudo|mayor que/.test(t)?"err":"warn"; $("actionMsg").innerHTML=t?'<div class="note '+k+'">'+esc(t)+"</div>":""; }
+$("copyBtn").addEventListener("click",function(){
+  var t=summaryText();
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); msg("Resumen copiado."); }catch(e){ msg("No se pudo copiar."); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).then(function(){msg("Resumen copiado.")},fallback); } else fallback();
+});
+$("printBtn").addEventListener("click",function(){window.print()});
+$("clearCount").addEventListener("click",function(){
+  BILLS.concat(COINS).forEach(function(c){counts[c]=0;$("q"+c).value=""}); recalc();
+});
+$("clearKeep").addEventListener("click",function(){
+  BILLS.concat(COINS).forEach(function(c){counts2[c]=0;$("kq"+c).value=""}); recalc();
+});
+$("closeBtn").addEventListener("click",closeCaja);
+$("histCsv").addEventListener("click",function(){
+  var n=histLoad().length;
+  if(!n){ hmsg("Todavía no hay cierres que descargar."); return; }
+  downloadText("historial-cierres-caja.csv",histCsv(),"text/csv;charset=utf-8");
+  hmsg("Descargado el historial con "+n+(n===1?" cierre.":" cierres."));
+});
+$("histImport").addEventListener("click",function(){$("histFile").click()});
+$("histFile").addEventListener("change",function(){
+  var f=$("histFile").files[0]; if(!f) return;
+  var rd=new FileReader();
+  rd.onload=function(ev){
+    try{ var r=histImport(String(ev.target.result)); hmsg("Importados "+r.added+" cierre(s)"+(r.skipped?"; "+r.skipped+" omitido(s) por estar ya en el historial o no tener fecha válida.":".")); }
+    catch(err){ hmsg(err.message||String(err)); }
+  };
+  rd.readAsText(f,"utf-8"); $("histFile").value="";
+});
+$("resp").value=(load("caja.resp")||"");
+$("resp").onchange=function(){store("caja.resp",this.value.trim())};
+function setView(v){["cie","his","aju"].forEach(function(k){$("v-"+k).hidden=k!==v});Array.prototype.forEach.call(document.querySelectorAll(".views button"),function(b){b.setAttribute("aria-selected",b.getAttribute("data-v")===v)})}
+document.querySelector(".views").onclick=function(e){var b=e.target.closest("[data-v]");if(b)setView(b.getAttribute("data-v"))};
+function bnote(k,t){$("bkMsg").innerHTML='<div class="note '+k+'">'+esc(t)+"</div>"}
+$("bk").onclick=function(){var n=new Date(),h=histLoad();
+ downloadText("copia-cierre-caja-"+n.getFullYear()+"-"+pad(n.getMonth()+1)+"-"+pad(n.getDate())+".json",JSON.stringify({app:"cierre-caja",version:1,hist:h,fondo:load("caja.fondo"),resp:load("caja.resp")},null,1),"application/json");
+ bnote("ok","Copia descargada ("+h.length+(h.length===1?" cierre":" cierres")+"). Guárdala en un sitio seguro.")};
+$("rs").onclick=function(){$("rsf").click()};
+$("rsf").onchange=function(){var f=this.files[0];this.value="";if(!f)return;var rd=new FileReader();
+ rd.onload=function(e){try{var o=JSON.parse(e.target.result);if(o.app!=="cierre-caja"||!Array.isArray(o.hist))throw 0;
+  if(!window.confirm("Esto sustituye el historial actual por la copia ("+o.hist.length+" cierres). ¿Restaurar?"))return;
+  histSave(o.hist);if(o.fondo)store("caja.fondo",o.fondo);if(typeof o.resp==="string"){store("caja.resp",o.resp);$("resp").value=o.resp}
+  renderHist();bnote("ok","Copia restaurada.")}catch(x){bnote("err","Este archivo no es una copia de seguridad de esta herramienta.")}};
+ rd.readAsText(f,"utf-8")};
+["apertura","leave"].forEach(function(id){ $(id).addEventListener("input",function(){ if(id==="apertura") $("aperturaHint").textContent=""; recalc(); }); });
+
+var drop=$("drop"), fileIn=$("file");
+drop.addEventListener("click",function(){fileIn.click()});
+drop.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();fileIn.click()} });
+fileIn.addEventListener("change",function(){ if(fileIn.files[0]) handleFile(fileIn.files[0]); fileIn.value=""; });
+["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
+drop.addEventListener("drop",function(e){ var f=e.dataTransfer.files[0]; if(f) handleFile(f); });
+window.addEventListener("dragover",function(e){e.preventDefault()});
+window.addEventListener("drop",function(e){e.preventDefault()});
+
+buildDenoms(); renderHist(); recalc();
+})();
+</script>
+</body>
+</html>

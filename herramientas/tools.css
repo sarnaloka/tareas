@@ -1,0 +1,109 @@
+/* /23 · Estilo común para Caja, Horas y Festival.
+   Se carga después del estilo propio de cada herramienta: solo cambia el aspecto, no cómo funcionan. */
+:root{
+  --spring:linear(0, .09 3.5%, .36 9%, .73 16%, .97 23%, 1.06 28%, 1.08 32%, 1.06 38%, 1.01 47%, .99 56%, 1);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --sh-1:0 1px 2px rgba(27,39,51,.05), 0 3px 10px rgba(27,39,51,.05);
+  --sh-2:0 2px 4px rgba(27,39,51,.05), 0 10px 28px rgba(27,39,51,.10);
+  --sh-3:0 6px 14px rgba(27,39,51,.10), 0 24px 56px rgba(27,39,51,.18);
+}
+body{-webkit-font-smoothing:antialiased}
+
+/* Fondo: dentro de /23 es transparente y se ve la luz de la app; suelto, lleva la suya */
+html.embedded,html.embedded body{background:transparent}
+html:not(.embedded) body{background:
+  radial-gradient(42% 38% at 8% 4%, rgba(125,145,255,.22), transparent 70%),
+  radial-gradient(36% 34% at 96% 10%, rgba(255,216,77,.26), transparent 70%),
+  radial-gradient(46% 40% at 70% 100%, rgba(80,190,140,.16), transparent 70%),
+  #eef1f4 fixed}
+
+/* Cabecera: dentro de /23 el título ya está arriba, así que solo quedan los contadores */
+.wrap{max-width:1180px;padding:0 16px}
+.top{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.7)}
+html.embedded .top{background:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.embedded .top h1{display:none}
+html.embedded .top .wrap{padding-top:14px;padding-bottom:0;gap:10px}
+html.embedded .ticks:empty,html.embedded .turns:empty{display:none}
+@media (max-width:699px){
+  html.embedded body{padding-bottom:110px}
+  .tick,.turn{min-width:0!important;padding:7px 18px 8px 16px!important}
+  .tick b,.turn b{font-size:15px!important}
+  .tick small,.turn small{font-size:12.5px!important}
+  .wrap{padding:0 10px}
+}
+
+/* Vistas de cada herramienta (Registrar, Listado, Ajustes…) como píldoras */
+.views{margin:14px 0 14px!important;gap:6px!important}
+.tabs{gap:6px!important}
+.views button,.more summary{border:1px solid #c5ced8!important;background:rgba(255,255,255,.88)!important;border-radius:99px!important;
+  padding:6px 14px!important;font-size:14.5px;color:var(--ink)!important;font-weight:700;box-shadow:0 1px 2px rgba(27,39,51,.05)!important;
+  transition:transform .4s var(--spring),background .2s,color .2s,box-shadow .2s}
+.views button[aria-selected="true"],.more.on summary{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important;box-shadow:0 3px 10px rgba(27,39,51,.22)!important}
+.views button:active,.more summary:active{transform:scale(.95)}
+.views .menu{border:1px solid rgba(214,221,228,.8);border-radius:14px;box-shadow:var(--sh-3);background:rgba(255,255,255,.96);padding:6px}
+.views .menu button{border:0!important;border-radius:8px!important;background:none!important;box-shadow:none!important;width:100%;text-align:left}
+.views .menu button:hover{background:#f1f4f7!important}
+@media (max-width:699px){
+  .views{flex-wrap:nowrap!important;align-items:center}
+  .tabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:2px 0}
+  .tabs::-webkit-scrollbar{display:none}
+  .more{flex:none}
+  .views button,.more summary{white-space:nowrap;flex:none}
+}
+
+/* Paneles que flotan */
+.panel{background:rgba(255,255,255,.92)!important;border:1px solid rgba(214,221,228,.75)!important;border-radius:14px!important;box-shadow:var(--sh-1)}
+.ask.done{background:rgba(221,243,231,.95)!important;border-color:var(--freeb)!important}
+@media (max-width:600px){.panel{padding:14px!important}}
+h2{letter-spacing:-.005em}
+
+/* Botones con volumen */
+button{border-color:#c5ced8;background:linear-gradient(180deg,#fff,#f6f8fa);box-shadow:0 1px 2px rgba(27,39,51,.06),inset 0 1px 0 #fff;
+  transition:transform .4s var(--spring),box-shadow .2s,background .2s,border-color .2s}
+button:hover{background:#fff;box-shadow:0 3px 10px rgba(27,39,51,.10)}
+button:active{transform:scale(.96)}
+.btn{background:linear-gradient(180deg,#283848,var(--ink))!important;border-color:var(--ink)!important;color:#fff!important;
+  box-shadow:0 1px 2px rgba(27,39,51,.18),inset 0 1px 0 rgba(255,255,255,.14)}
+.btn:hover{filter:none!important;transform:translateY(-1px);box-shadow:0 4px 12px rgba(27,39,51,.18),inset 0 1px 0 rgba(255,255,255,.14)}
+.btn.ghost{background:linear-gradient(180deg,#fff,#f6f8fa)!important;color:var(--ink)!important;border-color:#c5ced8!important}
+.del,.col h2 button,.seg button,.cls,.cd,.turn,.chip a{box-shadow:none}
+.del{background:none}
+.seg{box-shadow:var(--sh-1)}
+.cls{transition:transform .4s var(--spring),box-shadow .2s,background .2s}
+.cls:hover,.cd:hover{box-shadow:var(--sh-2)}
+.chips button{transition:transform .4s var(--spring),background .2s,color .2s}
+.chips button[aria-pressed="true"]{box-shadow:0 3px 10px rgba(27,39,51,.22)}
+
+/* Campos */
+input[type=text],input[type=date],input[type=search],input:not([type]),select,textarea{background:rgba(255,255,255,.94)!important;
+  box-shadow:inset 0 1px 2px rgba(27,39,51,.05);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:#3d4fc4!important;box-shadow:0 0 0 4px rgba(61,79,196,.14)!important;outline:none}
+:focus-visible{outline-offset:3px}
+
+/* Mensajes */
+.note,.verdict{animation:in23 .45s var(--spring)}
+@keyframes in23{from{opacity:0;transform:translateY(6px)}}
+
+/* Festival: mapa de entradas */
+.map span{border-radius:8px;transition:transform .35s var(--spring),box-shadow .2s}
+.map span:hover{transform:scale(1.08);box-shadow:0 3px 10px rgba(27,39,51,.15);position:relative;z-index:1}
+.map .s{box-shadow:0 2px 8px rgba(181,139,0,.3)}
+.sg{border-radius:12px!important;box-shadow:var(--sh-3)!important}
+
+/* Caja: zona para soltar el archivo */
+.drop{border-radius:14px!important;transition:background .2s,border-color .2s,transform .4s var(--spring)}
+.drop.over{transform:scale(1.01)}
+
+/* Horas: ventana de detalle */
+dialog{border:0;border-radius:18px;box-shadow:var(--sh-3)}
+dialog::backdrop{background:rgba(27,39,51,.30);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+dialog[open]{animation:dlg23 .5s var(--spring)}
+@keyframes dlg23{from{opacity:0;transform:translateY(16px) scale(.98)}}
+
+/* Tablas */
+th{letter-spacing:.01em}
+tbody tr{transition:background .15s}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-transparency:reduce){.top{background:#fff!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media print{html,body{background:#fff!important}.panel{box-shadow:none!important}}
