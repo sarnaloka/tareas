@@ -241,6 +241,27 @@ dialog[open]{animation:up .2s ease-out}
 .person-head{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-bottom:14px}
 .person-head b{font-size:17px}
 
+/* Tickets */
+.tk{cursor:pointer}
+.tk:hover{border-color:var(--field)}
+.tk .num-id{color:var(--ink2);font-weight:400;margin-right:4px}
+.st{display:inline-block;border-radius:99px;padding:0 9px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.st-abierto{background:var(--blue-soft);color:var(--blue)}
+.st-esperando{background:var(--warn-bg);color:var(--warn-ink)}
+.st-resuelto{background:var(--ok-bg);color:var(--ok-ink)}
+.tk-meta{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13.5px;color:var(--ink2);margin-top:3px}
+.tk-meta .late{color:var(--err-ink);font-weight:700}
+.tk-last{font-size:14px;color:var(--ink2);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg{display:flex;border:1px solid var(--field);border-radius:var(--rs);overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;padding:8px 6px;font-size:14px;border-left:1px solid var(--field)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--sel);font-weight:700}
+.log{margin:6px 0 0;padding:0;list-style:none;border-left:2px solid var(--line);padding-left:12px}
+.log li{margin:0 0 10px;font-size:14.5px;overflow-wrap:anywhere}
+.log li small{display:block;color:var(--ink2);font-size:12.5px}
+.log li.sys{color:var(--ink2)}
+.log-add{display:flex;gap:8px;margin-top:6px}
+
 /* Difusión */
 .clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
 .to-box summary{cursor:pointer;color:var(--blue);font-size:14.5px;margin-top:4px}
@@ -409,6 +430,15 @@ textarea{min-height:70px}
     <section id="v-recados" hidden>
       <div class="tools"><input type="search" id="recQ" placeholder="Busca un recado" aria-label="Buscar recados"></div>
       <div id="recList"></div>
+    </section>
+
+    <!-- TICKETS -->
+    <section id="v-tickets" hidden>
+      <div class="tools">
+        <input type="search" id="tkQ" placeholder="Busca por título, persona o nota" aria-label="Buscar tickets">
+        <div class="pills" id="tkFilters"></div>
+      </div>
+      <div id="tkList"></div>
     </section>
 
     <!-- PRÉSTAMOS -->
@@ -589,6 +619,61 @@ textarea{min-height:70px}
     <button class="btn wide" type="submit">Guardar evento</button>
   </form>
 
+  <form class="sheet" id="tkNewForm" autocomplete="off">
+    <div class="grab"></div>
+    <h2>Nuevo ticket</h2>
+    <p class="lead">Para problemas que llevan tiempo o que dependen de otra persona. Irás apuntando cada paso.</p>
+    <label class="f" for="tkTitle">Qué pasa</label>
+    <input type="text" id="tkTitle" placeholder="Por ejemplo: La impresora de arriba no imprime" maxlength="120">
+    <label class="f" for="tkDesc">Detalles</label>
+    <textarea id="tkDesc" placeholder="Opcional" maxlength="2000" style="min-height:60px"></textarea>
+    <label class="f" for="tkWho">Depende de</label>
+    <input type="text" id="tkWho" list="dlPeople" placeholder="Opcional: a quién esperas" maxlength="80">
+    <label class="f">Revisar</label>
+    <div class="chips" id="tkRevChips" role="group" aria-label="Cuándo revisarlo" style="margin-top:0">
+      <button type="button" data-rev="1" aria-pressed="false">Mañana</button>
+      <button type="button" data-rev="3" aria-pressed="true">En 3 días</button>
+      <button type="button" data-rev="7" aria-pressed="false">En una semana</button>
+      <button type="button" data-rev="fecha" aria-pressed="false">Elegir fecha</button><input type="date" id="tkRevDate" class="sr-date" aria-label="Elegir fecha de revisión" tabindex="-1">
+      <button type="button" data-rev="none" aria-pressed="false">Sin fecha</button>
+    </div>
+    <label class="switch"><input type="checkbox" id="tkStar"> Importante</label>
+    <button class="btn wide" type="submit">Abrir ticket</button>
+  </form>
+
+  <form class="sheet" id="tkForm" autocomplete="off">
+    <div class="grab"></div>
+    <h2 id="tkHead">Ticket</h2>
+    <label class="f" for="tTitle">Qué pasa</label>
+    <input type="text" id="tTitle" required maxlength="120">
+    <label class="f" for="tDesc">Detalles</label>
+    <textarea id="tDesc" maxlength="2000" style="min-height:60px"></textarea>
+    <label class="f">Estado</label>
+    <div class="seg" id="tStatus" role="group" aria-label="Estado">
+      <button type="button" data-st="abierto">Abierto</button>
+      <button type="button" data-st="esperando">Esperando</button>
+      <button type="button" data-st="resuelto">Resuelto</button>
+    </div>
+    <div class="two">
+      <div><label class="f" for="tWho">Depende de</label><input type="text" id="tWho" list="dlPeople" maxlength="80"></div>
+      <div><label class="f" for="tRev">Revisar el</label><input type="date" id="tRev"></div>
+    </div>
+    <label class="switch"><input type="checkbox" id="tStar"> Importante</label>
+    <label class="f" for="tLogIn">Seguimiento</label>
+    <div class="log-add">
+      <input type="text" id="tLogIn" placeholder="Qué ha pasado: «He llamado, contestan el lunes»" maxlength="400">
+      <button class="btn sec" type="button" id="tLogAdd">Apuntar</button>
+    </div>
+    <ul class="log" id="tLog"></ul>
+    <div class="actions">
+      <button type="button" class="link" id="tDel">Borrar ticket</button>
+      <div class="r">
+        <button type="button" class="btn sec" data-close>Cerrar</button>
+        <button type="submit" class="btn">Guardar</button>
+      </div>
+    </div>
+  </form>
+
   <form class="sheet" id="difForm" autocomplete="off">
     <div class="grab"></div>
     <h2>Nueva difusión</h2>
@@ -724,6 +809,8 @@ function defaults(){
     ],
     lang: 'es',
     broadcasts: [],
+    tickets: [],
+    ticketSeq: 0,
     people: [],
     lists: [],
     events: [],
@@ -881,6 +968,8 @@ function render(){
   if (open) notes.push(`<button class="spill warn" type="button" data-go="recados">${ic('msg')}<span>${plural(open, 'recado', 'recados')} por entregar</span></button>`);
   if (lateLoans) notes.push(`<button class="spill err" type="button" data-go="prestamos">${ic('key')}<span>${plural(lateLoans, 'préstamo atrasado', 'préstamos atrasados')}</span></button>`);
   const rTot = db.routines.reduce((a, r) => a + r.items.length, 0), rDone = db.routines.reduce((a, r) => a + routineDone(r), 0);
+  const tkr = tkToReview().length;
+  if (tkr) notes.push(`<button class="spill err" type="button" data-go="tickets">${ic('ticket')}<span>${plural(tkr, 'ticket para revisar', 'tickets para revisar')}</span></button>`);
   if (rTot && rDone < rTot) notes.push(`<button class="spill warn" type="button" data-go="rutinas">${ic('rutina')}<span>Rutinas <span class="num">${rDone}/${rTot}</span></span></button>`);
   $('#hoyNotes').innerHTML = notes.join('');
   let hoy = groupHTML('late', g.late) + groupHTML('today', g.today) + groupHTML('tomorrow', g.tomorrow) + groupHTML('sin', g.sin.filter(t => t.star), 'Importantes sin fecha');
@@ -898,6 +987,7 @@ function render(){
   renderLists();
   renderEvents();
   renderDif();
+  renderTickets();
   renderNav();
   renderPeople();
   renderSettings();
@@ -1056,6 +1146,7 @@ const ICONS = {
   mega: '<path d="M3.5 10v4h3l7 4.5v-13L6.5 10z"/><path d="M17 9a4.5 4.5 0 0 1 0 6M19.3 6.6a8 8 0 0 1 0 10.8"/>',
   text: '<rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
   gear: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
+  ticket: '<path d="M3.5 7h17v3a2 2 0 0 0 0 4v3h-17v-3a2 2 0 0 0 0-4z"/><path d="M9 10.5h6M9 13.5h4"/>',
   dots: '<circle cx="5.5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor"/>'
 };
 const ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
@@ -1064,6 +1155,7 @@ const NAV = [
   { id:'todas', label:'Tareas', icon:'check', group:'Mi día' },
   { id:'rutinas', label:'Rutinas', icon:'rutina', group:'Mi día' },
   { id:'recados', label:'Recados', icon:'msg', group:'Recepción' },
+  { id:'tickets', label:'Tickets', icon:'ticket', group:'Recepción' },
   { id:'prestamos', label:'Préstamos', icon:'key', group:'Recepción' },
   { id:'listados', label:'Listados', icon:'table', group:'Recepción' },
   { id:'eventos', label:'Eventos', icon:'clock', group:'Recepción' },
@@ -1073,8 +1165,8 @@ const NAV = [
 ];
 const TABS = NAV.map(n => n.id);
 const MAIN = ['hoy', 'todas', 'recados', 'listados'];
-const COMPOSER = { hoy:'addForm', todas:'addForm', recados:'recForm', prestamos:'preForm', eventos:'evForm', difusion:'difForm', respuestas:'resForm' };
-const FAB_LABEL = { hoy:'Nueva tarea', todas:'Nueva tarea', rutinas:'Nueva rutina', recados:'Nuevo recado', prestamos:'Nuevo préstamo', listados:'Nuevo listado', eventos:'Nuevo evento', difusion:'Nueva difusión', respuestas:'Nueva respuesta' };
+const COMPOSER = { hoy:'addForm', todas:'addForm', recados:'recForm', tickets:'tkNewForm', prestamos:'preForm', eventos:'evForm', difusion:'difForm', respuestas:'resForm' };
+const FAB_LABEL = { hoy:'Nueva tarea', todas:'Nueva tarea', rutinas:'Nueva rutina', recados:'Nuevo recado', tickets:'Nuevo ticket', prestamos:'Nuevo préstamo', listados:'Nuevo listado', eventos:'Nuevo evento', difusion:'Nueva difusión', respuestas:'Nueva respuesta' };
 const HINT = {
   listados: ['Listados', 'Toca el nombre de una persona para añadir una nota o un importe. Con «Editar listado» cambias las casillas.'],
   rutinas: ['Rutinas', 'Marca los pasos a medida que los haces. Mañana empiezan de cero.'],
@@ -1087,6 +1179,7 @@ function fechaHoy(){ return fmtLong.format(new Date()).replace(/^./, c => c.toUp
 function badgeFor(id){
   if (id === 'hoy'){ const n = db.tasks.filter(t => !t.done && bucket(t) === 'late').length; return { n, late: true }; }
   if (id === 'recados') return { n: msgsOpen().length, late: false };
+  if (id === 'tickets') return { n: tkToReview().length, late: true };
   if (id === 'prestamos'){ const out = loansOut(); return { n: out.length, late: out.some(loanLate) }; }
   return { n: 0, late: false };
 }
@@ -1101,6 +1194,7 @@ function subFor(t){
     case 'todas': return plural(pend, 'pendiente', 'pendientes');
     case 'rutinas': return 'Se vacían solas cada día';
     case 'recados': return plural(msgsOpen().length, 'por entregar', 'por entregar');
+    case 'tickets': { const o = db.tickets.filter(t => t.status === 'abierto').length, w = db.tickets.filter(t => t.status === 'esperando').length; return `${plural(o, 'abierto', 'abiertos')} · ${w} esperando`; }
     case 'prestamos': return plural(loansOut().length, 'cosa prestada', 'cosas prestadas');
     case 'listados': return plural(db.lists.length, 'listado', 'listados');
     case 'eventos': return plural(db.events.length, 'evento', 'eventos');
@@ -1650,6 +1744,120 @@ $('#difList').addEventListener('click', async e => {
   }
 });
 
+/* ---------- Tickets ---------- */
+let tkFilter = 'open', tkQuery = '', tkRev = { d: 3 }, editingTk = null, tkStatusDraft = 'abierto';
+const TK_ST = { abierto:'Abierto', esperando:'Esperando', resuelto:'Resuelto' };
+const tkToReview = () => db.tickets.filter(t => t.status !== 'resuelto' && t.review && t.review <= today());
+function tkLog(t, text, sys = false){ t.log.unshift({ at: Date.now(), text, sys }); t.updated = Date.now(); }
+function ago(ts){
+  const days = daysBetween(iso(new Date(ts)), today());
+  return days <= 0 ? 'hoy' : days === 1 ? 'ayer' : `hace ${days} días`;
+}
+function renderTickets(){
+  const counts = { open: db.tickets.filter(t => t.status !== 'resuelto').length, esperando: db.tickets.filter(t => t.status === 'esperando').length, resuelto: db.tickets.filter(t => t.status === 'resuelto').length };
+  $('#tkFilters').innerHTML = [['open', 'Sin resolver', counts.open], ['esperando', 'Esperando', counts.esperando], ['resuelto', 'Resueltos', counts.resuelto]]
+    .map(([k, l, n]) => `<button class="pill" type="button" data-tkf="${k}" aria-pressed="${k === tkFilter}">${l} <span class="num">${n}</span></button>`).join('');
+  const q = fold(tkQuery);
+  const pass = t => tkFilter === 'open' ? t.status !== 'resuelto' : t.status === tkFilter;
+  const list = db.tickets.filter(t => pass(t) && (!q || fold([t.title, t.desc, t.who, ...t.log.map(l => l.text)].join(' ')).includes(q)))
+    .sort((a, b) => {
+      if (tkFilter === 'resuelto') return (b.resolved || 0) - (a.resolved || 0);
+      const da = !!a.review && a.review <= today(), dbb = !!b.review && b.review <= today();
+      if (da !== dbb) return da ? -1 : 1;
+      if (!!a.star !== !!b.star) return a.star ? -1 : 1;
+      return (a.review || '9999').localeCompare(b.review || '9999') || a.created - b.created;
+    });
+  if (!list.length){
+    $('#tkList').innerHTML = `<div class="empty"><p><b>${q ? 'No hay tickets con «' + esc(tkQuery.trim()) + '».' : tkFilter === 'resuelto' ? 'Todavía no has resuelto ningún ticket.' : 'No hay nada pendiente.'}</b></p><small>${q ? 'Prueba con otra palabra.' : 'Cuando algo se complique o dependa de otra persona, ábrelo con el botón +.'}</small></div>`;
+    return;
+  }
+  $('#tkList').innerHTML = list.map(t => {
+    const due = t.status !== 'resuelto' && t.review;
+    const late = due && t.review <= today();
+    const meta = [
+      `<span class="st st-${t.status}">${TK_ST[t.status]}</span>`,
+      t.who && t.status !== 'resuelto' ? `<span>Depende de ${esc(t.who)}</span>` : '',
+      t.status === 'resuelto' ? `<span>Resuelto ${esc(ago(t.resolved))}</span>` : `<span>Abierto ${esc(ago(t.created))}</span>`,
+      due ? `<span class="${late ? 'late' : ''}">${late ? (t.review < today() ? 'Tocaba revisar ' + esc(dayWord(t.review)) : 'Revisar hoy') : 'Revisar ' + esc(dayWord(t.review))}</span>` : ''
+    ].join('');
+    const last = t.log.find(l => !l.sys);
+    return `<div class="card tk${late ? ' late' : ''}${t.status === 'resuelto' ? ' done' : ''}" data-tk="${t.id}" role="button" tabindex="0">
+      <div class="card-head"><b><span class="num-id num">#${t.num}</span>${esc(t.title)}</b>${t.star ? '<span class="star" style="padding:0" aria-label="Importante">★</span>' : ''}</div>
+      <div class="tk-meta">${meta}</div>
+      ${last ? `<div class="tk-last">${esc(ago(last.at))}: ${esc(last.text)}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+$('#tkQ').oninput = e => { tkQuery = e.target.value; renderTickets(); };
+$('#tkFilters').onclick = e => { const b = e.target.closest('[data-tkf]'); if (b){ tkFilter = b.dataset.tkf; renderTickets(); } };
+function setTkRev(d, date){
+  tkRev = { d, date };
+  $$('#tkRevChips [data-rev]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rev === String(d)));
+  $('#tkRevChips [data-rev="fecha"]').textContent = d === 'fecha' ? fmtDay.format(parse(date)) : 'Elegir fecha';
+}
+$('#tkRevChips').onclick = e => {
+  const b = e.target.closest('[data-rev]'); if (!b) return;
+  if (b.dataset.rev === 'fecha') pickDate($('#tkRevDate'));
+  else setTkRev(b.dataset.rev === 'none' ? 'none' : Number(b.dataset.rev));
+};
+$('#tkRevDate').onchange = e => { if (e.target.value) setTkRev('fecha', e.target.value); e.target.value = ''; };
+$('#tkNewForm').onsubmit = e => {
+  e.preventDefault();
+  const title = $('#tkTitle').value.trim();
+  if (!title){ toast('err', 'Escribe qué pasa.'); $('#tkTitle').focus(); return; }
+  const who = person($('#tkWho').value);
+  const review = tkRev.d === 'none' ? null : tkRev.d === 'fecha' ? tkRev.date : iso(addDays(new Date(), tkRev.d));
+  db.ticketSeq = (db.ticketSeq || 0) + 1;
+  const t = { id: uid(), num: db.ticketSeq, title, desc: $('#tkDesc').value.trim(), status: who ? 'esperando' : 'abierto', who, review, star: $('#tkStar').checked, created: Date.now(), updated: Date.now(), resolved: null, log: [] };
+  tkLog(t, who ? `Abierto. Esperando a ${who}.` : 'Abierto.', true);
+  db.tickets.push(t);
+  e.target.reset(); setTkRev(3); save();
+  toast('ok', `Ticket #${t.num} abierto.`); doneCompose();
+};
+function renderTkLog(t){
+  $('#tLog').innerHTML = t.log.map(l => `<li class="${l.sys ? 'sys' : ''}"><small>${esc(stamp(l.at))}</small>${esc(l.text)}</li>`).join('');
+}
+function setTkStatus(st){ tkStatusDraft = st; $$('#tStatus [data-st]').forEach(b => b.setAttribute('aria-pressed', b.dataset.st === st)); }
+function openTicket(t){
+  editingTk = t.id;
+  $('#tkHead').textContent = `Ticket #${t.num}`;
+  $('#tTitle').value = t.title; $('#tDesc').value = t.desc || ''; $('#tWho').value = t.who || '';
+  $('#tRev').value = t.review || ''; $('#tStar').checked = !!t.star; $('#tLogIn').value = '';
+  setTkStatus(t.status); renderTkLog(t);
+  openPanel('tkForm');
+  $$('.tk.sel').forEach(x => x.classList.remove('sel'));
+}
+$('#tkList').addEventListener('click', e => { const c = e.target.closest('[data-tk]'); if (!c) return; const t = db.tickets.find(x => x.id === c.dataset.tk); if (t) openTicket(t); });
+$('#tkList').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ const c = e.target.closest('[data-tk]'); if (c){ e.preventDefault(); c.click(); } } });
+$('#tStatus').onclick = e => { const b = e.target.closest('[data-st]'); if (b) setTkStatus(b.dataset.st); };
+function addTkNote(){
+  const t = db.tickets.find(x => x.id === editingTk); const v = $('#tLogIn').value.trim();
+  if (!t || !v) return;
+  tkLog(t, v); $('#tLogIn').value = ''; save(); renderTkLog(t); $('#tLogIn').focus();
+}
+$('#tLogAdd').onclick = addTkNote;
+$('#tLogIn').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); addTkNote(); } });
+$('#tkForm').onsubmit = e => {
+  e.preventDefault();
+  const t = db.tickets.find(x => x.id === editingTk); if (!t) return;
+  const title = $('#tTitle').value.trim(); if (!title){ $('#tTitle').focus(); return; }
+  const who = person($('#tWho').value), st = tkStatusDraft;
+  if ($('#tLogIn').value.trim()) tkLog(t, $('#tLogIn').value.trim());
+  if (who !== (t.who || '') && who) tkLog(t, `Ahora depende de ${who}.`, true);
+  if (st !== t.status){
+    tkLog(t, st === 'resuelto' ? 'Resuelto.' : st === 'esperando' ? `Esperando${who ? ' a ' + who : ''}.` : (t.status === 'resuelto' ? 'Reabierto.' : 'Abierto.'), true);
+    t.resolved = st === 'resuelto' ? Date.now() : null;
+  }
+  Object.assign(t, { title, desc: $('#tDesc').value.trim(), who, review: $('#tRev').value || null, star: $('#tStar').checked, status: st, updated: Date.now() });
+  closePanel(); save();
+  toast('ok', st === 'resuelto' ? `Ticket #${t.num} resuelto.` : `Guardado: ticket #${t.num}.`);
+};
+$('#tDel').onclick = () => {
+  const i = db.tickets.findIndex(x => x.id === editingTk); if (i < 0) return;
+  const [t] = db.tickets.splice(i, 1); closePanel(); save();
+  toast('warn', `Ticket #${t.num} borrado.`, () => { db.tickets.splice(i, 0, t); save(); });
+};
+
 /* ---------- Eventos ---------- */
 const evTypeOf = id => db.eventTypes.find(t => t.id === id);
 function renderEvTypes(){
@@ -1774,7 +1982,7 @@ $('#clearOld').onclick = () => {
   toast('warn', `Borrados ${n} recados y préstamos cerrados.`, () => { db.messages = m; db.loans = l; save(); });
 };
 $('#exportBtn').onclick = () => {
-  const blob = new Blob([JSON.stringify({ app:'tareas', version:5, exported:new Date().toISOString(), ...db }, null, 2)], { type:'application/json' });
+  const blob = new Blob([JSON.stringify({ app:'tareas', version:6, exported:new Date().toISOString(), ...db }, null, 2)], { type:'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = `tareas-copia-${today()}.json`;
   document.body.appendChild(a); a.click(); a.remove();
