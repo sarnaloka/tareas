@@ -859,5 +859,36 @@ $("pdf").onclick=function(){
  var n=doc.getNumberOfPages();for(var i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(120,120,120);doc.text("Generado el "+F(new Date()),15,290);doc.text("Página "+i+" de "+n,195,290,{align:"right"})}
  doc.save("horas-profes-"+($("pm").value==="sem"?iso(a):iso(a).slice(0,7))+".pdf")};
 render();
+
+/* ---------- /23: «Mi día» lee de aquí lo que pasa ahora en clase ---------- */
+window.__23={
+ today:function(){
+  var now=new Date(),k=iso(now),nowM=now.getHours()*60+now.getMinutes(),cs=wdOf(now)<6?dayClasses(now):[];
+  var real=cs.filter(function(c){return stOf(k,c)!=="fes"}),h=real.reduce(function(s,c){return s+c.h},0);
+  var mk=function(c){var s=stOf(k,c),a=mins(c.s),r=rec[k+"|"+c.n]||{},T=teachers(k,c),flag="";
+   if(s==="aus")flag="Ausente"+(r.m?" · "+r.m:"");else if(s==="can")flag="Cancelada";else if(s==="fes")flag="Festivo";else if(s==="sus"&&!T.length)flag="Falta quién sustituye";else if(s==="ok"&&isAlt(c)&&!r.p)flag="Falta elegir quién la da";
+   var pend=(s==="ok"||s==="sus")?T.filter(function(n){return!arr[k+"|"+n]}):[];
+   return{key:k+"|"+c.n,s:c.s,n:c.n,h:fh(c.h),start:a,end:a+c.h*60,sala:salaOf(c),st:s,flag:flag,who:T.length?T:[c.t],sub:s==="sus"?c.t:"",
+    off:s==="aus"||s==="can"||s==="fes",late:pend.length>0&&nowM>=a-10,pend:pend,
+    arrived:T.filter(function(n){return arr[k+"|"+n]}).map(function(n){return[n,arr[k+"|"+n]]})}};
+  var cur=cs.filter(function(c){var a=mins(c.s);return a<=nowM&&nowM<a+c.h*60}).map(mk),
+      nxt=cs.filter(function(c){var a=mins(c.s);return a>nowM&&a<=nowM+120}).map(mk),
+      later=cs.filter(function(c){return mins(c.s)>nowM+120}).length;
+  var A=[],y=null;if(fest[k])A.push(["fes","Hoy es festivo: "+fest[k]]);
+  cs.forEach(function(c){var s=stOf(k,c),r=rec[k+"|"+c.n]||{};if(s==="aus")A.push(["bad",c.s+" "+c.n+": "+c.t+" ausente"+(r.m?" ("+r.m+")":"")]);else if(s==="sus")A.push(["sub",c.s+" "+c.n+": "+((r.w||"").trim()?r.w.trim()+" sustituye a "+c.t:"falta quién sustituye a "+c.t)]);else if(s==="can")A.push(["ig",c.s+" "+c.n+": cancelada"]);else if(s==="ok"&&isAlt(c)&&!r.p)A.push(["sub",c.s+" "+c.n+": falta elegir entre "+c.t]);if(c.x)A.push(["px",c.s+" "+c.n+": "+(c.rf?"recuperación de la clase del "+dlab(c.rf.k):"clase puntual")+" con "+c.t])});
+  abs.forEach(function(o){if(o.a<=k&&k<=o.b)A.push(["bad",o.n+" de "+(o.m||"ausencia").toLowerCase()+" hasta el "+dlab(o.b)+(o.w?" (le cubre "+o.w+")":"")])});
+  overlaps(cs).forEach(function(x){A.push(["bad","Coinciden en "+x[2]+": "+x[0].n+" y "+x[1].n])});
+  for(var d=add(day0(now),-1),g=0;g<7;g++,d=add(d,-1))if(bx.days[iso(d)]){y=d;break}
+  if(y){var nf=bxRows(y,y).rows.filter(function(r){return r.kd==="nof"&&!r.ig}).map(function(r){return r.n});if(nf.length)A.push(["bad",(iso(y)===iso(add(day0(now),-1))?"Ayer":DNAME[wdOf(y)]+" "+dlab(iso(y)))+" no fichó: "+joinY(nf)])}
+  var sd=$("tkEnv").textContent;if(/Mañana|hoy|Faltan [1-3] días/.test(sd))A.push(["sub","Envío de horas: "+sd.toLowerCase()]);
+  if(notes[k])A.push(["px","Nota: "+notes[k]]);
+  var salas=(CFG.salas||[]).map(function(sa){var inS=cs.filter(function(c){return salaOf(c)===sa&&["aus","can","fes"].indexOf(stOf(k,c))<0}),o=inS.filter(function(c){var a=mins(c.s);return a<=nowM&&nowM<a+c.h*60})[0],n=inS.filter(function(c){return mins(c.s)>nowM}).sort(function(a,b){return mins(a.s)-mins(b.s)})[0];
+   return{n:sa,busy:!!o,txt:o?"ocupada hasta las "+pad(Math.floor((mins(o.s)+o.h*60)/60))+":"+pad((mins(o.s)+o.h*60)%60):n?"libre hasta las "+n.s:"libre el resto del día"}});
+  return{k:k,nowM:nowM,total:cs.length,count:real.length,hours:fh(h),confirmed:!!conf[k],cur:cur,nxt:nxt,later:later,avisos:A,salas:salas}},
+ confirm:function(v){setConf(iso(new Date()),v!==false)},
+ arrive:function(key){var nw=new Date();arr[key]=pad(nw.getHours())+":"+pad(nw.getMinutes());sv("profes.arr",arr);render()},
+ unarrive:function(key){delete arr[key];sv("profes.arr",arr);render()},
+ open:function(key){var i=key.indexOf("|");view="hoy";dayCur=day0(new Date());render();openSheet(key.slice(0,i),key.slice(i+1))}
+};
 })();
 </script></body></html>

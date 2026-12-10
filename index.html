@@ -591,6 +591,44 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
   .topbar,.bottomnav,.side,.detail,dialog,.toasts .msg{background:#fff!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 
+/* Mi día + Horas: clases de hoy */
+.hc{background:rgba(255,255,255,.92);border:1px solid rgba(214,221,228,.75);border-radius:var(--r);box-shadow:var(--sh-1);padding:12px 14px;margin-bottom:14px}
+.hc-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hc-head b{font-size:16px;display:block}
+.hc-head .sub{color:var(--ink2);font-size:13.5px}
+.hc-head .ok{color:var(--ok-ink);font-weight:700}
+.hc-sec{font-size:13px;font-weight:700;color:var(--ink2);margin:12px 0 5px}
+.hcc{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:#f6f8fb;border-left:4px solid var(--blue);margin-bottom:6px;cursor:pointer;
+  transition:transform .4s var(--spring),box-shadow .2s}
+.hcc:hover{box-shadow:var(--sh-1)}
+.hcc:active{transform:scale(.98)}
+.hcc.now{background:var(--blue-soft)}
+.hcc.late{background:var(--err-bg);border-left-color:var(--err-ink)}
+.hcc.off{opacity:.6}
+.hcc-t{font-weight:700;min-width:44px;font-variant-numeric:tabular-nums}
+.hcc-m{flex:1;min-width:0}
+.hcc-m b{overflow-wrap:anywhere}
+.hcc-m small{color:var(--ink2)}
+.hcc-who{font-size:14px;color:var(--ink2)}
+.hcc-flag{display:block;font-size:13px;font-weight:700;color:var(--err-ink)}
+.hcc-flag.warn{color:var(--warn-ink)}
+.hcc-w{font-size:13px;color:var(--ink2);white-space:nowrap}
+.hc-arr{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.hc-arr .btn{min-height:32px;padding:3px 10px;font-size:13.5px}
+.hc-arr .done{font-size:13.5px;color:var(--ok-ink);font-weight:700}
+.hc-arr .done a{color:var(--ink2);margin-left:4px;text-decoration:none}
+.hav{font-size:14px;padding:6px 10px;border-radius:8px;margin-top:6px;background:#eef1f4;color:var(--ink2)}
+.hav.bad{background:var(--err-bg);color:var(--err-ink)}
+.hav.sub{background:var(--warn-bg);color:var(--warn-ink)}
+.hav.fes{background:var(--ok-bg);color:var(--ok-ink)}
+.hav.px{background:#fcecdd;color:#7a410d}
+.hc-salas{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hsala{font-size:13.5px;padding:4px 10px;border-radius:99px}
+.hsala.free{background:var(--ok-bg);color:var(--ok-ink)}
+.hsala.busy{background:var(--blue-soft);color:var(--blue)}
+.hc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13.5px;color:var(--ink2)}
+.hc-foot button{background:none;border:0;color:var(--blue);font-weight:700;padding:6px 0;cursor:pointer}
+
 /* Herramientas dentro de /23 */
 .tool-sec iframe{display:block;width:100%;height:var(--tool-h,80vh);border:0;background:transparent;color-scheme:light}
 body.tool-mode main{padding:0;max-width:none}
@@ -624,6 +662,7 @@ body.tool-mode .fab{display:none}
     <!-- HOY -->
     <section id="v-hoy">
       <div class="notes-today" id="hoyNotes"></div>
+      <div id="hoyClases"></div>
       <div id="hoyList"></div>
     </section>
 
@@ -1209,6 +1248,7 @@ function render(){
     hoy = `<div class="empty"><p><b>Nada para hoy ni para mañana.</b></p><small>${rest ? `Tienes ${plural(rest, 'tarea', 'tareas')} para más adelante en <a href="#" data-go="todas">Todas</a>.` : 'Escribe una tarea para empezar.'}</small></div>`;
   }
   $('#hoyList').innerHTML = hoy;
+  if (typeof renderHoyClases === 'function') renderHoyClases();
 
   renderAll(pend);
   renderRoutines();
@@ -1579,6 +1619,65 @@ document.addEventListener('pointerdown', e => {
   clearTimeout(el._rt); el._rt = setTimeout(() => el.classList.remove('rippling'), 700);
 });
 
+/* ---------- Mi día: clases de hoy (vienen de Horas) ---------- */
+const horasUsed = () => ['profes.sched', 'profes.vers', 'profes.rec', 'profes.conf'].some(k => localStorage.getItem(k));
+let hcBusy = false, hcOpenAv = false;
+function hm(m){ return pad(Math.floor(m / 60)) + ':' + pad(m % 60); }
+function inMin(m){ m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? `${h} h${r ? ' ' + r + ' min' : ''}` : `${r} min`; }
+async function renderHoyClases(){
+  const box = $('#hoyClases');
+  if (!horasUsed()){ box.innerHTML = ''; return; }
+  if (hcBusy) return; hcBusy = true;
+  try {
+    const fr = await loadTool('horas');
+    const api = fr.contentWindow && fr.contentWindow.__23;
+    if (!api){ box.innerHTML = ''; return; }
+    const d = api.today();
+    if (!d.total && !d.avisos.length){ box.innerHTML = ''; return; }
+    const card = (c, isNow) => {
+      const flagWarn = /elegir|sustituye/.test(c.flag) && c.st !== 'aus';
+      const who = c.who.map(esc).join(' / ') + (c.sub ? ` <small>(sustituye a ${esc(c.sub)})</small>` : '');
+      const arrs = c.arrived.map(([n, t]) => `<span class="done">✓ ${esc(n)} llegó ${esc(t)}<a href="#" data-hunarr="${esc(d.k + '|' + n)}" title="Deshacer" aria-label="Deshacer llegada de ${esc(n)}">✕</a></span>`)
+        .concat(c.pend.length && d.nowM >= c.start - 15 ? c.pend.map(n => `<button class="btn small" type="button" data-harr="${esc(d.k + '|' + n)}">Ha llegado ${esc(n)}</button>`) : []);
+      return `<div class="hcc${isNow ? ' now' : ''}${c.late ? ' late' : ''}${c.off ? ' off' : ''}" data-hopen="${esc(c.key)}" role="button" tabindex="0">
+        <span class="hcc-t">${esc(c.s)}</span>
+        <span class="hcc-m"><b>${esc(c.n)}</b>${c.sala ? ` <small>· ${esc(c.sala)}</small>` : ''}<span class="hcc-who"><br>${who}</span>
+          ${c.flag ? `<span class="hcc-flag${flagWarn ? ' warn' : ''}">${esc(c.flag)}</span>` : ''}
+          ${arrs.length ? `<span class="hc-arr">${arrs.join('')}</span>` : ''}</span>
+        <span class="hcc-w">${isNow ? 'hasta las ' + hm(c.end) : 'en ' + inMin(c.start - d.nowM)}</span>
+      </div>`;
+    };
+    const shown = d.cur.concat(d.nxt).filter(c => c.flag).map(c => c.s + ' ' + c.n + ':');
+    const av = d.avisos.filter(([k, t]) => !shown.some(p => t.startsWith(p))), showAv = hcOpenAv ? av : av.slice(0, 3);
+    let h = `<div class="hc">
+      <div class="hc-head"><div><b>Clases de hoy</b><span class="sub">${d.count ? `${plural(d.count, 'clase', 'clases')} · ${esc(d.hours)} h · ` : 'Sin clases · '}${d.confirmed ? '<span class="ok">día confirmado ✓</span>' : 'sin confirmar'}</span></div>
+        ${d.count ? `<button class="btn ${d.confirmed ? 'sec ' : ''}small" type="button" data-hconf="${d.confirmed ? 0 : 1}">${d.confirmed ? 'Quitar confirmación' : 'Confirmar día'}</button>` : ''}</div>`;
+    if (d.cur.length) h += `<div class="hc-sec">Ahora en clase</div>` + d.cur.map(c => card(c, true)).join('');
+    if (d.nxt.length) h += `<div class="hc-sec">Próximas 2 horas</div>` + d.nxt.map(c => card(c, false)).join('');
+    if (!d.cur.length && !d.nxt.length && d.count) h += `<div class="hc-sec">${d.later ? `Ahora no hay clase · ${plural(d.later, 'clase', 'clases')} más tarde` : 'Se acabaron las clases de hoy'}</div>`;
+    if (d.salas && d.salas.length && d.count) h += `<div class="hc-salas">${d.salas.map(x => `<span class="hsala ${x.busy ? 'busy' : 'free'}"><b>${esc(x.n)}</b> ${esc(x.txt)}</span>`).join('')}</div>`;
+    if (av.length) h += showAv.map(([k, t]) => `<div class="hav ${esc(k)}">${esc(t)}</div>`).join('');
+    h += `<div class="hc-foot"><span>${av.length > 3 ? `<button type="button" data-hmore>${hcOpenAv ? 'Ver menos avisos' : `Ver ${av.length - 3} avisos más`}</button>` : ''}</span><button type="button" data-go="horas">Abrir Horas</button></div></div>`;
+    box.innerHTML = h;
+  } catch(e){ box.innerHTML = ''; }
+  finally { hcBusy = false; }
+}
+$('#hoyClases').addEventListener('click', async e => {
+  const fr = toolFrame('horas'), api = fr && fr.contentWindow && fr.contentWindow.__23;
+  if (!api) return;
+  const conf = e.target.closest('[data-hconf]');
+  if (conf){ api.confirm(conf.dataset.hconf === '1'); buzz(); toast('ok', conf.dataset.hconf === '1' ? 'Día confirmado.' : 'Confirmación quitada.'); renderHoyClases(); return; }
+  const ar = e.target.closest('[data-harr]');
+  if (ar){ api.arrive(ar.dataset.harr); buzz(); renderHoyClases(); return; }
+  const un = e.target.closest('[data-hunarr]');
+  if (un){ e.preventDefault(); api.unarrive(un.dataset.hunarr); renderHoyClases(); return; }
+  if (e.target.closest('[data-hmore]')){ hcOpenAv = !hcOpenAv; renderHoyClases(); return; }
+  const op = e.target.closest('[data-hopen]');
+  if (op){ const key = op.dataset.hopen; go('horas'); setTimeout(() => api.open(key), 120); }
+});
+$('#hoyClases').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-hopen]')){ e.preventDefault(); e.target.click(); } });
+setInterval(() => { if (tab === 'hoy' && !document.hidden) renderHoyClases(); }, 30000);
+
 /* ---------- Herramientas: Caja, Horas y Festival ---------- */
 const TOOLS = { caja: { key: 'caja.', app: 'cierre-caja', msg: 'bkMsg', name: 'Caja' }, horas: { key: 'profes.', app: 'horas-profes', msg: 'bmsg', name: 'Horas' }, festival: { key: 'fest.', app: 'registro-festival', msg: 'bmsg', name: 'Festival' } };
 const TOOL_PREFIXES = ['caja.', 'profes.', 'fest.'];
@@ -1598,6 +1697,7 @@ function setToolMode(t){
   const isTool = !!TOOLS[t];
   document.body.classList.toggle('tool-mode', isTool);
   if (isTool){ loadTool(t); requestAnimationFrame(sizeTools); }
+  if (t === 'hoy') renderHoyClases();
 }
 addEventListener('resize', () => { if (TOOLS[tab]) sizeTools(); });
 

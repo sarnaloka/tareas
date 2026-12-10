@@ -1,5 +1,5 @@
 // Cambia este número cada vez que subas una versión nueva de index.html
-const VERSION = 'tareas-v11';
+const VERSION = 'tareas-v12';
 const FILES = ['./', './index.html', './manifest.json', './logo.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './herramientas/tools.css', './herramientas/caja.html', './herramientas/horas.html', './herramientas/festival.html', './vendor/jspdf.umd.min.js', './vendor/jspdf.plugin.autotable.min.js', './vendor/xlsx.full.min.js'];
 
 self.addEventListener('install', e => {
