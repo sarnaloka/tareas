@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tareas</title>
-<meta name="theme-color" content="#ffffff">
+<title>/23</title>
+<meta name="theme-color" content="#eef1f4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="/23">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -51,6 +55,43 @@ a{color:var(--blue)}
 .ticket.now{--c:var(--warn-ink);--s:var(--warn-bg)}
 .ticket.now.on{--c:var(--ink);--s:var(--sel)}
 main{padding:16px 12px calc(170px + env(safe-area-inset-bottom));max-width:820px;margin:0 auto;min-width:0}
+
+/* Subpestañas de cada área */
+.topbar{flex-wrap:wrap;row-gap:8px}
+.subtabs{flex-basis:100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px 0}
+.subtabs::-webkit-scrollbar{display:none}
+.subtabs:empty{display:none}
+.stb{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid #c5ced8;background:rgba(255,255,255,.85);border-radius:99px;
+  padding:5px 13px;font-size:14.5px;font-weight:700;color:var(--ink2);min-height:36px;cursor:pointer}
+.stb[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 3px 10px rgba(27,39,51,.22)}
+.stb .badge{position:static;margin:0;animation:none}
+.stb[aria-current="page"] .badge{background:#fff;color:var(--ink)}
+.stb[aria-current="page"] .badge.late{background:#ffd9d0;color:var(--err-ink)}
+#moreGrid{display:block}
+.more-grp .more-grid{grid-template-columns:repeat(3,1fr)}
+.more-grp h3{font-size:14px;color:var(--ink2);margin:14px 2px 6px}
+.more-grp:first-child h3{margin-top:4px}
+
+/* Táctil: sin zoom al escribir en iPhone ni doble toque */
+button,a,[role="button"],input,select,textarea,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (pointer:coarse){input,select,textarea{font-size:16px!important}}
+
+/* Sobre este software */
+.about-hero{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.about-hero img{width:84px;height:auto}
+.about-hero b{display:block;font-size:22px}
+.about-hero span{color:var(--ink2);font-size:14.5px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15px;margin:0}
+.kv dt{color:var(--ink2)}
+.kv dd{margin:0;font-variant-numeric:tabular-nums}
+.chg{margin:0;padding:0;list-style:none}
+.chg li{padding:10px 0;border-top:1px solid var(--line)}
+.chg li:first-child{border-top:0;padding-top:0}
+.chg b{display:block}
+.chg span{color:var(--ink2);font-size:14.5px}
+.lic{margin:0;padding-left:18px;font-size:14.5px;color:var(--ink2)}
+.lic li{margin:3px 0}
+.lic b{color:var(--ink)}
 
 /* Navegación */
 .nv{position:relative;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;
@@ -648,7 +689,7 @@ body.tool-mode .fab{display:none}
 <div class="stage">
   <header class="topbar">
     <img class="top-logo" src="logo.svg" alt="/23">
-    <div style="flex:1;min-width:0">
+    <div style="flex:1 1 auto;min-width:0">
       <h1 id="secTitle">Hoy</h1>
       <div class="sub" id="secSub"></div>
     </div>
@@ -656,6 +697,7 @@ body.tool-mode .fab{display:none}
       <button class="ticket late" id="tkLate" type="button"><b class="num" id="nLate">0</b><span>Atrasadas</span></button>
       <button class="ticket now" id="tkToday" type="button"><b class="num" id="nToday">0</b><span>Para hoy</span></button>
     </div>
+    <nav class="subtabs" id="subtabs" aria-label="Apartados"></nav>
   </header>
 
   <main>
@@ -741,6 +783,9 @@ body.tool-mode .fab{display:none}
     <section id="v-horas" class="tool-sec" hidden><iframe data-src="herramientas/horas.html" title="Horas de profes"></iframe></section>
     <section id="v-festival" class="tool-sec" hidden><iframe data-src="herramientas/festival.html" title="Registro del festival"></iframe></section>
 
+    <!-- SOBRE -->
+    <section id="v-sobre" hidden><div id="sobre"></div></section>
+
     <!-- AJUSTES -->
     <section id="v-ajustes" hidden>
       <div class="panel">
@@ -751,6 +796,15 @@ body.tool-mode .fab{display:none}
           <input type="text" id="tagInput" placeholder="Nueva etiqueta" aria-label="Nueva etiqueta" maxlength="24">
           <button class="btn sec" type="submit">Añadir</button>
         </form>
+      </div>
+      <div class="panel">
+        <h2>Caja, Horas y Festival</h2>
+        <p>Cada herramienta tiene sus propios ajustes (salas, turnos, quién cierra la caja…).</p>
+        <div class="row-btns">
+          <button class="btn sec" type="button" data-toolcfg="caja">Ajustes de Caja</button>
+          <button class="btn sec" type="button" data-toolcfg="horas">Ajustes de Horas</button>
+          <button class="btn sec" type="button" data-toolcfg="festival">Ajustes de Festival</button>
+        </div>
       </div>
       <div class="panel">
         <h2>Nombres guardados</h2>
@@ -787,7 +841,7 @@ body.tool-mode .fab{display:none}
       </div>
       <div class="panel">
         <h2>Instalar la app</h2>
-        <p>En Chrome, abre el menú ⋮ y elige «Instalar app» (en el móvil también puede salir como «Añadir a pantalla de inicio»).</p>
+        <p><b>iPhone:</b> en Safari, toca Compartir <span aria-hidden="true">⎋</span> y luego «Añadir a pantalla de inicio».<br><b>Mac:</b> en Safari, menú Archivo → «Añadir al Dock». En Chrome, menú ⋮ → «Instalar».</p>
         <button class="btn" id="installBtn" type="button" hidden>Instalar app</button>
       </div>
     </section>
@@ -1419,6 +1473,8 @@ const ICONS = {
   cash: '<rect x="3" y="6.5" width="18" height="12" rx="2"/><circle cx="12" cy="12.5" r="2.4"/><path d="M6.5 9.5v6M17.5 9.5v6"/>',
   hourglass: '<path d="M7 3.5h10M7 20.5h10M8 3.5c0 4.5 8 5 8 8.5s-8 4-8 8.5M16 3.5c0 4.5-8 5-8 8.5s8 4 8 8.5"/>',
   star: '<path d="M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/>',
+  briefcase: '<rect x="3.5" y="7" width="17" height="12.5" rx="2.2"/><path d="M9 7V5.3h6V7M3.5 12.5h17"/>',
   gear: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
   ticket: '<path d="M3.5 7h17v3a2 2 0 0 0 0 4v3h-17v-3a2 2 0 0 0 0-4z"/><path d="M9 10.5h6M9 13.5h4"/>',
   dots: '<circle cx="5.5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor"/>'
@@ -1438,16 +1494,30 @@ const NAV = [
   { id:'caja', label:'Caja', icon:'cash', group:'Gestión' },
   { id:'horas', label:'Horas', icon:'hourglass', group:'Gestión' },
   { id:'festival', label:'Festival', icon:'star', group:'Gestión' },
-  { id:'ajustes', label:'Ajustes', icon:'gear', group:'' }
+  { id:'ajustes', label:'General', icon:'gear', group:'' },
+  { id:'sobre', label:'Sobre /23', icon:'info', group:'' }
 ];
 const TABS = NAV.map(n => n.id);
-const MAIN = ['hoy', 'todas', 'recados', 'listados'];
+const AREAS = [
+  { id:'hoy', label:'Hoy', icon:'sun', pages:['hoy'] },
+  { id:'tareas', label:'Tareas', icon:'check', pages:['todas', 'rutinas'] },
+  { id:'recepcion', label:'Recepción', icon:'msg', pages:['recados', 'tickets', 'prestamos', 'eventos'] },
+  { id:'gestion', label:'Gestión', icon:'briefcase', pages:['caja', 'horas', 'festival'] },
+  { id:'comunicacion', label:'Comunicación', icon:'mega', pages:['difusion', 'respuestas', 'listados'] },
+  { id:'ajustes', label:'Ajustes', icon:'gear', pages:['ajustes', 'sobre'] }
+];
+const MAIN_AREAS = ['hoy', 'tareas', 'recepcion', 'gestion'];
+const areaOf = t => AREAS.find(a => a.pages.includes(t)) || AREAS[0];
+const pageOf = id => NAV.find(i => i.id === id);
+const lastPage = {};
 const COMPOSER = { hoy:'addForm', todas:'addForm', recados:'recForm', tickets:'tkNewForm', prestamos:'preForm', eventos:'evForm', difusion:'difForm', respuestas:'resForm' };
 const FAB_LABEL = { hoy:'Nueva tarea', todas:'Nueva tarea', rutinas:'Nueva rutina', recados:'Nuevo recado', tickets:'Nuevo ticket', prestamos:'Nuevo préstamo', listados:'Nuevo listado', eventos:'Nuevo evento', difusion:'Nueva difusión', respuestas:'Nueva respuesta' };
 const HINT = {
   listados: ['Listados', 'Toca el nombre de una persona para añadir una nota o un importe. Con «Editar listado» cambias las casillas.'],
   rutinas: ['Rutinas', 'Marca los pasos a medida que los haces. Mañana empiezan de cero.'],
-  ajustes: ['Ajustes', 'Etiquetas, nombres guardados, tipos de evento y copia de seguridad.']
+  ajustes: ['Ajustes', 'Etiquetas, nombres guardados, tipos de evento, ajustes de cada herramienta y copia de seguridad.'],
+  sobre: ['Sobre /23', 'Versión, novedades, privacidad y licencias.'],
+  caja: ['Caja', ''], horas: ['Horas', ''], festival: ['Festival', '']
 };
 const wideMQ = matchMedia('(min-width:1200px)');
 let editing = false, panelForm = null;
@@ -1483,38 +1553,57 @@ function subFor(t){
     default: return '';
   }
 }
+function badgeArea(a){
+  const bs = a.pages.map(badgeFor);
+  return { n: bs.reduce((x, b) => x + b.n, 0), late: bs.some(b => b.n && b.late) };
+}
+function areaBtn(a){
+  const b = badgeArea(a), cur = areaOf(tab).id === a.id;
+  return `<button class="nv" type="button" data-area="${a.id}"${cur ? ' aria-current="page"' : ''} title="${a.label}"><span class="ic">${ic(a.icon)}</span><span class="lb">${a.label}</span>${b.n ? `<span class="badge num${b.late ? ' late' : ''}">${b.n}</span>` : ''}</button>`;
+}
+function renderSubtabs(){
+  const a = areaOf(tab);
+  $('#subtabs').innerHTML = a.pages.length > 1 ? a.pages.map(id => {
+    const p = pageOf(id), b = badgeFor(id);
+    return `<button class="stb" type="button" data-nav="${id}"${id === tab ? ' aria-current="page"' : ''}>${p.label}${b.n ? `<span class="badge num${b.late ? ' late' : ''}">${b.n}</span>` : ''}</button>`;
+  }).join('') : '';
+  const cur = $('#subtabs [aria-current]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
 let navSig = '';
 function renderNav(){
-  const sig = NAV.map(i => { const b = badgeFor(i.id); return i.id + b.n + b.late; }).join() + fechaHoy();
+  const a = areaOf(tab);
+  $('#secTitle').textContent = a.label;
+  $('#secSub').textContent = subFor(tab);
+  renderSubtabs();
+  const sig = AREAS.map(x => { const b = badgeArea(x); return x.id + b.n + b.late; }).join() + fechaHoy();
+  const inMain = MAIN_AREAS.includes(a.id);
   if (sig === navSig && $('#side').children.length){
-    $$('[data-nav]').forEach(b => b.dataset.nav === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-    $$('[data-more]').forEach(b => MAIN.includes(tab) ? b.removeAttribute('aria-current') : b.setAttribute('aria-current', 'page'));
-    $('#secSub').textContent = subFor(tab);
+    $$('[data-area]').forEach(b => b.dataset.area === a.id ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+    $$('[data-more]').forEach(b => inMain ? b.removeAttribute('aria-current') : b.setAttribute('aria-current', 'page'));
+    $$('#moreGrid [data-nav]').forEach(b => b.dataset.nav === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
     return;
   }
   navSig = sig;
-  const extras = NAV.filter(i => !MAIN.includes(i.id));
-  const eb = extras.map(i => badgeFor(i.id));
-  const moreN = eb.reduce((a, b) => a + b.n, 0), moreLate = eb.some(b => b.n && b.late);
-  const more = `<button class="nv more" type="button" data-more${MAIN.includes(tab) ? '' : ' aria-current="page"'}><span class="ic">${ic('dots')}</span><span class="lb">Más</span>${moreN ? `<span class="badge num${moreLate ? ' late' : ''}">${moreN}</span>` : ''}</button>`;
-  $('#bottomnav').innerHTML = NAV.filter(i => MAIN.includes(i.id)).map(i => navBtn(i)).join('') + more;
-  let side = `<div class="brand"><img class="logo" src="logo.svg" alt="/23"><div class="brand-txt"><b>Tareas</b><span>${esc(subFor('hoy'))}</span></div></div>`, g = null;
-  NAV.forEach(i => {
-    if (i.group !== g){ g = i.group; side += g ? `<div class="grp">${g}</div>` : '<div class="grp" aria-hidden="true"></div>'; }
-    side += navBtn(i, MAIN.includes(i.id) ? '' : 'extra');
-  });
-  side += more + '<div class="shortcuts"><b>N</b> crear · <b>/</b> buscar · <b>1</b>–<b>0</b> secciones</div>';
-  $('#side').innerHTML = side;
-  $('#moreGrid').innerHTML = extras.map(i => navBtn(i)).join('');
+  const extras = AREAS.filter(x => !MAIN_AREAS.includes(x.id));
+  const eb = extras.map(badgeArea);
+  const moreN = eb.reduce((x, b) => x + b.n, 0), moreLate = eb.some(b => b.n && b.late);
+  const more = `<button class="nv more" type="button" data-more${inMain ? '' : ' aria-current="page"'}><span class="ic">${ic('dots')}</span><span class="lb">Más</span>${moreN ? `<span class="badge num${moreLate ? ' late' : ''}">${moreN}</span>` : ''}</button>`;
+  $('#bottomnav').innerHTML = AREAS.filter(x => MAIN_AREAS.includes(x.id)).map(areaBtn).join('') + more;
+  $('#side').innerHTML = `<div class="brand"><img class="logo" src="logo.svg" alt="/23"><div class="brand-txt"><b>Recepción</b><span>${esc(subFor('hoy'))}</span></div></div>`
+    + AREAS.map(areaBtn).join('')
+    + '<div class="shortcuts"><b>N</b> crear · <b>/</b> buscar · <b>1</b>–<b>6</b> áreas</div>';
+  $('#moreGrid').innerHTML = extras.map(x => `<div class="more-grp"><h3>${x.label}</h3><div class="more-grid">${x.pages.map(id => navBtn(pageOf(id))).join('')}</div></div>`).join('');
   ['#bottomnav', '#side'].forEach(sel => { const n = $(sel); n.insertAdjacentHTML('afterbegin', '<span class="blob" aria-hidden="true"></span>'); n.classList.add('has-blob'); });
   requestAnimationFrame(() => moveBlobs(false));
-  $('#secSub').textContent = subFor(tab);
 }
 document.addEventListener('click', e => {
+  const ar = e.target.closest('[data-area]');
+  if (ar){ const a = AREAS.find(x => x.id === ar.dataset.area); go(lastPage[a.id] || a.pages[0]); return; }
   const n = e.target.closest('[data-nav]');
   if (n){ if ($('#moreDlg').open) $('#moreDlg').close(); go(n.dataset.nav); return; }
   if (e.target.closest('[data-more]')) $('#moreDlg').showModal();
-  const a = e.target.closest('[data-go]'); if (a){ e.preventDefault(); go(a.dataset.go); }
+  const g = e.target.closest('[data-go]'); if (g){ e.preventDefault(); go(g.dataset.go); }
+  const tc = e.target.closest('[data-toolcfg]'); if (tc) openToolSettings(tc.dataset.toolcfg);
 });
 $('#moreDlg').addEventListener('click', e => { if (e.target === $('#moreDlg')) $('#moreDlg').close(); });
 
@@ -1619,6 +1708,83 @@ document.addEventListener('pointerdown', e => {
   clearTimeout(el._rt); el._rt = setTimeout(() => el.classList.remove('rippling'), 700);
 });
 
+/* ---------- Ajustes de cada herramienta ---------- */
+const TOOL_CFG_TAB = { caja: '[data-v="aju"]', horas: '[data-t="aju"]', festival: '[data-v="cfg"]' };
+async function openToolSettings(id){
+  go(id);
+  const fr = await loadTool(id);
+  setTimeout(() => { const b = fr.contentDocument && fr.contentDocument.querySelector(TOOL_CFG_TAB[id]); if (b) b.click(); }, 60);
+}
+
+/* ---------- Sobre este software ---------- */
+const APP_VERSION = '2.0', APP_DATE = '2026-12-10';
+const CHANGELOG = [
+  ['2.0', 'diciembre de 2026', 'Todo ordenado en seis áreas con un mismo estilo. Caja, Horas y Festival dentro de la app. «Hoy» con las clases del día. Copia de seguridad única. Este apartado.'],
+  ['1.5', 'diciembre de 2026', 'Tickets, Difusión, logo /23, cristal y movimiento, deslizar para completar.'],
+  ['1.0', 'diciembre de 2026', 'Tareas con fechas, rutinas, recados, préstamos, listados, eventos y respuestas rápidas.']
+];
+function storageKB(){
+  let n = 0;
+  for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); n += (k.length + (localStorage.getItem(k) || '').length) * 2; }
+  return n / 1024;
+}
+function renderSobre(){
+  const kb = storageKB();
+  const counts = [
+    [db.tasks.length, 'tarea', 'tareas'], [db.messages.length, 'recado', 'recados'], [db.tickets.length, 'ticket', 'tickets'],
+    [db.loans.length, 'préstamo', 'préstamos'], [db.lists.length, 'listado', 'listados'], [db.events.length, 'evento', 'eventos'],
+    [db.broadcasts.length, 'difusión', 'difusiones'], [db.replies.length, 'respuesta', 'respuestas']
+  ].filter(c => c[0]).map(c => plural(c[0], c[1], c[2]));
+  const tools = Object.keys(TOOLS).filter(id => Object.keys(toolSnapshot()).some(k => k.startsWith(TOOLS[id].key))).map(id => TOOLS[id].name);
+  $('#sobre').innerHTML = `
+    <div class="panel">
+      <div class="about-hero"><img src="logo.svg" alt="/23"><div><b>/23 · Recepción</b><span>Versión ${APP_VERSION} · ${fmtDay.format(parse(APP_DATE))}</span></div></div>
+      <dl class="kv" style="margin-top:12px">
+        <dt>Creadora</dt><dd>sarnaloka</dd>
+        <dt>Código</dt><dd><a href="https://github.com/sarnaloka/tareas" target="_blank" rel="noopener">github.com/sarnaloka/tareas</a></dd>
+        <dt>Funciona en</dt><dd>iPhone, Mac y cualquier navegador actual, también sin conexión</dd>
+      </dl>
+      <div class="row-btns" style="margin-top:14px"><button class="btn" type="button" id="updBtn">Buscar actualización</button></div>
+      <div id="updMsg"></div>
+    </div>
+    <div class="panel">
+      <h2>Tus datos</h2>
+      <p>Todo se guarda solo en este dispositivo. No hay cuentas, ni servidores, ni nada que salga de aquí: lo que hay en internet es el programa, no tus datos.</p>
+      <dl class="kv">
+        <dt>Ocupan</dt><dd>${kb < 1024 ? Math.max(1, Math.round(kb)) + ' KB' : (kb / 1024).toFixed(1).replace('.', ',') + ' MB'}</dd>
+        <dt>Guardado</dt><dd>${counts.length ? esc(counts.join(' · ')) : 'Todavía nada'}${tools.length ? ' · datos de ' + esc(tools.join(', ')) : ''}</dd>
+      </dl>
+      <div class="row-btns" style="margin-top:12px"><button class="btn sec" type="button" data-go="ajustes">Copia de seguridad</button></div>
+    </div>
+    <div class="panel">
+      <h2>Novedades</h2>
+      <ul class="chg">${CHANGELOG.map(([v, d, t]) => `<li><b>Versión ${v} · ${d}</b><span>${esc(t)}</span></li>`).join('')}</ul>
+    </div>
+    <div class="panel">
+      <h2>Hecho con</h2>
+      <ul class="lic">
+        <li><b>jsPDF</b> y <b>jsPDF-AutoTable</b>, para los PDF de Caja y Horas · licencia MIT</li>
+        <li><b>SheetJS</b> (edición Community), para leer el Excel de Caja · licencia Apache 2.0</li>
+        <li><b>Atkinson Hyperlegible</b>, la letra · licencia SIL Open Font</li>
+        <li><b>Peace Sans</b>, la letra del logo · licencia SIL Open Font</li>
+      </ul>
+    </div>`;
+  $('#updBtn').onclick = checkUpdate;
+}
+async function checkUpdate(){
+  const msg = t => { $('#updMsg').innerHTML = `<div class="msg ok inline-msg">${esc(t)}</div>`; };
+  if (!('serviceWorker' in navigator)){ msg('Este navegador se actualiza solo al recargar la página.'); return; }
+  const reg = await navigator.serviceWorker.getRegistration();
+  if (!reg){ msg('Recarga la página para tener la última versión.'); return; }
+  msg('Buscando…');
+  try { await reg.update(); } catch(e){ msg('No hay conexión. Prueba más tarde.'); return; }
+  if (reg.installing || reg.waiting){
+    msg('Hay una versión nueva. Se abre en un momento.');
+    navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
+    setTimeout(() => location.reload(), 2500);
+  } else msg(`Ya tienes la última versión (${APP_VERSION}).`);
+}
+
 /* ---------- Mi día: clases de hoy (vienen de Horas) ---------- */
 const horasUsed = () => ['profes.sched', 'profes.vers', 'profes.rec', 'profes.conf'].some(k => localStorage.getItem(k));
 let hcBusy = false, hcOpenAv = false;
@@ -1704,9 +1870,10 @@ addEventListener('resize', () => { if (TOOLS[tab]) sizeTools(); });
 function goNow(t, push){
   tab = t;
   TABS.forEach(k => $('#v-' + k).hidden = k !== t);
-  const item = NAV.find(i => i.id === t);
-  $('#secTitle').textContent = item.label;
-  document.title = item.label + ' · Tareas';
+  const item = pageOf(t), area = areaOf(t);
+  lastPage[area.id] = t;
+  document.title = (area.pages.length > 1 ? item.label + ' · ' : '') + area.label + ' · /23';
+  if (t === 'sobre') renderSobre();
   $('#tickets').hidden = t !== 'hoy';
   setToolMode(t);
   $('#fab').hidden = !FAB_LABEL[t];
@@ -2491,7 +2658,7 @@ document.addEventListener('keydown', e => {
   if (e.target.closest('input,textarea,select') || $('#panelDlg').open || $('#moreDlg').open) return;
   if (e.key === 'n' || e.key === 'N'){ e.preventDefault(); openComposer(); }
   else if (e.key === '/'){ const sInput = $('#v-' + tab + ' input[type=search]'); if (sInput){ e.preventDefault(); sInput.focus(); } }
-  else if (/^[0-9]$/.test(e.key)){ const i = e.key === '0' ? 9 : Number(e.key) - 1; if (NAV[i]){ e.preventDefault(); go(NAV[i].id); } }
+  else if (/^[1-6]$/.test(e.key)){ const a = AREAS[Number(e.key) - 1]; e.preventDefault(); go(lastPage[a.id] || a.pages[0]); }
 });
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && !editing && !$('#panelDlg').open){ db = load(); render(); }
