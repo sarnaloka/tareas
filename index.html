@@ -6,8 +6,9 @@
 <title>Tareas</title>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
@@ -568,6 +569,24 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
   .toasts{bottom:24px}
   main{padding-bottom:60px}
 }
+/* Logo */
+.top-logo{height:22px;width:auto;flex:none;margin-right:-2px}
+.brand .logo{display:block;height:auto}
+@media (min-width:700px){
+  .top-logo{display:none}
+  .brand{display:block;padding:2px 0 10px}
+  .brand .logo{width:54px;margin:0 auto}
+  .brand-txt{display:none}
+}
+@media (min-width:1200px){
+  .brand{display:flex;align-items:center;gap:12px;padding:4px 12px 12px}
+  .brand .logo{width:50px;margin:0}
+  .brand-txt{display:block;min-width:0}
+  .brand-txt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .brand-txt b{display:block;font-size:20px;line-height:1.1}
+  .brand-txt span{color:var(--ink2);font-size:13px}
+}
+
 @media (prefers-reduced-transparency:reduce){
   .topbar,.bottomnav,.side,.detail,dialog,.toasts .msg{background:#fff!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
@@ -581,7 +600,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 
 <div class="stage">
   <header class="topbar">
-    <div>
+    <img class="top-logo" src="logo.svg" alt="/23">
+    <div style="flex:1;min-width:0">
       <h1 id="secTitle">Hoy</h1>
       <div class="sub" id="secSub"></div>
     </div>
@@ -1414,7 +1434,7 @@ function renderNav(){
   const moreN = eb.reduce((a, b) => a + b.n, 0), moreLate = eb.some(b => b.n && b.late);
   const more = `<button class="nv more" type="button" data-more${MAIN.includes(tab) ? '' : ' aria-current="page"'}><span class="ic">${ic('dots')}</span><span class="lb">Más</span>${moreN ? `<span class="badge num${moreLate ? ' late' : ''}">${moreN}</span>` : ''}</button>`;
   $('#bottomnav').innerHTML = NAV.filter(i => MAIN.includes(i.id)).map(i => navBtn(i)).join('') + more;
-  let side = `<div class="brand"><b>Tareas</b><span>${esc(fechaHoy())}</span></div>`, g = null;
+  let side = `<div class="brand"><img class="logo" src="logo.svg" alt="/23"><div class="brand-txt"><b>Tareas</b><span>${esc(subFor('hoy'))}</span></div></div>`, g = null;
   NAV.forEach(i => {
     if (i.group !== g){ g = i.group; side += g ? `<div class="grp">${g}</div>` : '<div class="grp" aria-hidden="true"></div>'; }
     side += navBtn(i, MAIN.includes(i.id) ? '' : 'extra');
