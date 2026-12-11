@@ -663,10 +663,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .hav.sub{background:var(--warn-bg);color:var(--warn-ink)}
 .hav.fes{background:var(--ok-bg);color:var(--ok-ink)}
 .hav.px{background:#fcecdd;color:#7a410d}
-.hc-salas{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.hsala{font-size:13.5px;padding:4px 10px;border-radius:99px}
-.hsala.free{background:var(--ok-bg);color:var(--ok-ink)}
-.hsala.busy{background:var(--blue-soft);color:var(--blue)}
+.hc-salas{display:flex;flex-direction:column;gap:5px}
+.hsala{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 10px;font-size:14px;padding:7px 10px;border-radius:10px;border-left:4px solid}
+.hsala.free{background:#eef8f2;border-left-color:var(--ok-ink);color:var(--ink)}
+.hsala.busy{background:var(--blue-soft);border-left-color:var(--blue);color:var(--ink)}
+.hs-n{font-weight:700;white-space:nowrap}
+.hsala.free .hs-n{color:var(--ok-ink)}.hsala.busy .hs-n{color:var(--blue)}
+.hs-c{min-width:0;overflow-wrap:anywhere}
+.hs-t{font-size:13px;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:420px){.hsala{grid-template-columns:auto 1fr}.hs-t{grid-column:2}}
 .hc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13.5px;color:var(--ink2)}
 .hc-foot button{background:none;border:0;color:var(--blue);font-weight:700;padding:6px 0;cursor:pointer}
 
@@ -1717,8 +1722,9 @@ async function openToolSettings(id){
 }
 
 /* ---------- Sobre este software ---------- */
-const APP_VERSION = '2.2', APP_DATE = '2026-12-11';
+const APP_VERSION = '2.3', APP_DATE = '2026-12-11';
 const CHANGELOG = [
+  ['2.3', 'diciembre de 2026', 'Las salas dicen qué clase hay y quién la da. Clases con el mismo nombre y profes distintas pueden tener cada una su sala.'],
   ['2.2', 'diciembre de 2026', 'Mapa de fichajes en Horas: cada profe y cada día de un vistazo, con el detalle al tocar.'],
   ['2.1', 'diciembre de 2026', 'Caja pensada para el dedo: botones − / + para contar, pasos del cierre arriba y el resultado siempre a la vista.'],
   ['2.0', 'diciembre de 2026', 'Todo ordenado en seis áreas con un mismo estilo. Caja, Horas y Festival dentro de la app. «Hoy» con las clases del día. Copia de seguridad única. Este apartado.'],
@@ -1823,7 +1829,12 @@ async function renderHoyClases(){
     if (d.cur.length) h += `<div class="hc-sec">Ahora en clase</div>` + d.cur.map(c => card(c, true)).join('');
     if (d.nxt.length) h += `<div class="hc-sec">Próximas 2 horas</div>` + d.nxt.map(c => card(c, false)).join('');
     if (!d.cur.length && !d.nxt.length && d.count) h += `<div class="hc-sec">${d.later ? `Ahora no hay clase · ${plural(d.later, 'clase', 'clases')} más tarde` : 'Se acabaron las clases de hoy'}</div>`;
-    if (d.salas && d.salas.length && d.count) h += `<div class="hc-salas">${d.salas.map(x => `<span class="hsala ${x.busy ? 'busy' : 'free'}"><b>${esc(x.n)}</b> ${esc(x.txt)}</span>`).join('')}</div>`;
+    if (d.salas && d.salas.length && d.count) h += `<div class="hc-sec">Salas</div><div class="hc-salas">${d.salas.map(x => {
+      const what = x.busy ? `<span class="hs-c"><b>${esc(x.cls)}</b> · ${esc(x.who)}</span><span class="hs-t">hasta las ${esc(x.until)}</span>`
+        : x.next ? `<span class="hs-c">Libre · luego <b>${esc(x.next.n)}</b> · ${esc(x.next.who)}</span><span class="hs-t">a las ${esc(x.next.at)}</span>`
+        : `<span class="hs-c">Libre el resto del día</span><span class="hs-t"></span>`;
+      return `<div class="hsala ${x.busy ? 'busy' : 'free'}"><span class="hs-n">${esc(x.n)}</span>${what}</div>`;
+    }).join('')}</div>`;
     if (av.length) h += showAv.map(([k, t]) => `<div class="hav ${esc(k)}">${esc(t)}</div>`).join('');
     h += `<div class="hc-foot"><span>${av.length > 3 ? `<button type="button" data-hmore>${hcOpenAv ? 'Ver menos avisos' : `Ver ${av.length - 3} avisos más`}</button>` : ''}</span><button type="button" data-go="horas">Abrir Horas</button></div></div>`;
     box.innerHTML = h;
