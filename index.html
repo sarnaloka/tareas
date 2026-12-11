@@ -1761,9 +1761,15 @@ async function openToolSettings(id){
 }
 
 /* ---------- Sobre este software ---------- */
-const APP_VERSION = '2.4', APP_DATE = '2026-12-11';
+const APP_VERSION = '2.5', APP_DATE = '2026-12-11';
 /* Cada versión: nuevo (lo que no había), mejor (lo que ya había y ahora va mejor), arreglado (fallos corregidos) */
 const CHANGELOG = [
+  { v: '2.5', d: 'diciembre de 2026',
+    nuevo: ['Festival: precio de las entradas de cada turno y cambio inicial de la caja, en Festival → Ajustes → Precios y caja.',
+      'Festival: antes de guardar un registro sale una pantalla para comprobarlo, con lo que hay que cobrar, la forma de pago y el cambio que tienes que devolver.',
+      'Festival: pestaña Caja con el dinero que tiene que haber en la caja, lo cobrado por forma de pago y por turno, y cada cobro con su importe.'],
+    mejor: ['Festival: el listado y el CSV llevan el importe y la forma de pago de cada registro.',
+      'Festival: si cambias las entradas de un registro, te dice cuánto cobrar de más o devolver.'] },
   { v: '2.4', d: 'diciembre de 2026',
     nuevo: ['Al abrir una versión nueva sale esta pantalla con lo que ha cambiado.'],
     mejor: ['En «Sobre /23», las novedades de cada versión van separadas en nuevo, mejor y arreglado.'] },

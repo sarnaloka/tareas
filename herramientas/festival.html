@@ -101,7 +101,45 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}.tk{word-break:break-w
  body{background:#fff}.top .turns,.views,.tools,#v-reg,#v-cfg,.del,.noprint{display:none!important}
  .top{border:0}.panel{border:0;padding:0}#v-list{display:block!important}tbody tr:hover{background:none}
 }
-</style><link rel="stylesheet" href="tools.css">
+</style><style>
+/* /23: precios, confirmación y caja */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo label{margin-top:10px}
+@media(max-width:520px){.duo{grid-template-columns:1fr}}
+#fcf{border:0;border-radius:14px;padding:0;width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);background:#fff;color:var(--ink);box-shadow:0 20px 60px rgba(27,39,51,.3)}
+#fcf::backdrop{background:rgba(27,39,51,.45)}
+.fcf{padding:20px}
+.fcf h2{font-size:15px;color:var(--soft);margin:0 0 8px}
+.fcf-who{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fcf-who b{font-size:24px;line-height:1.15;word-break:break-word}
+.fcf-who .pill{flex:none}
+.fcf-tix{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--bg)}
+#fcfX{color:var(--soft);font-size:14.5px;margin-top:2px;font-variant-numeric:tabular-nums;word-break:break-word}
+#fcfNt{font-size:14.5px;margin-top:4px}#fcfNt:empty{display:none}
+.fcf-tot{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.fcf-tot span{color:var(--soft);font-variant-numeric:tabular-nums}
+.fcf-tot b{font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.fpay{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.fpay button{border:1px solid #b9c4cf;background:#fff;border-radius:8px;padding:11px 2px;font-weight:700;font-size:14px;cursor:pointer;min-width:0}
+.fpay button[aria-checked="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.fcf .actions .btn{flex:1}
+@media(max-width:520px){#fcf{margin:auto auto 0;width:100%;max-width:none;max-height:94%;border-radius:16px 16px 0 0}.fcf{padding-bottom:calc(20px + env(safe-area-inset-bottom))}.fpay{grid-template-columns:1fr 1fr}}
+@media(max-width:699px){html.embedded #fcf{margin:auto 8px 96px;width:calc(100% - 16px);max-height:calc(100% - 110px);border-radius:16px}html.embedded .fcf{padding-bottom:18px}}
+td small.pay{display:block;color:var(--soft);font-size:12.5px;font-weight:400}
+td.r,th.r{text-align:right}
+.caja{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.caja{grid-template-columns:1fr}}
+#cjNoP{grid-column:1/-1}
+.cj-lab{font-weight:700;color:var(--soft);font-size:15px}
+.cj-big{font-size:44px;font-weight:700;line-height:1.05;margin:4px 0 4px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.cj-sub{color:var(--soft);font-size:14.5px}
+.cjt{margin-top:16px}
+.cjt td{padding:8px 4px;font-size:15px}
+.cjt td:first-child{padding-left:0}.cjt td:last-child{padding-right:0}
+.cjt tr.tot td{font-weight:700;border-bottom:0}
+#cjMov tbody tr td:first-child{color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media print{body[data-pr="caja"] #v-list{display:none!important}body[data-pr="caja"] #v-caja{display:block!important}body[data-pr="caja"] #cjSum{margin-bottom:24px}}
+</style>
+<link rel="stylesheet" href="tools.css">
 </head><body>
 <header class="top"><div class="wrap">
  <h1 id="ttl">Festival</h1>
@@ -112,6 +150,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}.tk{word-break:break-w
 <nav class="views" role="tablist">
  <button role="tab" data-v="reg" aria-selected="true">Registrar</button>
  <button role="tab" data-v="list" aria-selected="false">Listado</button>
+ <button role="tab" data-v="caja" aria-selected="false">Caja</button>
  <button role="tab" data-v="cfg" aria-selected="false">Ajustes</button>
 </nav>
 
@@ -155,6 +194,26 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}.tk{word-break:break-w
  <div class="help noprint">Toca una fila para editarla. El CSV incluye todos los registros y se abre con Excel o Numbers.</div>
 </section>
 
+<!-- CAJA -->
+<section id="v-caja" class="caja" hidden>
+ <div class="panel" id="cjNoP" hidden>
+  <div class="empty"><p>Pon el precio de las entradas en Ajustes y aquí verás cuánto dinero tiene que haber en la caja.</p><button class="btn ghost small" type="button" data-go="cfg">Ir a Ajustes</button></div>
+ </div>
+ <div class="panel" id="cjSum">
+  <div class="cj-lab">Debe haber en la caja</div>
+  <div class="cj-big" id="cjBig"></div>
+  <div class="cj-sub" id="cjSub"></div>
+  <table class="cjt" id="cjBy"></table>
+  <table class="cjt" id="cjTu"></table>
+  <div class="row noprint" style="margin-top:16px"><button class="btn ghost small" id="cjPrt" type="button">Imprimir</button></div>
+ </div>
+ <div class="panel" id="cjMovP">
+  <div class="mhead"><h2>Cobros</h2><div class="count" id="cjN"></div></div>
+  <div class="scroll"><table id="cjMov"></table></div>
+  <div class="help noprint">Toca un cobro para cambiarlo.</div>
+ </div>
+</section>
+
 <!-- AJUSTES -->
 <section id="v-cfg" class="panel cfg" hidden>
  <section>
@@ -171,6 +230,15 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}.tk{word-break:break-w
   <div class="help">Los cambios se guardan al salir de cada campo.</div>
  </section>
  <section>
+  <h2>Precios y caja</h2>
+  <div class="help">Con el precio, al registrar verás cuánto hay que cobrar, y en Caja cuánto dinero tiene que haber.</div>
+  <div class="duo"><div><label for="p0" id="p0l">Precio por entrada</label><input id="p0" inputmode="decimal" placeholder="0,00"></div><div><label for="p1" id="p1l">Precio por entrada</label><input id="p1" inputmode="decimal" placeholder="0,00"></div></div>
+  <label for="fl">Cambio inicial <span>(opcional)</span></label><input id="fl" inputmode="decimal" placeholder="0,00">
+  <div class="help">El dinero que pones en la caja al empezar, para dar cambio.</div>
+  <div id="pmsg" role="status"></div>
+  <div class="help">Si cambias el precio, los registros ya guardados mantienen el que tenían.</div>
+ </section>
+ <section>
   <h2>Copia de seguridad</h2>
   <div class="help">Los datos viven solo en este navegador. Descarga una copia a menudo y guárdala en una carpeta tuya.</div>
   <div class="row" style="margin-top:14px"><button class="btn" id="bk" type="button">Descargar copia</button><button class="btn ghost" id="rs" type="button">Restaurar una copia</button><input type="file" id="rsf" accept=".json,application/json" hidden></div>
@@ -178,6 +246,21 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}.tk{word-break:break-w
  </section>
 </section>
 </main>
+<dialog id="fcf" aria-labelledby="fcfT">
+ <div class="fcf">
+  <h2 id="fcfT">Comprueba el registro</h2>
+  <div class="fcf-who"><b id="fcfN"></b><span class="pill" id="fcfTu"></span></div>
+  <div class="fcf-tix"><b id="fcfC"></b><div id="fcfX"></div><div id="fcfNt"></div></div>
+  <div id="fcfW"></div>
+  <div class="fcf-tot"><span id="fcfCalc"></span><b id="fcfAmt"></b></div>
+  <div class="help" id="fcfNoP" hidden>Sin precio: ponlo en Ajustes para que se calcule lo que hay que cobrar.</div>
+  <div id="fcfDiff"></div>
+  <label id="fcfPayL">Forma de pago</label>
+  <div class="fpay" id="fcfPay" role="radiogroup" aria-labelledby="fcfPayL"><button type="button" role="radio" data-p="ef">Efectivo</button><button type="button" role="radio" data-p="tj">Tarjeta</button><button type="button" role="radio" data-p="bz">Bizum</button><button type="button" role="radio" data-p="inv">Invitación</button></div>
+  <div id="fcfCash"><label for="fcfGiven">Te da <span>(opcional, para calcular el cambio)</span></label><input id="fcfGiven" inputmode="decimal" placeholder="0,00"><div id="fcfChange" role="status"></div></div>
+  <div class="row actions"><button class="btn" id="fcfOk" type="button">Guardar</button><button class="btn ghost" id="fcfBack" type="button">Volver</button></div>
+ </div>
+</dialog>
 <div style="height:40px"></div>
 </div>
 
@@ -187,7 +270,7 @@ var $=function(i){return document.getElementById(i)};
 function ld(){try{var v=localStorage.getItem("fest.data");return v?JSON.parse(v):null}catch(e){return null}}
 var D=ld()||{cfg:{title:"Festival",t:["Turno 1","Turno 2"]},list:[]};
 var edit=null,cur=0,view="reg",ft="",act=-1,sug=[];
-function fix(){D.cfg=D.cfg||{};D.cfg.t=Array.isArray(D.cfg.t)&&D.cfg.t.length>=2?D.cfg.t:["Turno 1","Turno 2"];if(!Array.isArray(D.cfg.r))D.cfg.r=[null,null];D.list=Array.isArray(D.list)?D.list:[]}
+function fix(){D.cfg=D.cfg||{};D.cfg.t=Array.isArray(D.cfg.t)&&D.cfg.t.length>=2?D.cfg.t:["Turno 1","Turno 2"];if(!Array.isArray(D.cfg.r))D.cfg.r=[null,null];if(!Array.isArray(D.cfg.p))D.cfg.p=[null,null];if(typeof D.cfg.f!=="number")D.cfg.f=0;D.list=Array.isArray(D.list)?D.list:[]}
 fix();
 function save(){try{localStorage.setItem("fest.data",JSON.stringify(D));return true}catch(e){note("msg","err","No se ha podido guardar en el navegador. Descarga una copia de seguridad en Ajustes.");return false}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -207,15 +290,26 @@ function owners(t){var o={};D.list.forEach(function(r){if(r.turno===t)r.tix.forE
 function freeCount(i){var r=rng(i);if(!r)return null;var o=owners(i),c=0;for(var n=r.a;n<=r.b;n++)if(!o[String(n)])c++;return c}
 function ranges(a){var o=[],i=0;while(i<a.length){var j=i;while(j+1<a.length&&a[j+1]===a[j]+1)j++;o.push(j>i?a[i]+"–"+a[j]:String(a[i]));i=j+1}return o.join(", ")}
 function byName(a,b){return a.name.localeCompare(b.name,"es")}
+/* ---------- /23: dinero ---------- */
+var PAY={ef:"Efectivo",tj:"Tarjeta",bz:"Bizum",inv:"Invitación"};
+function r2(n){return Math.round(n*100)/100}
+function price(i){var p=(D.cfg.p||[])[i];return typeof p==="number"&&p>=0?p:null}
+function fmtN(n){return r2(n).toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function eur(n){return fmtN(n)+" €"}
+function pnum(s){s=String(s==null?"":s).replace(/[\s€]/g,"");if(s==="")return null;if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,"");s=s.replace(",",".");var n=+s;return isFinite(n)&&n>=0?r2(n):NaN}
+function payOf(r){return PAY[r.pay]?r.pay:"ef"}
+function unit(r){return typeof r.pu==="number"?r.pu:price(r.turno)}
+function amt(r){var u=unit(r);return payOf(r)==="inv"||u===null?0:r2(u*r.tix.length)}
+function moneyOn(){return price(0)!==null||price(1)!==null||D.list.some(function(r){return typeof r.pu==="number"})}
 
 /* ---------- cabecera y pestañas ---------- */
 function renderTurns(){
  $("turns").innerHTML=[0,1].map(function(i){var f=freeCount(i),n=D.list.filter(function(r){return r.turno===i}).reduce(function(s,r){return s+r.tix.length},0);
   return'<button class="turn" type="button" data-t="'+i+'" aria-pressed="'+(i===cur)+'"><b>'+esc(T(i))+"</b><small>"+(f===null?plural(n,"entrada","entradas"):plural(f,"libre","libres"))+"</small></button>"}).join("")}
 function setTurn(i){cur=i;$("fturn").textContent=T(i);$("fturn").className="pill"+(i?" t1":"");renderTurns();renderMap()}
-function setView(v){view=v;["reg","list","cfg"].forEach(function(k){$("v-"+k).hidden=k!==v});
+function setView(v){view=v;["reg","list","caja","cfg"].forEach(function(k){$("v-"+k).hidden=k!==v});
  Array.prototype.forEach.call(document.querySelectorAll(".views button"),function(b){b.setAttribute("aria-selected",b.getAttribute("data-v")===v)});
- if(v==="list")renderList();if(v==="cfg")fillCfg()}
+ if(v==="list")renderList();if(v==="cfg")fillCfg();if(v==="caja")renderCaja()}
 $("turns").onclick=function(e){var b=e.target.closest("[data-t]");if(b)setTurn(+b.getAttribute("data-t"))};
 document.querySelector(".views").onclick=function(e){var b=e.target.closest("[data-v]");if(b)setView(b.getAttribute("data-v"))};
 document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g)setView(g.getAttribute("data-go"))});
@@ -276,24 +370,53 @@ $("fm").onsubmit=function(e){e.preventDefault();$("sg").hidden=true;
  var own={};D.list.forEach(function(r){if(r.id!==edit&&r.turno===cur)r.tix.forEach(function(x){own[key(x)]=r})});
  var dup=tix.filter(function(x){return own[key(x)]});
  if(dup.length){note("msg","err","Ya están registradas en "+esc(T(cur))+": "+dup.slice(0,6).map(function(x){return esc(x)+" ("+esc(own[key(x)].name)+")"}).join(", ")+(dup.length>6?"…":"")+". No se ha guardado.");return}
- var R0=rng(cur);
- if(R0){var fuera=tix.filter(function(x){var k=key(x);return!/^\d+$/.test(k)||+k<R0.a||+k>R0.b});
-  if(fuera.length&&!confirm("Estas entradas no están en "+T(cur)+" ("+R0.a+"–"+R0.b+"): "+fuera.slice(0,8).join(", ")+(fuera.length>8?"…":"")+"\n\n¿Guardar igualmente?"))return}
- var rec={id:edit||String(Date.now())+Math.random().toString(36).slice(2,5),name:name,turno:cur,tix:tix,note:$("nt").value.trim(),ts:Date.now()};
+ var R0=rng(cur),fuera=R0?tix.filter(function(x){var k=key(x);return!/^\d+$/.test(k)||+k<R0.a||+k>R0.b}):[];
+ var old=edit?D.list.filter(function(r){return r.id===edit})[0]:null;
+ var pu=old&&old.turno===cur&&typeof old.pu==="number"?old.pu:price(cur);
+ openCf({id:edit||String(Date.now())+Math.random().toString(36).slice(2,5),name:name,turno:cur,tix:tix,note:$("nt").value.trim(),ts:Date.now(),pu:pu,pay:old?payOf(old):"ef"},old,fuera)};
+var pend=null,cfOld=null;
+function openCf(rec,old,fuera){pend=rec;cfOld=old;var R=rng(rec.turno);
+ $("fcfT").textContent=old?"Comprueba los cambios":"Comprueba el registro";$("fcfOk").textContent=old?"Guardar cambios":"Guardar";
+ $("fcfN").textContent=rec.name;$("fcfTu").textContent=T(rec.turno);$("fcfTu").className="pill"+(rec.turno?" t1":"");
+ $("fcfC").textContent=plural(rec.tix.length,"entrada","entradas");$("fcfX").textContent=rec.tix.join(", ");
+ $("fcfNt").textContent=rec.note?"Nota: "+rec.note:"";
+ note("fcfW","warn",fuera.length&&R?"No están en "+esc(T(rec.turno))+" ("+R.a+"–"+R.b+"): "+esc(fuera.slice(0,8).join(", "))+(fuera.length>8?"…":"")+". Se guardarán igualmente.":"");
+ $("fcfGiven").value="";paintCf();$("fcf").showModal();$("fcfOk").focus()}
+function cfDue(){var a=amt(pend);return cfOld?r2(a-amt(cfOld)):a}
+function paintCf(){var r=pend,u=unit(r),has=u!==null,a=amt(r),p=payOf(r);
+ Array.prototype.forEach.call($("fcfPay").children,function(b){b.setAttribute("aria-checked",b.getAttribute("data-p")===p)});
+ $("fcfCalc").textContent=p==="inv"?"Invitación, no se cobra":has?r.tix.length+" × "+eur(u):"";
+ $("fcfAmt").textContent=has||p==="inv"?eur(a):"";$("fcfNoP").hidden=has||p==="inv";
+ var d="";if(cfOld&&(has||p==="inv")){var b=amt(cfOld),df=r2(a-b);if(df>0)d="Antes eran "+eur(b)+": cobra "+eur(df)+" más.";else if(df<0)d="Antes eran "+eur(b)+": devuelve "+eur(-df)+"."}
+ note("fcfDiff","warn",d);
+ var due=cfDue();$("fcfCash").hidden=!(p==="ef"&&has&&due>0);paintChange()}
+function paintChange(){if($("fcfCash").hidden){$("fcfChange").innerHTML="";return}
+ var g=pnum($("fcfGiven").value),due=cfDue();
+ if(g===null||isNaN(g)){$("fcfChange").innerHTML="";return}
+ var c=r2(g-due);note("fcfChange",c>=0?"ok":"err",c>=0?"Cambio: <b>"+eur(c)+"</b>":"Faltan "+eur(-c)+".")}
+$("fcfPay").onclick=function(e){var b=e.target.closest("[data-p]");if(!b)return;pend.pay=b.getAttribute("data-p");paintCf()};
+$("fcfGiven").oninput=paintChange;
+$("fcfGiven").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("fcfOk").click()}});
+$("fcfBack").onclick=function(){$("fcf").close()};
+$("fcf").addEventListener("close",function(){pend=null;cfOld=null});
+$("fcf").addEventListener("click",function(e){if(e.target===$("fcf"))$("fcf").close()});
+$("fcfOk").onclick=function(){var rec=pend;if(!rec)return;$("fcf").close();commit(rec)};
+function commit(rec){
+ if(rec.pu===null)delete rec.pu;
  if(edit)D.list=D.list.map(function(r){return r.id===edit?Object.assign(r,rec,{ts:r.ts}):r});else D.list.push(rec);
- var was=edit;reset();
- if(save())note("msg","ok",(was?"Cambios guardados: ":"Guardado: ")+esc(name)+", "+plural(tix.length,"entrada","entradas")+" en "+esc(T(cur))+".");
- renderTurns();$("nm").focus()};
+ var was=edit,t=rec.turno,m=unit(rec)!==null||payOf(rec)==="inv";reset();
+ if(save())note("msg","ok",(was?"Cambios guardados: ":"Guardado: ")+esc(rec.name)+", "+plural(rec.tix.length,"entrada","entradas")+" en "+esc(T(t))+(m?" · "+eur(amt(rec))+" ("+PAY[payOf(rec)].toLowerCase()+")":"")+".");
+ renderTurns();$("nm").focus()}
 
 /* ---------- listado ---------- */
 function renderList(){
  $("ft").innerHTML=[["","Todos"],["0",T(0)],["1",T(1)]].map(function(c){return'<button type="button" data-f="'+c[0]+'" aria-pressed="'+(ft===c[0])+'">'+esc(c[1])+"</button>"}).join("");
  var q=norm($("q").value.trim()),qn=q.replace(/^0+(?=\d)/,"");
  var F=D.list.slice().sort(byName).filter(function(r){return(ft===""||String(r.turno)===ft)&&(!q||norm(r.name).indexOf(q)>-1||r.tix.some(function(x){var k=key(x).toLowerCase();return/^\d+$/.test(q)?k===qn:k.indexOf(q)>-1}))});
- var e=F.reduce(function(s,r){return s+r.tix.length},0);
- $("sum").textContent=(F.length===D.list.length?"":F.length+" de "+D.list.length+" registros, ")+(F.length===D.list.length?plural(D.list.length,"registro","registros")+", ":"")+plural(e,"entrada","entradas");
- var h=F.length?"<thead><tr><th>Nombre</th><th>Turno</th><th>Nº</th><th>Entradas</th><th>Nota</th><th class=noprint></th></tr></thead><tbody>":"";
- F.forEach(function(r){h+='<tr data-id="'+r.id+'"><td><b>'+esc(r.name)+'</b></td><td><span class="tt t'+r.turno+'">'+esc(T(r.turno))+'</span></td><td class="n">'+r.tix.length+'</td><td class="tk">'+esc(r.tix.join(", "))+"</td><td>"+esc(r.note||"")+'</td><td class="n noprint"><button class="del" type="button" data-x="'+r.id+'" aria-label="Borrar registro de '+esc(r.name)+'">Borrar</button></td></tr>'});
+ var e=F.reduce(function(s,r){return s+r.tix.length},0),M=moneyOn(),E=F.reduce(function(s,r){return s+amt(r)},0);
+ $("sum").textContent=(F.length===D.list.length?"":F.length+" de "+D.list.length+" registros, ")+(F.length===D.list.length?plural(D.list.length,"registro","registros")+", ":"")+plural(e,"entrada","entradas")+(M?" · "+eur(E):"");
+ var h=F.length?"<thead><tr><th>Nombre</th><th>Turno</th><th>Nº</th>"+(M?'<th class="r">Importe</th>':"")+"<th>Entradas</th><th>Nota</th><th class=noprint></th></tr></thead><tbody>":"";
+ F.forEach(function(r){h+='<tr data-id="'+r.id+'"><td><b>'+esc(r.name)+'</b></td><td><span class="tt t'+r.turno+'">'+esc(T(r.turno))+'</span></td><td class="n">'+r.tix.length+"</td>"+(M?'<td class="n r">'+eur(amt(r))+'<small class="pay">'+PAY[payOf(r)]+"</small></td>":"")+'<td class="tk">'+esc(r.tix.join(", "))+"</td><td>"+esc(r.note||"")+'</td><td class="n noprint"><button class="del" type="button" data-x="'+r.id+'" aria-label="Borrar registro de '+esc(r.name)+'">Borrar</button></td></tr>'});
  $("tab").innerHTML=F.length?h+"</tbody>":'<tr><td class="empty">'+(D.list.length?"Nada coincide con la búsqueda.":"Todavía no hay registros. Empieza en la pestaña Registrar.")+"</td></tr>"}
 $("q").oninput=renderList;
 $("ft").onclick=function(e){var b=e.target.closest("[data-f]");if(b){ft=b.getAttribute("data-f");renderList()}};
@@ -304,7 +427,7 @@ $("prt").onclick=function(){window.print()};
 
 /* ---------- ajustes ---------- */
 function fillTitle(){$("ttl").textContent=D.cfg.title||"Festival";document.title=(D.cfg.title||"Festival")+": registro de entradas"}
-function fillCfg(){$("ct").value=D.cfg.title;[0,1].forEach(function(i){var r=rng(i);$("c"+i).value=T(i);$("a"+i).value=r?r.a:"";$("b"+i).value=r?r.b:"";$("r"+i).innerHTML=""})}
+function fillCfg(){$("ct").value=D.cfg.title;[0,1].forEach(function(i){var r=rng(i);$("c"+i).value=T(i);$("a"+i).value=r?r.a:"";$("b"+i).value=r?r.b:"";$("r"+i).innerHTML="";$("p"+i+"l").textContent="Precio por entrada en "+T(i);$("p"+i).value=price(i)===null?"":fmtN(price(i))});$("fl").value=D.cfg.f?fmtN(D.cfg.f):"";$("pmsg").innerHTML=""}
 $("ct").onchange=function(){D.cfg.title=this.value.trim()||"Festival";save();fillTitle()};
 [0,1].forEach(function(i){
  $("c"+i).onchange=function(){D.cfg.t[i]=this.value.trim()||("Turno "+(i+1));save();setTurn(cur)};
@@ -314,11 +437,35 @@ $("ct").onchange=function(){D.cfg.title=this.value.trim()||"Festival";save();fil
   else if(B-A>=5000){note("r"+i,"err","Como mucho 5000 entradas por turno.");return}
   else{D.cfg.r[i]={a:A,b:B};note("r"+i,"ok",T(i)+": "+(B-A+1)+" entradas, del "+A+" al "+B+".")}
   save();renderTurns();renderMap()}});
+[0,1].forEach(function(i){$("p"+i).onchange=function(){var v=pnum(this.value);
+ if(isNaN(v)){note("pmsg","err","Escribe el precio con números, por ejemplo 5 o 7,50.");return}
+ D.cfg.p[i]=v;save();this.value=v===null?"":fmtN(v);note("pmsg","ok",v===null?T(i)+": sin precio.":T(i)+": "+eur(v)+" por entrada.")}});
+$("fl").onchange=function(){var v=pnum(this.value);
+ if(isNaN(v)){note("pmsg","err","Escribe el cambio inicial con números, por ejemplo 50.");return}
+ D.cfg.f=v||0;save();this.value=v?fmtN(v):"";note("pmsg","ok","Cambio inicial: "+eur(D.cfg.f)+".")};
+
+/* ---------- caja del festival ---------- */
+function renderCaja(){var M=moneyOn(),L=D.list;
+ $("cjNoP").hidden=M;$("cjSum").hidden=!M;$("cjMovP").hidden=!M;if(!M)return;
+ var by={ef:0,tj:0,bz:0,inv:0},cn={ef:0,tj:0,bz:0,inv:0},tu=[{n:0,e:0},{n:0,e:0}],tot=0;
+ L.forEach(function(r){var p=payOf(r),a=amt(r);by[p]+=a;cn[p]++;tu[r.turno].n+=r.tix.length;tu[r.turno].e+=a;tot+=a});
+ $("cjBig").textContent=eur((D.cfg.f||0)+by.ef);
+ $("cjSub").textContent=D.cfg.f?"Cambio inicial "+eur(D.cfg.f)+" + efectivo "+eur(by.ef):"Efectivo cobrado. Si pones cambio inicial en Ajustes, se suma aquí.";
+ var rows=["ef","tj","bz","inv"].filter(function(p){return cn[p]||p==="ef"}).map(function(p){return"<tr><td>"+PAY[p]+'</td><td class="n">'+plural(cn[p],"registro","registros")+'</td><td class="n r">'+eur(by[p])+"</td></tr>"}).join("");
+ $("cjBy").innerHTML="<tbody>"+rows+'<tr class="tot"><td>Total cobrado</td><td class="n">'+plural(L.length,"registro","registros")+'</td><td class="n r">'+eur(tot)+"</td></tr></tbody>";
+ $("cjTu").innerHTML="<tbody>"+[0,1].map(function(i){return'<tr><td><span class="tt t'+i+'">'+esc(T(i))+'</span></td><td class="n">'+plural(tu[i].n,"entrada","entradas")+'</td><td class="n r">'+eur(tu[i].e)+"</td></tr>"}).join("")+"</tbody>";
+ $("cjN").textContent=plural(L.length,"cobro","cobros");
+ var S=L.slice().sort(function(a,b){return b.ts-a.ts});
+ $("cjMov").innerHTML=S.length?"<thead><tr><th>Hora</th><th>Nombre</th><th>Entradas</th><th class=\"r\">Importe</th></tr></thead><tbody>"+S.map(function(r){var u=unit(r),p=payOf(r);
+   return'<tr data-id="'+r.id+'"><td>'+fdate(r.ts).slice(0,5)+" "+fdate(r.ts).slice(11)+"</td><td><b>"+esc(r.name)+'</b><small class="pay">'+esc(T(r.turno))+'</small></td><td class="n">'+r.tix.length+(u!==null&&p!=="inv"?' <small class="pay">× '+eur(u)+"</small>":"")+'</td><td class="n r"><b>'+eur(amt(r))+'</b><small class="pay">'+PAY[p]+"</small></td></tr>"}).join("")+"</tbody>"
+  :'<tr><td class="empty">Todavía no hay cobros. Empieza en la pestaña Registrar.</td></tr>'}
+$("cjMov").onclick=function(e){var tr=e.target.closest("tr[data-id]");if(tr)startEdit(tr.getAttribute("data-id"))};
+$("cjPrt").onclick=function(){document.body.setAttribute("data-pr","caja");window.print();setTimeout(function(){document.body.removeAttribute("data-pr")},500)};
 function dl(name,text,mime){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a)}
 function fn(){return norm(D.cfg.title||"festival").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"festival"}
 $("csv").onclick=function(){var q=function(v){v=String(v);return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
- var L=["Nombre;Turno;Nº entradas;Números de entrada;Nota;Registrado el"];
- D.list.slice().sort(byName).forEach(function(r){L.push([r.name,T(r.turno),r.tix.length,r.tix.join(" "),r.note||"",fdate(r.ts)].map(q).join(";"))});
+ var L=["Nombre;Turno;Nº entradas;Números de entrada;Nota;Registrado el;Importe (€);Forma de pago"];
+ D.list.slice().sort(byName).forEach(function(r){L.push([r.name,T(r.turno),r.tix.length,r.tix.join(" "),r.note||"",fdate(r.ts),fmtN(amt(r)),PAY[payOf(r)]].map(q).join(";"))});
  dl("entradas-"+fn()+".csv","﻿"+L.join("\r\n")+"\r\n","text/csv;charset=utf-8")};
 $("bk").onclick=function(){var d=new Date();dl("copia-"+fn()+"-"+d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+".json",JSON.stringify({app:"registro-festival",version:1,data:D},null,1),"application/json");
  note("bmsg","ok","Copia descargada ("+plural(D.list.length,"registro","registros")+"). Guárdala en un sitio seguro.")};
