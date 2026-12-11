@@ -1,6 +1,6 @@
 // Cambia este número cada vez que subas una versión nueva de index.html
-const VERSION = 'tareas-v21';
-const FILES = ['./', './index.html', './manifest.json', './logo.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './herramientas/tools.css', './herramientas/caja23.js', './herramientas/horas23.js', './herramientas/caja.html', './herramientas/horas.html', './herramientas/festival.html', './vendor/jspdf.umd.min.js', './vendor/jspdf.plugin.autotable.min.js', './vendor/xlsx.full.min.js'];
+const VERSION = 'tareas-v22';
+const FILES = ['./', './index.html', './manifest.json', './logo.svg', './pick23.js', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './herramientas/tools.css', './herramientas/caja23.js', './herramientas/horas23.js', './herramientas/caja.html', './herramientas/horas.html', './herramientas/festival.html', './vendor/jspdf.umd.min.js', './vendor/jspdf.plugin.autotable.min.js', './vendor/xlsx.full.min.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

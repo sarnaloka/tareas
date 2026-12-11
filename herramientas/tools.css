@@ -207,3 +207,14 @@ html.embedded.t-caja body{padding-bottom:200px}
 .fm-st.ok{background:var(--free);color:var(--freet)}
 @media (max-width:600px){.fm23{--fm-name:84px;--fm-cell:30px;--fm-sum:118px}.fm-c{width:30px;height:30px}.fm-name{height:30px;line-height:30px;font-size:13.5px}}
 @media (forced-colors:active){.fm-c{border:1px solid CanvasText!important}}
+
+/* Pestañas de vista: raya que se desliza en vez de pastillas (la sección de arriba ya son pastillas) */
+.views{margin:6px 0 16px!important;gap:2px!important;border-bottom:1px solid #d6dde4;align-items:flex-end!important}
+.views button,.more summary{border:0!important;background:none!important;box-shadow:none!important;border-radius:10px 10px 0 0!important;
+  color:#5d6b79!important;padding:10px 12px 12px!important;font-weight:600!important;transition:color .2s,background .2s!important}
+.views button[aria-selected="true"],.more.on summary{background:none!important;color:var(--ink)!important;font-weight:700!important;box-shadow:none!important}
+.views button:active,.more summary:active{transform:none!important}
+@media (hover:hover){.views button:hover,.more summary:hover{color:var(--ink)!important;background:rgba(27,39,51,.045)!important}}
+.more.on summary{box-shadow:inset 0 -3px 0 var(--ink)!important}
+.tabs{padding:0!important}
+.views .menu button{color:var(--ink)!important;font-weight:400!important;padding:9px 12px!important}

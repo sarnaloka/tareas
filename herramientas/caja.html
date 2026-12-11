@@ -57,13 +57,14 @@ tr.cash td{background:var(--t0l)}tr.neg td.imp{color:var(--err)}.scroll{overflow
 @media print{body{background:#fff}.views,.btns,.drop,.top .ticks,button{display:none!important}.panel{border:0;padding:0}#v-his,#v-aju{display:none!important}}
 </style>
 <link rel="stylesheet" href="tools.css">
+<script src="../pick23.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><h1>Cierre de caja</h1>
 <div class="ticks"><div class="tick"><b>Debería haber</b><small class="num" id="hExp">0,00 €</small></div><div class="tick"><b>Contado</b><small class="num" id="hCnt">0,00 €</small></div><div class="tick idle" id="hDif"><b>Diferencia</b><small id="hDifV">–</small></div></div>
 </div></header>
 <div class="wrap">
-<nav class="views"><button data-v="cie" aria-selected="true">Cierre</button><button data-v="his" aria-selected="false">Historial</button><button data-v="aju" aria-selected="false">Ajustes</button></nav>
+<nav class="views" role="tablist" data-ftabs="caja"><button data-v="cie" aria-selected="true">Cierre</button><button data-v="his" aria-selected="false">Historial</button><button data-v="aju" aria-selected="false">Ajustes</button></nav>
 
 <main>
 <section id="v-cie" class="reg">

@@ -164,6 +164,7 @@ td.r,th.r{text-align:right}
 @media print{body[data-pr="caja"] #v-list{display:none!important}body[data-pr="caja"] #v-caja{display:block!important}body[data-pr="caja"] #cjSum{margin-bottom:24px}}
 </style>
 <link rel="stylesheet" href="tools.css">
+<script src="../pick23.js"></script>
 </head><body>
 <header class="top"><div class="wrap">
  <h1 id="ttl">Festival</h1>
@@ -171,7 +172,7 @@ td.r,th.r{text-align:right}
 </div></header>
 
 <div class="wrap">
-<nav class="views" role="tablist">
+<nav class="views" role="tablist" data-ftabs="fest">
  <button role="tab" data-v="reg" aria-selected="true">Registrar</button>
  <button role="tab" data-v="list" aria-selected="false">Listado</button>
  <button role="tab" data-v="caja" aria-selected="false">Caja</button>
@@ -298,7 +299,7 @@ td.r,th.r{text-align:right}
   <h2 id="acDT">Actuación</h2>
   <label for="acDC">Clase</label><input id="acDC" list="acCl">
   <label for="acDP">Profe</label><input id="acDP" list="acPl">
-  <label for="acDTu">Turno</label><select id="acDTu"></select>
+  <label for="acDTu">Turno</label><select id="acDTu" data-pick></select>
   <div class="row actions"><button class="btn" type="submit">Guardar cambios</button><button class="btn ghost" type="button" id="acDX">Cancelar</button></div>
   <div class="row" style="margin-top:14px;justify-content:space-between"><button class="del" type="button" id="acDA">Quitar el audio</button><button class="del" type="button" id="acDD">Borrar actuación</button></div>
  </form>
@@ -564,22 +565,16 @@ $("acAu").onended=function(){playing=null;renderActs()};
 /* ordenar: arrastrar el asa o flechas del teclado */
 function moveAct(id,toIdx){var L=actsOf(cur),i=L.map(function(a){return a.id}).indexOf(id);if(i<0||toIdx<0||toIdx>=L.length||toIdx===i)return false;
  var m=L.splice(i,1)[0];L.splice(toIdx,0,m);var k=0;D.acts=D.acts.map(function(a){return a.turno===cur?L[k++]:a});save();renderActs();return true}
-var adr=null;
-$("acL").addEventListener("pointerdown",function(e){var g=e.target.closest(".grip");if(!g)return;e.preventDefault();var li=g.closest("li");g.setPointerCapture(e.pointerId);adr={li:li,id:e.pointerId};li.classList.add("dragging")});
-$("acL").addEventListener("pointermove",function(e){if(!adr||e.pointerId!==adr.id)return;var ul=adr.li.parentElement;
- for(var k=0;k<ul.children.length;k++){var o=ul.children[k];if(o===adr.li)continue;var b=o.getBoundingClientRect();if(e.clientY>b.top&&e.clientY<b.bottom){ul.insertBefore(adr.li,e.clientY>b.top+b.height/2?o.nextSibling:o);break}}});
-function endAdr(e){if(!adr||(e&&e.pointerId!==adr.id))return;var li=adr.li,ul=li.parentElement;adr=null;li.classList.remove("dragging");
- var ids=Array.prototype.map.call(ul.children,function(x){return x.getAttribute("data-a")}),L=actsOf(cur),map={};L.forEach(function(a){map[a.id]=a});
- var N=ids.map(function(id){return map[id]}).filter(Boolean);if(N.length!==L.length)return renderActs();
- var k=0;D.acts=D.acts.map(function(a){return a.turno===cur?N[k++]:a});save();renderActs()}
-$("acL").addEventListener("pointerup",endAdr);$("acL").addEventListener("pointercancel",endAdr);
+Sort23.attach($("acL"),{item:"li[data-a]",handle:".grip",onEnd:function(lis){var L=actsOf(cur),map={};L.forEach(function(a){map[a.id]=a});
+ var N=lis.map(function(li){return map[li.getAttribute("data-a")]}).filter(Boolean);if(N.length!==L.length)return renderActs();
+ var k=0;D.acts=D.acts.map(function(a){return a.turno===cur?N[k++]:a});save();renderActs()}});
 $("acL").addEventListener("keydown",function(e){if(!e.target.closest(".grip")||(e.key!=="ArrowUp"&&e.key!=="ArrowDown"))return;e.preventDefault();
  var id=e.target.closest("li").getAttribute("data-a"),i=actsOf(cur).map(function(a){return a.id}).indexOf(id);
  if(moveAct(id,i+(e.key==="ArrowUp"?-1:1))){var g=document.querySelector('[data-a="'+id+'"] .grip');if(g)g.focus()}});
 /* editar */
 var acEd=null;
 function editAct(a){acEd=a;$("acDC").value=a.cls||"";$("acDP").value=a.prof||"";
- $("acDTu").innerHTML=[0,1].map(function(i){return'<option value="'+i+'"'+(a.turno===i?" selected":"")+">"+esc(T(i))+"</option>"}).join("");
+ $("acDTu").innerHTML=[0,1].map(function(i){return'<option value="'+i+'"'+(a.turno===i?" selected":"")+">"+esc(T(i))+"</option>"}).join("");$("acDTu").value=String(a.turno);
  $("acDA").hidden=!a.file;$("acDlg").showModal();$("acDC").focus()}
 $("acDX").onclick=function(){$("acDlg").close()};
 $("acDlg").addEventListener("click",function(e){if(e.target===$("acDlg"))$("acDlg").close()});

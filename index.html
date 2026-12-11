@@ -376,6 +376,7 @@ dialog::backdrop{background:rgba(27,39,51,.45)}
 .fe-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .fe-row input{flex:1;min-width:150px}
 .fe-add select{width:auto;flex:none}
+.fe-add .pk-btn{width:auto;flex:none;min-width:150px}
 .fe-newopts{flex:1 1 100%!important}
 .fe-opts{display:block;margin-top:6px;width:100%;font-size:14px;padding:6px 8px}
 select.cell{appearance:none;-webkit-appearance:none;min-width:90px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--ink2) 50%),linear-gradient(135deg,var(--ink2) 50%,transparent 50%);background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:24px}
@@ -816,6 +817,7 @@ body.tool-mode .fab{display:none}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script src="pick23.js"></script>
 </head>
 <body>
 
@@ -847,6 +849,7 @@ body.tool-mode .fab{display:none}
 
     <!-- TAREAS -->
     <section id="v-todas" hidden>
+      <div id="taskTabs"></div>
       <div class="tools">
         <input type="search" id="q" placeholder="Busca una tarea" aria-label="Buscar tareas">
         <div class="pills" id="filters"></div>
@@ -856,30 +859,33 @@ body.tool-mode .fab{display:none}
 
     <!-- RUTINAS -->
     <section id="v-rutinas" hidden>
+      <div id="rutTabs"></div>
       <div class="routines" id="routines"></div>
-      <div style="margin-top:14px">
-        <button class="btn sec" type="button" id="newRoutine">Crear otra lista</button>
-        <p class="help">Las listas se vacían solas cada día, para empezar de cero por la mañana.</p>
+      <div style="margin-top:10px">
+        <button class="btn sec" type="button" id="newRoutine" hidden>Crear otra lista</button>
+        <p class="help">Las listas se vacían solas cada día, para empezar de cero por la mañana. Con + creas otra.</p>
       </div>
     </section>
 
     <!-- RECADOS -->
     <section id="v-recados" hidden>
+      <div id="recTabs"></div>
       <div class="tools"><input type="search" id="recQ" placeholder="Busca un recado" aria-label="Buscar recados"></div>
       <div id="recList"></div>
     </section>
 
     <!-- TICKETS -->
     <section id="v-tickets" hidden>
+      <div id="tkTabs"></div>
       <div class="tools">
         <input type="search" id="tkQ" placeholder="Busca por título, persona o nota" aria-label="Buscar tickets">
-        <div class="pills" id="tkFilters"></div>
       </div>
       <div id="tkList"></div>
     </section>
 
     <!-- PRÉSTAMOS -->
     <section id="v-prestamos" hidden>
+      <div id="preTabs"></div>
       <div id="preList"></div>
     </section>
 
@@ -907,9 +913,9 @@ body.tool-mode .fab{display:none}
 
     <!-- RESPUESTAS -->
     <section id="v-respuestas" hidden>
-      <div class="lang" role="group" aria-label="Idioma">
-        <button class="pill" type="button" data-lang="es">Castellano</button>
-        <button class="pill" type="button" data-lang="ca">Català</button>
+      <div class="ftabs" role="tablist" aria-label="Idioma" data-ftabs="lang">
+        <button class="ftab" role="tab" type="button" data-lang="es" data-view="lang:es">Castellano</button>
+        <button class="ftab" role="tab" type="button" data-lang="ca" data-view="lang:ca">Català</button>
       </div>
       <div class="tools"><input type="search" id="resQ" placeholder="Busca una respuesta" aria-label="Buscar respuestas"></div>
       <div id="resList"></div>
@@ -925,7 +931,8 @@ body.tool-mode .fab{display:none}
 
     <!-- AJUSTES -->
     <section id="v-ajustes" hidden>
-      <div class="panel">
+      <div id="ajTabs"></div>
+      <div class="panel" data-sec="etiquetas">
         <h2>Etiquetas</h2>
         <p>Sirven para agrupar las tareas, por ejemplo «Recepción» o «Stock».</p>
         <div class="tag-list" id="tagList"></div>
@@ -934,7 +941,7 @@ body.tool-mode .fab{display:none}
           <button class="btn sec" type="submit">Añadir</button>
         </form>
       </div>
-      <div class="panel">
+      <div class="panel" data-sec="herramientas">
         <h2>Caja, Horas y Festival</h2>
         <p>Cada herramienta tiene sus propios ajustes (salas, turnos, quién cierra la caja…).</p>
         <div class="row-btns">
@@ -943,12 +950,12 @@ body.tool-mode .fab{display:none}
           <button class="btn sec" type="button" data-toolcfg="festival">Ajustes de Festival</button>
         </div>
       </div>
-      <div class="panel">
+      <div class="panel" data-sec="nombres">
         <h2>Nombres guardados</h2>
         <p>Salen como sugerencia al escribir un nombre en Listados, Eventos, Recados, Préstamos y Difusión. Quita los que estén mal escritos.</p>
         <div class="tag-list" id="peopleList"></div>
       </div>
-      <div class="panel">
+      <div class="panel" data-sec="eventos">
         <h2>Tipos de evento</h2>
         <p>Los que añadas funcionan como «Otro»: qué ha pasado y motivo.</p>
         <div class="tag-list" id="evTypeList"></div>
@@ -957,7 +964,7 @@ body.tool-mode .fab{display:none}
           <button class="btn sec" type="submit">Añadir</button>
         </form>
       </div>
-      <div class="panel">
+      <div class="panel" data-sec="datos">
         <h2>Copia de seguridad</h2>
         <p>Todo se guarda solo en este dispositivo: lo del móvil y lo del ordenador va por separado. La copia incluye también Caja, Horas y Festival. Descarga una de vez en cuando y siempre antes de cambiar de versión. La copia lleva nombres y datos de las fichas: guárdala en un sitio privado.</p>
         <div class="row-btns">
@@ -969,7 +976,7 @@ body.tool-mode .fab{display:none}
         <p class="help" id="lastCopy"></p>
         <div id="backupMsg"></div>
       </div>
-      <div class="panel">
+      <div class="panel" data-sec="datos">
         <h2>Limpiar lo terminado</h2>
         <p id="doneInfo"></p>
         <div class="row-btns">
@@ -977,7 +984,7 @@ body.tool-mode .fab{display:none}
           <button class="btn sec" id="clearOld" type="button">Borrar recados y préstamos cerrados</button>
         </div>
       </div>
-      <div class="panel">
+      <div class="panel" data-sec="datos">
         <h2>Instalar la app</h2>
         <p><b>iPhone:</b> en Safari, toca Compartir <span aria-hidden="true">⎋</span> y luego «Añadir a pantalla de inicio».<br><b>Mac:</b> en Safari, menú Archivo → «Añadir al Dock». En Chrome, menú ⋮ → «Instalar».</p>
         <button class="btn" id="installBtn" type="button" hidden>Instalar app</button>
@@ -1471,9 +1478,31 @@ function render(){
   renderSettings();
 }
 
+/* Pestañas de vista (raya que se desliza: pick23.js). Las pastillas quedan para filtrar. */
+let routineView = null;
+const VIEW = { tareas: 'pend', recados: 'open', prestamos: 'out', ajustes: 'datos', sobre: 'info' };
+const ftabs = (name, items, cur, extra = '') => `<div class="ftabs" role="tablist" data-ftabs="${name}">${items.map(([k, l, n, warn]) =>
+  `<button class="ftab" role="tab" type="button" data-view="${name}:${esc(k)}" aria-selected="${k === cur}">${esc(l)}${n != null ? `<span class="num${warn ? ' warn' : ''}">${n}</span>` : ''}</button>`).join('')}${extra}</div>`;
+document.addEventListener('click', e => {
+  if (e.target.closest('#rutAdd')){ $('#newRoutine').click(); return; }
+  const b = e.target.closest('[data-view]'); if (!b) return;
+  const [name, k] = b.dataset.view.split(':');
+  if (b.id === 'rutAdd') return;
+  if (name === 'tk'){ tkFilter = k; renderTickets(); return; }
+  if (name === 'rut'){ routineView = k; editingRoutine = null; renderRoutines(); return; }
+  if (name === 'lang'){ db.lang = k; save(); return; }
+  if (VIEW[name] === k) return;
+  VIEW[name] = k;
+  if (name === 'ajustes') showSettingsTab(); else if (name === 'sobre') renderSobre(); else render();
+});
+function showSettingsTab(){
+  $('#ajTabs').innerHTML = ftabs('ajustes', [['datos', 'Copia y datos'], ['etiquetas', 'Etiquetas'], ['nombres', 'Nombres'], ['eventos', 'Eventos'], ['herramientas', 'Herramientas']], VIEW.ajustes);
+  $$('#v-ajustes [data-sec]').forEach(p => p.hidden = p.dataset.sec !== VIEW.ajustes);
+}
+
 function renderAll(pend){
   const tags = db.tags.filter(tag => db.tasks.some(t => t.tag === tag));
-  const f = [['pend','Pendientes'],['star','Importantes'],['rep','Se repiten'],...tags.map(t => ['tag:'+t, t])];
+  const f = [['pend','Todas'],['star','Importantes'],['rep','Se repiten'],...tags.map(t => ['tag:'+t, t])];
   if (!f.some(x => x[0] === filter)) filter = 'pend';
   $('#filters').innerHTML = f.map(([k,l]) => `<button class="pill" type="button" data-f="${esc(k)}" aria-pressed="${k === filter}">${esc(l)}</button>`).join('');
   const q = query.trim().toLowerCase();
@@ -1482,11 +1511,12 @@ function renderAll(pend){
   const sg = grouped(pend.filter(t => match(t) && pass(t)));
   let all = Object.keys(GROUPS).map(k => groupHTML(k, sg[k])).join('');
   const done = db.tasks.filter(t => t.done && match(t) && pass(t)).sort((a,b) => b.doneAt - a.doneAt);
-  if (!all) all = `<div class="empty"><p><b>${q ? 'No hay tareas con «' + esc(query.trim()) + '».' : 'No hay tareas pendientes.'}</b></p><small>${q ? 'Prueba con otra palabra.' : 'Escribe una tarea para empezar.'}</small></div>`;
-  if (done.length) all += `<details class="done-box group" style="margin-top:18px"><summary>Hechas <span class="num" style="font-weight:400">${done.length}</span></summary><div class="list">${done.slice(0,100).map(rowHTML).join('')}</div></details>`;
-  const wasOpen = !!$('#allList details[open]');
+  $('#taskTabs').innerHTML = ftabs('tareas', [['pend', 'Pendientes', pend.length], ['done', 'Hechas', db.tasks.filter(t => t.done).length]], VIEW.tareas);
+  if (VIEW.tareas === 'done'){
+    all = done.length ? `<div class="group"><div class="list">${done.slice(0,150).map(rowHTML).join('')}</div></div>`
+      : `<div class="empty"><p><b>${q ? 'No hay tareas hechas con «' + esc(query.trim()) + '».' : 'Todavía no has terminado ninguna tarea.'}</b></p><small>${q ? 'Prueba con otra palabra.' : 'Las que marques como hechas aparecerán aquí.'}</small></div>`;
+  } else if (!all) all = `<div class="empty"><p><b>${q ? 'No hay tareas con «' + esc(query.trim()) + '».' : 'No hay tareas pendientes.'}</b></p><small>${q ? 'Prueba con otra palabra.' : 'Escribe una tarea para empezar.'}</small></div>`;
   $('#allList').innerHTML = all;
-  if (wasOpen && $('#allList details')) $('#allList details').open = true;
 }
 
 function renderRoutines(){
@@ -1494,7 +1524,10 @@ function renderRoutines(){
     $('#routines').innerHTML = `<div class="empty"><p><b>No tienes listas.</b></p><small>Crea una para lo que haces cada día al abrir o al cerrar.</small></div>`;
     return;
   }
-  $('#routines').innerHTML = db.routines.map(r => {
+  if (!db.routines.some(r => r.id === routineView)) routineView = db.routines[0].id;
+  $('#rutTabs').innerHTML = ftabs('rut', db.routines.map(r => { const d = routineDone(r), n = r.items.length; return [r.id, r.name, n && d === n ? '✓' : `${d}/${n}`]; }), routineView,
+    '<button class="ftab add" type="button" id="rutAdd" aria-label="Crear otra lista" title="Crear otra lista">+</button>');
+  $('#routines').innerHTML = db.routines.filter(r => r.id === routineView).map(r => {
     const d = routineDone(r), n = r.items.length, complete = n && d === n;
     const editing = editingRoutine === r.id;
     const items = r.items.map(i => {
@@ -1534,13 +1567,15 @@ function renderMessages(){
           ? `<span class="when-txt">Entregado ${esc(stamp(m.delivered))}</span> <button class="btn sec small" type="button" data-undeliver>Volver a pendiente</button>`
           : `<button class="btn small" type="button" data-deliver>Entregado</button>`}</div>
       </div></div>`;
+  $('#recTabs').innerHTML = ftabs('recados', [['open', 'Por entregar', db.messages.filter(m => !m.delivered).length], ['done', 'Entregados', db.messages.filter(m => m.delivered).length]], VIEW.recados);
+  if (VIEW.recados === 'done'){
+    $('#recList').innerHTML = done.length ? done.slice(0, 80).map(card).join('') : `<div class="empty"><p><b>${q ? 'No hay recados entregados con «' + esc(recQuery.trim()) + '».' : 'Todavía no has entregado ningún recado.'}</b></p></div>`;
+    return;
+  }
   let html = open.length
-    ? `<h2 class="sec-title">Por entregar <span class="n num">${open.length}</span></h2>` + open.map(card).join('')
+    ? open.map(card).join('')
     : `<div class="empty"><p><b>${q ? 'No hay recados con «' + esc(recQuery.trim()) + '».' : 'No hay recados por entregar.'}</b></p><small>${q ? 'Prueba con otra palabra.' : 'Cuando alguien llame o pase, apúntalo en «Nuevo recado».'}</small></div>`;
-  if (done.length) html += `<details class="done-box group" style="margin-top:18px"><summary>Entregados <span class="num" style="font-weight:400">${done.length}</span></summary>${done.slice(0,50).map(card).join('')}</details>`;
-  const wasOpen = !!$('#recList details[open]');
   $('#recList').innerHTML = html;
-  if (wasOpen && $('#recList details')) $('#recList details').open = true;
 }
 
 function renderLoans(){
@@ -1566,18 +1601,20 @@ function renderLoans(){
       </div></div>`;
   };
   const late = out.filter(loanLate), ok = out.filter(l => !loanLate(l));
+  $('#preTabs').innerHTML = ftabs('prestamos', [['out', 'Prestado ahora', out.length, late.length > 0], ['back', 'Devueltos', back.length]], VIEW.prestamos);
   let html = '';
-  if (late.length) html += `<div class="group late"><h2>Sin devolver a tiempo <span class="n num">${late.length}</span></h2>${late.map(card).join('')}</div>`;
-  if (ok.length) html += `<div class="group"><h2>Prestado ahora <span class="n num">${ok.length}</span></h2>${ok.map(card).join('')}</div>`;
-  if (!out.length) html = `<div class="empty"><p><b>No hay nada prestado.</b></p><small>Cuando alguien se lleve una llave o un material, apúntalo en «Nuevo préstamo».</small></div>`;
-  if (back.length) html += `<details class="done-box group" style="margin-top:18px"><summary>Devueltos <span class="num" style="font-weight:400">${back.length}</span></summary>${back.slice(0,50).map(card).join('')}</details>`;
-  const wasOpen = !!$('#preList details[open]');
+  if (VIEW.prestamos === 'back'){
+    html = back.length ? back.slice(0, 80).map(card).join('') : `<div class="empty"><p><b>Todavía no te han devuelto nada.</b></p><small>Lo que marques como devuelto aparecerá aquí.</small></div>`;
+  } else {
+    if (late.length) html += `<div class="group late"><h2>Sin devolver a tiempo <span class="n num">${late.length}</span></h2>${late.map(card).join('')}</div>`;
+    if (ok.length) html += late.length ? `<div class="group"><h2>A tiempo <span class="n num">${ok.length}</span></h2>${ok.map(card).join('')}</div>` : ok.map(card).join('');
+    if (!out.length) html = `<div class="empty"><p><b>No hay nada prestado.</b></p><small>Cuando alguien se lleve una llave o un material, apúntalo en «Nuevo préstamo».</small></div>`;
+  }
   $('#preList').innerHTML = html;
-  if (wasOpen && $('#preList details')) $('#preList details').open = true;
 }
 
 function renderReplies(){
-  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === db.lang));
+  $$('[data-lang]').forEach(b => b.setAttribute('aria-selected', b.dataset.lang === db.lang));
   const q = resQuery.trim().toLowerCase();
   const list = db.replies.filter(r => !q || [r.title, r.es, r.ca].join(' ').toLowerCase().includes(q));
   $('#resList').innerHTML = list.length ? list.map(r => {
@@ -1593,6 +1630,7 @@ function renderReplies(){
 }
 
 function renderSettings(){
+  showSettingsTab();
   $('#tagList').innerHTML = db.tags.length ? db.tags.map(t => `<span class="tag">${esc(t)}<button type="button" data-deltag="${esc(t)}" aria-label="Quitar etiqueta ${esc(t)}">×</button></span>`).join('') : '<span class="help">No tienes etiquetas.</span>';
   const nd = db.tasks.filter(t => t.done).length;
   const closed = db.messages.filter(m => m.delivered).length + db.loans.filter(l => l.returned).length;
@@ -1755,7 +1793,7 @@ document.addEventListener('click', e => {
   const n = e.target.closest('[data-nav]');
   if (n){ if ($('#moreDlg').open) $('#moreDlg').close(); go(n.dataset.nav); return; }
   if (e.target.closest('[data-more]')) $('#moreDlg').showModal();
-  const g = e.target.closest('[data-go]'); if (g){ e.preventDefault(); go(g.dataset.go); }
+  const g = e.target.closest('[data-go]'); if (g){ e.preventDefault(); if (g.dataset.go === 'ajustes') VIEW.ajustes = 'datos'; go(g.dataset.go); }
   const tc = e.target.closest('[data-toolcfg]'); if (tc) openToolSettings(tc.dataset.toolcfg);
 });
 $('#moreDlg').addEventListener('click', e => { if (e.target === $('#moreDlg')) $('#moreDlg').close(); });
@@ -1870,9 +1908,17 @@ async function openToolSettings(id){
 }
 
 /* ---------- Sobre este software ---------- */
-const APP_VERSION = '2.6.0', APP_DATE = '2026-12-11';
+const APP_VERSION = '2.6.1', APP_DATE = '2026-12-11';
 /* Cada versión: nuevo (lo que no había), mejor (lo que ya había y ahora va mejor), arreglado (fallos corregidos) */
 const CHANGELOG = [
+  { v: '2.6.1', d: 'diciembre de 2026',
+    arreglado: ['Listados: al marcar una casilla, elegir una opción u ordenar, la tabla ya no vuelve arriba del todo; se queda donde estabas.'],
+    nuevo: ['Menús de opciones propios, con animación, en vez de los del sistema: en las celdas de opciones, en «Editar listado» y en Festival.',
+      'Sugerencias de nombres propias mientras escribes, con lo que coincide resaltado, en toda la app y en Festival y Horas.'],
+    mejor: ['Más pestañas: Tareas (pendientes y hechas), Recados, Préstamos, Tickets, Rutinas, Respuestas, Ajustes y Sobre cambian de vista con pestañas, y una raya se desliza hasta la que eliges. Las pastillas quedan para filtrar.',
+      'Caja, Horas y Festival: sus apartados también son pestañas, debajo de las pastillas de Gestión.',
+      'Listados y Actuaciones: al arrastrar una fila, las demás se apartan con animación y la fila va pegada al dedo o al ratón. Si llegas al borde de la tabla, se desplaza sola.',
+      'Listados: marcar y desmarcar casillas es más rápido.'] },
   { v: '2.6.0', d: 'diciembre de 2026',
     nuevo: ['Listados en forma de tabla: cada persona es una fila y cada dato una columna, y escribes directamente en la celda.',
       'Columnas de cuatro tipos: casilla, texto, número e importe. Los números y los importes se pueden sumar, y el total sale abajo.',
@@ -1957,8 +2003,9 @@ function renderSobre(){
     [db.broadcasts.length, 'difusión', 'difusiones'], [db.replies.length, 'respuesta', 'respuestas']
   ].filter(c => c[0]).map(c => plural(c[0], c[1], c[2]));
   const tools = Object.keys(TOOLS).filter(id => Object.keys(toolSnapshot()).some(k => k.startsWith(TOOLS[id].key))).map(id => TOOLS[id].name);
-  $('#sobre').innerHTML = `
-    <div class="panel">
+  const nv = CHANGELOG.length;
+  $('#sobre').innerHTML = ftabs('sobre', [['info', 'Información'], ['nov', 'Novedades', nv], ['hecho', 'Hecho con']], VIEW.sobre) + `
+    <div class="panel" data-ab="info">
       <div class="about-hero"><img src="logo.svg" alt="/23"><div><b>/23 · Recepción</b><span>Versión ${APP_VERSION} · ${fmtDay.format(parse(APP_DATE))}</span></div></div>
       <dl class="kv" style="margin-top:12px">
         <dt>Creadora</dt><dd>sarnaloka</dd>
@@ -1968,7 +2015,7 @@ function renderSobre(){
       <div class="row-btns" style="margin-top:14px"><button class="btn" type="button" id="updBtn">Buscar actualización</button></div>
       <div id="updMsg"></div>
     </div>
-    <div class="panel">
+    <div class="panel" data-ab="info">
       <h2>Tus datos</h2>
       <p>Todo se guarda solo en este dispositivo. No hay cuentas, ni servidores, ni nada que salga de aquí: lo que hay en internet es el programa, no tus datos.</p>
       <dl class="kv">
@@ -1977,12 +2024,12 @@ function renderSobre(){
       </dl>
       <div class="row-btns" style="margin-top:12px"><button class="btn sec" type="button" data-go="ajustes">Copia de seguridad</button></div>
     </div>
-    <div class="panel">
+    <div class="panel" data-ab="nov">
       <h2>Novedades</h2>
       <ul class="chg">${CHANGELOG.map(c => `<li><b>Versión ${c.v} · ${c.d}</b>${chgBody(c)}</li>`).join('')}</ul>
       <div class="row-btns" style="margin-top:10px"><button class="btn sec" type="button" id="newsAgain">Ver la pantalla de novedades</button></div>
     </div>
-    <div class="panel">
+    <div class="panel" data-ab="hecho">
       <h2>Hecho con</h2>
       <ul class="lic">
         <li><b>jsPDF</b> y <b>jsPDF-AutoTable</b>, para los PDF de Caja y Horas · licencia MIT</li>
@@ -1991,6 +2038,7 @@ function renderSobre(){
         <li><b>Peace Sans</b>, la letra del logo · licencia SIL Open Font</li>
       </ul>
     </div>`;
+  $$('#sobre [data-ab]').forEach(p => p.hidden = p.dataset.ab !== VIEW.sobre);
   $('#updBtn').onclick = checkUpdate;
   $('#newsAgain').onclick = () => showNews(true);
 }
@@ -2236,7 +2284,7 @@ $('#routines').addEventListener('submit', e => {
 });
 $('#newRoutine').onclick = () => {
   const r = { id: uid(), name: 'Nueva lista', items: [], done: {} };
-  db.routines.push(r); editingRoutine = r.id; save();
+  db.routines.push(r); editingRoutine = r.id; routineView = r.id; save();
   const input = $(`[data-r="${r.id}"] [data-rename] input`);
   input.scrollIntoView({ block:'center' }); input.select();
 };
@@ -2297,7 +2345,6 @@ $('#preList').addEventListener('click', e => {
 });
 
 /* ---------- Respuestas ---------- */
-$$('[data-lang]').forEach(b => b.onclick = () => { db.lang = b.dataset.lang; save(); });
 $('#resQ').oninput = e => { resQuery = e.target.value; renderReplies(); };
 $('#resForm').onsubmit = e => {
   e.preventDefault();
@@ -2449,7 +2496,7 @@ function listFoot(l, manual){
     return '<td></td>';
   }).join('')}${l.rows.some(r => r.note) ? '<td></td>' : ''}</tr>`;
 }
-let tabInk = null;
+let tabInk = null, lastListShown = null;
 function renderListTabs(){
   const box = $('#listTabs');
   box.innerHTML = `<div class="ltabs" role="tablist" aria-label="Listados">${db.lists.map(l => `<button class="ltab" role="tab" type="button" data-list="${l.id}" aria-selected="${l.id === curList}">${esc(l.name)}<span class="num">${l.rows.length}</span></button>`).join('')}<button class="ltab add" type="button" data-newlist aria-label="Nuevo listado" title="Nuevo listado">+</button><span class="ltab-ink" aria-hidden="true"></span></div>`;
@@ -2469,6 +2516,8 @@ function renderLists(){
     return;
   }
   migrateLists({ lists: [l] });
+  const ow = $('#listView .lgrid-wrap'), keep = ow && lastListShown === l.id ? [ow.scrollTop, ow.scrollLeft] : null;
+  lastListShown = l.id;
   const n = l.rows.length, manual = l.sort === 'manual', hasChk = l.fields.some(f => f.type === 'check');
   if (!hasChk && listFilter === 'missing') listFilter = 'all';
   const q = fold(listQuery);
@@ -2482,7 +2531,7 @@ function renderLists(){
     `<th scope="col" class="g-${f.type}"${ariaSort(f.id)}><button type="button" data-sortby="${f.id}">${esc(f.name)}${arrow(f.id)}</button></th>`).join('')}${hasNote ? '<th scope="col" class="g-note"><span>Nota</span></th>' : ''}</tr>`;
   const rowHTML = r => `<tr class="${fr(r.id).trim()}" data-lrow="${r.id}">${manual ? `<td class="gh"><button class="grip" type="button" aria-label="Mover a ${esc(r.name)}. Usa las flechas arriba y abajo.">⠿</button></td>` : ''}<th scope="row" class="gname"><button class="lname" type="button">${esc(r.name)}</button></th>${l.fields.map(f => f.type === 'check'
       ? `<td class="gc"><button class="cell-tick${popKey === r.id + '|' + f.id ? ' pop' : ''}" type="button" data-col="${f.id}" aria-pressed="${!!r.v[f.id]}" aria-label="${esc(f.name)}: ${esc(r.name)}">✓</button></td>`
-      : f.type === 'opt' ? `<td class="gt"><select class="cell" data-cell="${f.id}" aria-label="${esc(f.name)}: ${esc(r.name)}"><option value=""></option>${[...(f.opts || []), ...(r.v[f.id] && !(f.opts || []).includes(r.v[f.id]) ? [r.v[f.id]] : [])].map(o => `<option${o === r.v[f.id] ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></td>`
+      : f.type === 'opt' ? `<td class="gt"><select class="cell" data-pick data-cell="${f.id}" aria-label="${esc(f.name)}: ${esc(r.name)}"><option value=""></option>${[...(f.opts || []), ...(r.v[f.id] && !(f.opts || []).includes(r.v[f.id]) ? [r.v[f.id]] : [])].map(o => `<option${o === r.v[f.id] ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></td>`
       : f.type === 'date' ? `<td class="gt"><input class="cell cdate" type="date" data-cell="${f.id}" value="${esc(r.v[f.id] || '')}" aria-label="${esc(f.name)}: ${esc(r.name)}"></td>`
       : `<td class="${isNumF(f) ? 'gn' : 'gt'}"><input class="cell" data-cell="${f.id}" value="${esc(r.v[f.id] || '')}" ${isNumF(f) ? 'inputmode="decimal"' : ''} aria-label="${esc(f.name)}: ${esc(r.name)}" enterkeyhint="next" autocomplete="off"></td>`).join('')}${hasNote ? `<td class="gnote">${esc(r.note || '')}</td>` : ''}</tr>`;
   const fieldsEdit = l.fields.map((f, i) => `<li data-fid="${f.id}"><span class="fe-n"><b>${esc(f.name)}</b><small>${FTYPES[f.type]}</small>${f.type === 'opt' ? `<input type="text" class="fe-opts" data-fopts value="${esc((f.opts || []).join(', '))}" aria-label="Opciones de ${esc(f.name)}" placeholder="S, M, L">` : ''}</span>
@@ -2493,7 +2542,7 @@ function renderLists(){
       <form data-lrename class="fe-row"><input type="text" value="${esc(l.name)}" aria-label="Nombre del listado" maxlength="40"><button class="btn sec" type="submit">Cambiar nombre</button></form>
       <label class="f">Columnas</label>
       ${l.fields.length ? `<ul class="fe-list">${fieldsEdit}</ul>` : '<p class="help">Sin columnas: solo los nombres.</p>'}
-      <form data-addcol class="fe-row fe-add"><input type="text" placeholder="Nombre de la columna" aria-label="Nueva columna" maxlength="24"><select aria-label="Tipo de columna" data-ftype>${Object.entries(FTYPES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select><input type="text" class="fe-newopts" data-newopts placeholder="Opciones separadas por comas: S, M, L" aria-label="Opciones" hidden><button class="btn sec" type="submit">Añadir</button></form>
+      <form data-addcol class="fe-row fe-add"><input type="text" placeholder="Nombre de la columna" aria-label="Nueva columna" maxlength="24"><select aria-label="Tipo de columna" data-ftype data-pick>${Object.entries(FTYPES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select><input type="text" class="fe-newopts" data-newopts placeholder="Opciones separadas por comas: S, M, L" aria-label="Opciones" hidden><button class="btn sec" type="submit">Añadir</button></form>
       <p class="help">Casilla: se marca o no. Texto: lo que quieras, como un teléfono. Número e importe: se pueden sumar. Opciones: eliges entre unas pocas, como S, M, L. Fecha: un día del calendario.</p>
       ${db.lists.length > 1 ? `<label class="f">Posición del listado</label><div class="fe-row"><button class="btn sec small" type="button" data-lmove="-1"${li ? '' : ' disabled'}>← Antes</button><button class="btn sec small" type="button" data-lmove="1"${li < db.lists.length - 1 ? '' : ' disabled'}>Después →</button></div>` : ''}
       <label class="f">Duplicar el listado</label><div class="fe-row"><button class="btn sec small" type="button" data-dup="cols">Solo las columnas</button><button class="btn sec small" type="button" data-dup="rows">Con las mismas personas</button></div>
@@ -2509,6 +2558,8 @@ function renderLists(){
     ${rows.length ? `<div class="lgrid-wrap"><table class="lgrid"><thead>${head}</thead><tbody>${rows.map(rowHTML).join('')}</tbody><tfoot>${listFoot(l, manual)}</tfoot></table></div>
       ${manual ? '<p class="help">Arrastra ⠿ para cambiar el orden. Toca el nombre de una columna para volver a ordenar por ella.</p>' : '<p class="help">Toca el nombre de una columna para ordenar por ella, o el de una persona para añadir una nota.</p>'}`
       : `<div class="empty"><p><b>${n ? (listFilter === 'missing' && !q ? 'Todo el mundo lo tiene todo.' : 'No hay nadie con «' + esc(listQuery.trim()) + '».') : 'Este listado está vacío.'}</b></p><small>${n ? '' : 'Escribe un nombre arriba para añadir a la primera persona.'}</small></div>`}`;
+  const nw = $('#listView .lgrid-wrap');
+  if (keep && nw){ nw.scrollTop = keep[0]; nw.scrollLeft = keep[1]; }
   const lq = $('#listQ');
   if (lq) lq.oninput = e => { listQuery = e.target.value; const pos = e.target.selectionStart; renderLists(); const x = $('#listQ'); x.focus(); x.setSelectionRange(pos, pos); };
 }
@@ -2559,7 +2610,13 @@ $('#v-listados').addEventListener('click', e => {
   const row = e.target.closest('[data-lrow]'); if (!row) return;
   const r = l.rows.find(x => x.id === row.dataset.lrow); if (!r) return;
   const tick = e.target.closest('[data-col]');
-  if (tick){ const c = tick.dataset.col; r.v[c] = !r.v[c]; if (!r.v[c]) delete r.v[c]; popKey = r.id + '|' + c; if (r.v[c]) buzz(); save(); popKey = null; return; }
+  if (tick){
+    const c = tick.dataset.col; r.v[c] = !r.v[c]; if (!r.v[c]) delete r.v[c];
+    tick.setAttribute('aria-pressed', !!r.v[c]);
+    if (r.v[c]){ tick.classList.remove('pop'); void tick.offsetWidth; tick.classList.add('pop'); buzz(); }
+    saveQuiet(); refreshTotals(l);
+    return;
+  }
   if (e.target.closest('.lname')) openRowForm(l, r);
 });
 $('#v-listados').addEventListener('change', e => {
@@ -2592,38 +2649,15 @@ $('#v-listados').addEventListener('keydown', e => {
     const g = $(`[data-lrow="${id}"] .grip`); if (g) g.focus();
   }
 });
-/* Arrastrar filas en el orden a mano */
-let drag = null;
-$('#v-listados').addEventListener('pointerdown', e => {
-  const g = e.target.closest('.grip'); if (!g) return;
-  e.preventDefault();
-  const tr = g.closest('tr'); g.setPointerCapture(e.pointerId);
-  drag = { tr, id: e.pointerId, g }; tr.classList.add('dragging'); buzz(8);
-});
-$('#v-listados').addEventListener('pointermove', e => {
-  if (!drag || e.pointerId !== drag.id) return;
-  const body = drag.tr.parentElement;
-  for (const o of body.children){
-    if (o === drag.tr) continue;
-    const b = o.getBoundingClientRect();
-    if (e.clientY > b.top && e.clientY < b.bottom){
-      const after = e.clientY > b.top + b.height / 2;
-      body.insertBefore(drag.tr, after ? o.nextSibling : o);
-      break;
-    }
+/* Arrastrar filas en el orden a mano (las demás se apartan con animación) */
+Sort23.attach($('#v-listados'), {
+  item: 'tbody tr[data-lrow]', handle: '.grip', scroller: tr => tr.closest('.lgrid-wrap'),
+  onEnd: trs => {
+    const l = curL(); if (!l) return;
+    const map = new Map(l.rows.map(r => [r.id, r])), moved = trs.map(t => map.get(t.dataset.lrow)).filter(Boolean);
+    if (moved.length === l.rows.length && moved.some((r, i) => r !== l.rows[i])){ l.rows = moved; saveQuiet(); }
   }
 });
-function endDrag(e){
-  if (!drag || (e && e.pointerId !== drag.id)) return;
-  const l = curL(), ids = [...drag.tr.parentElement.children].map(t => t.dataset.lrow);
-  drag.tr.classList.remove('dragging'); drag = null;
-  if (!l) return;
-  const map = new Map(l.rows.map(r => [r.id, r]));
-  const moved = ids.map(id => map.get(id)).filter(Boolean);
-  if (moved.length === l.rows.length && moved.some((r, i) => r !== l.rows[i])){ l.rows = moved; save(); }
-}
-$('#v-listados').addEventListener('pointerup', endDrag);
-$('#v-listados').addEventListener('pointercancel', endDrag);
 $('#v-listados').addEventListener('submit', e => {
   e.preventDefault();
   const l = curL(); if (!l) return;
@@ -2661,7 +2695,7 @@ function openRowForm(l, r){
   $('#rowTitle').textContent = r.name; $('#rwName').value = r.name; $('#rwNote').value = r.note || '';
   $('#rwFields').innerHTML = l.fields.map(f => f.type === 'check'
     ? `<label class="switch"><input type="checkbox" data-rf="${f.id}"${r.v[f.id] ? ' checked' : ''}> ${esc(f.name)}</label>`
-    : f.type === 'opt' ? `<label class="f" for="rf_${f.id}">${esc(f.name)}</label><select id="rf_${f.id}" data-rf="${f.id}"><option value=""></option>${(f.opts || []).map(o => `<option${o === r.v[f.id] ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+    : f.type === 'opt' ? `<label class="f" for="rf_${f.id}">${esc(f.name)}</label><select id="rf_${f.id}" data-rf="${f.id}" data-pick><option value=""></option>${(f.opts || []).map(o => `<option${o === r.v[f.id] ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`
     : f.type === 'date' ? `<label class="f" for="rf_${f.id}">${esc(f.name)}</label><input type="date" id="rf_${f.id}" data-rf="${f.id}" value="${esc(r.v[f.id] || '')}">`
     : `<label class="f" for="rf_${f.id}">${esc(f.name)}</label><input type="text" id="rf_${f.id}" data-rf="${f.id}" value="${esc(r.v[f.id] || '')}"${isNumF(f) ? ` inputmode="decimal" placeholder="${f.type === 'eur' ? '0,00 €' : '0'}"` : ''}>`).join('');
   openPanel('rowForm');
@@ -2799,8 +2833,7 @@ function ago(ts){
 }
 function renderTickets(){
   const counts = { open: db.tickets.filter(t => t.status !== 'resuelto').length, esperando: db.tickets.filter(t => t.status === 'esperando').length, resuelto: db.tickets.filter(t => t.status === 'resuelto').length };
-  $('#tkFilters').innerHTML = [['open', 'Sin resolver', counts.open], ['esperando', 'Esperando', counts.esperando], ['resuelto', 'Resueltos', counts.resuelto]]
-    .map(([k, l, n]) => `<button class="pill" type="button" data-tkf="${k}" aria-pressed="${k === tkFilter}">${l} <span class="num">${n}</span></button>`).join('');
+  $('#tkTabs').innerHTML = ftabs('tk', [['open', 'Sin resolver', counts.open], ['esperando', 'Esperando', counts.esperando], ['resuelto', 'Resueltos', counts.resuelto]], tkFilter);
   const q = fold(tkQuery);
   const pass = t => tkFilter === 'open' ? t.status !== 'resuelto' : t.status === tkFilter;
   const list = db.tickets.filter(t => pass(t) && (!q || fold([t.title, t.desc, t.who, ...t.log.map(l => l.text)].join(' ')).includes(q)))
@@ -2833,7 +2866,6 @@ function renderTickets(){
   }).join('');
 }
 $('#tkQ').oninput = e => { tkQuery = e.target.value; renderTickets(); };
-$('#tkFilters').onclick = e => { const b = e.target.closest('[data-tkf]'); if (b){ tkFilter = b.dataset.tkf; renderTickets(); } };
 function setTkRev(d, date){
   tkRev = { d, date };
   $$('#tkRevChips [data-rev]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rev === String(d)));

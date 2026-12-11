@@ -101,12 +101,13 @@ tr.dim td{color:var(--soft)}tr.dayh td{background:#f5f7fa;font-weight:700;paddin
 #cf{position:fixed;inset:0;pointer-events:none;z-index:50}
 @media print{body{background:#fff}.views,.btns,.nav,.ticks,button,select,input,#cf,.seg{display:none!important}.panel{border:0;padding:0}}
 </style><link rel="stylesheet" href="tools.css">
+<script src="../pick23.js"></script>
 </head><body>
 <canvas id="cf"></canvas>
 <header class="top"><div class="wrap"><h1>Horas de profes</h1>
 <div class="ticks"><div class="tick" id="tkA" role="button" tabindex="0"><b>Hoy</b><small id="tkHoy"></small></div><div class="tick t1" id="tkB" role="button" tabindex="0"><b>Envío de horas</b><small id="tkEnv"></small></div></div></div></header><div id="bkBan"></div>
 <div class="wrap">
-<div class="views"><div class="tabs" id="tabs"><button data-t="aho">Ahora</button><button data-t="hoy">Hoy</button><button data-t="cal">Calendario</button><button data-t="res">Resumen del mes</button><button data-t="fic" id="tabFic">Fichajes</button></div>
+<div class="views"><div class="tabs" id="tabs" role="tablist" data-ftabs="horas"><button data-t="aho">Ahora</button><button data-t="hoy">Hoy</button><button data-t="cal">Calendario</button><button data-t="res">Resumen del mes</button><button data-t="fic" id="tabFic">Fichajes</button></div>
 <details class="more" id="more"><summary>Más</summary><div class="menu"><button data-t="pro">Profes y podio</button><button data-t="aju">Ajustes y copia</button></div></details></div>
 <main id="main">
 <div id="segw" class="seg" role="group" aria-label="Vista"><button data-m="sem">Semana</button><button data-m="mes">Mes</button></div>
