@@ -159,3 +159,51 @@ html.embedded.t-caja body{padding-bottom:200px}
 @media (max-width:899px){html.embedded.t-caja .top{display:none}}
 @media (min-width:900px){#cbar23{display:none!important}html.t-caja body{padding-bottom:0}html.embedded.t-caja body{padding-bottom:40px}}
 @media print{.steps23,#cbar23,.stp{display:none!important}}
+
+/* ===== Mapa de fichajes (horas23.js) ===== */
+.fm23{--fm-name:112px;--fm-cell:28px;--fm-sum:150px;
+  --less2:#d63b3c;--less1:#f3a3a3;--ok:#e9edf1;--more1:#9cc4f2;--more2:#1f6fd1}
+.fm23 .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.fm-nav{display:inline-flex;align-items:center;gap:8px}
+.fm-nav b{min-width:120px;text-align:center;text-transform:capitalize;font-size:15px}
+.fm-nav .sm{width:36px;height:36px;padding:0!important;font-size:20px;border-radius:10px}
+.fm-leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--soft);margin:10px 0 12px}
+.fm-leg span{display:inline-flex;align-items:center;gap:4px}
+.fm-leg i,.fm-c{display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--ink);border-radius:5px}
+.fm-leg i{width:16px;height:16px;font-size:12px}
+.fm-scroll{overflow-x:auto;margin:0 -4px;padding:2px 4px 6px;scrollbar-width:thin}
+.fm-grid{display:grid;gap:2px;align-items:center;width:max-content}
+.fm-name{position:sticky;left:0;z-index:2;background:rgba(255,255,255,.96);font-size:14px;font-weight:700;padding-right:8px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:28px;line-height:28px}
+.fm-corner{font-size:12px;color:var(--soft);font-weight:700;align-self:end}
+.fm-day{text-align:center;font-size:12px;font-variant-numeric:tabular-nums;line-height:1.1;color:var(--ink);padding-bottom:4px}
+.fm-day small{display:block;color:var(--soft);font-size:10.5px}
+.fm-c{width:28px;height:28px;padding:0!important;border:0!important;box-shadow:none!important;font-size:15px;cursor:pointer;
+  transition:transform .3s var(--spring),box-shadow .2s;background:var(--ok)}
+.fm-c:hover{transform:scale(1.15);box-shadow:0 3px 10px rgba(27,39,51,.2)!important;position:relative;z-index:1}
+.fm-c.sel{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)!important;position:relative;z-index:1}
+.fm-c.pau{background-image:radial-gradient(circle at 78% 22%,var(--ink) 0 2.2px,transparent 2.6px)}
+.less2,.fm-c.less2{background-color:var(--less2);color:#fff}
+.less1,.fm-c.less1{background-color:var(--less1)}
+.ok,.fm-c.ok{background-color:var(--ok)}
+.more1,.fm-c.more1{background-color:var(--more1)}
+.more2,.fm-c.more2{background-color:var(--more2);color:#fff}
+.fm-c.nof,.fm-leg i.nof{background:#fff;box-shadow:inset 0 0 0 2px var(--less2)!important;color:var(--less2)}
+.fm-c.none,.fm-leg i.none{background:transparent;box-shadow:inset 0 0 0 1px #dfe4ea!important}
+.fm-sum{font-size:13px;color:var(--soft);padding-left:12px;display:flex;flex-direction:column;gap:3px;line-height:1.2}
+.fm-sum b{color:var(--ink)}
+.fm-net{display:flex;align-items:center;gap:8px}
+.fm-net small{font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fm-net small.neg{color:var(--err)}.fm-net small.pos{color:#1b5bb0}
+.fm-bar{position:relative;height:6px;background:#eef1f4;border-radius:3px;width:56px;flex:none}
+.fm-bar::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#b9c4cf}
+.fm-bar i{position:absolute;top:0;bottom:0;border-radius:3px}
+.fm-bar i.neg{right:50%;background:var(--less2)}.fm-bar i.pos{left:50%;background:var(--more2)}
+.fm-det{margin-top:10px;padding:10px 12px;border-radius:12px;background:#f4f6f9;font-size:14.5px;min-height:44px}
+.fm-st{display:inline-block;margin-top:4px;padding:1px 9px;border-radius:99px;font-weight:700;font-size:13.5px}
+.fm-st.nof{background:var(--errl);color:var(--err)}
+.fm-st.less1,.fm-st.less2{background:#fbe0e0;color:#9b2526}
+.fm-st.more1,.fm-st.more2{background:#dcebfb;color:#1b5bb0}
+.fm-st.ok{background:var(--free);color:var(--freet)}
+@media (max-width:600px){.fm23{--fm-name:84px;--fm-cell:30px;--fm-sum:118px}.fm-c{width:30px;height:30px}.fm-name{height:30px;line-height:30px;font-size:13.5px}}
+@media (forced-colors:active){.fm-c{border:1px solid CanvasText!important}}

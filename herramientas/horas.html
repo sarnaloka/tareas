@@ -885,10 +885,16 @@ window.__23={
   var salas=(CFG.salas||[]).map(function(sa){var inS=cs.filter(function(c){return salaOf(c)===sa&&["aus","can","fes"].indexOf(stOf(k,c))<0}),o=inS.filter(function(c){var a=mins(c.s);return a<=nowM&&nowM<a+c.h*60})[0],n=inS.filter(function(c){return mins(c.s)>nowM}).sort(function(a,b){return mins(a.s)-mins(b.s)})[0];
    return{n:sa,busy:!!o,txt:o?"ocupada hasta las "+pad(Math.floor((mins(o.s)+o.h*60)/60))+":"+pad((mins(o.s)+o.h*60)%60):n?"libre hasta las "+n.s:"libre el resto del día"}});
   return{k:k,nowM:nowM,total:cs.length,count:real.length,hours:fh(h),confirmed:!!conf[k],cur:cur,nxt:nxt,later:later,avisos:A,salas:salas}},
+ fichajes:function(y,m){var ms=new Date(y,m,1),me=new Date(y,m+1,0),td=iso(new Date()),R=bxRows(ms,me),P={};
+  var days=Object.keys(bx.days).filter(function(k){return k>=iso(ms)&&k<=iso(me)&&k<td}).sort();
+  R.rows.forEach(function(r){var o=P[r.n]=P[r.n]||{n:r.n,cells:{}},c=o.cells[r.k]=o.cells[r.k]||{};if(r.kd==="pau"){c.pau=r.pz;return}c.e=r.e;c.f=r.f;c.kd=r.kd;c.ig=r.ig;c.tx=r.tx;c.hv=r.hv});
+  var months={};Object.keys(bx.days).forEach(function(k){if(k<td)months[k.slice(0,7)]=1});
+  return{days:days,tol:+CFG.tol||0,people:Object.keys(P).sort(function(a,b){return a.localeCompare(b,"es")}).map(function(k){return P[k]}),months:Object.keys(months).sort()}},
  confirm:function(v){setConf(iso(new Date()),v!==false)},
  arrive:function(key){var nw=new Date();arr[key]=pad(nw.getHours())+":"+pad(nw.getMinutes());sv("profes.arr",arr);render()},
  unarrive:function(key){delete arr[key];sv("profes.arr",arr);render()},
  open:function(key){var i=key.indexOf("|");view="hoy";dayCur=day0(new Date());render();openSheet(key.slice(0,i),key.slice(i+1))}
 };
 })();
-</script></body></html>
+</script><script src="horas23.js"></script>
+</body></html>
