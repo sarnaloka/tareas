@@ -8,6 +8,30 @@
   'use strict';
   if (window.Pick) return;
 
+  /* ---------- Tema: automático / claro / oscuro / clásico + color de acento ----------
+     Se guarda en este dispositivo (localStorage '23.tema') y lo leen la app y las herramientas. */
+  const TKEY = '23.tema';
+  const darkMQ = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : { matches: false, addEventListener(){} };
+  const temaGet = () => { try { return Object.assign({ modo: 'auto', acento: null, clasico: false }, JSON.parse(localStorage.getItem(TKEY) || '{}')); } catch (_) { return { modo: 'auto', acento: null, clasico: false }; } };
+  function temaApply() {
+    const t = temaGet(), root = document.documentElement;
+    const theme = t.modo === 'clasico' && t.clasico ? 'classic' : t.modo === 'oscuro' || (t.modo === 'auto' && darkMQ.matches) ? 'dark' : 'light';
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme === 'dark' ? 'dark' : 'light';
+    if (t.acento && /^#[0-9a-f]{6}$/i.test(t.acento) && theme !== 'classic') {
+      root.style.setProperty('--blue', t.acento);
+      root.style.setProperty('--blue-soft', `color-mix(in srgb, ${t.acento} ${theme === 'dark' ? 26 : 14}%, ${theme === 'dark' ? '#1a2129' : '#fff'})`);
+      root.style.setProperty('--accent-rgb', [1, 3, 5].map(i => parseInt(t.acento.slice(i, i + 2), 16)).join(','));
+    } else { ['--blue', '--blue-soft', '--accent-rgb'].forEach(v => root.style.removeProperty(v)); }
+    const m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.content = theme === 'dark' ? '#11161c' : theme === 'classic' ? '#0a3ea8' : '#eef1f4';
+  }
+  function temaSet(patch) { const t = Object.assign(temaGet(), patch); try { localStorage.setItem(TKEY, JSON.stringify(t)); } catch (_) {} temaApply(); return t; }
+  temaApply();
+  darkMQ.addEventListener && darkMQ.addEventListener('change', temaApply);
+  window.addEventListener('storage', e => { if (e.key === TKEY) temaApply(); });   // cambia a la vez en la app y en las herramientas
+  window.Tema = { get: temaGet, set: temaSet, apply: temaApply };
+
   const CSS = `
 .pk-pop{position:fixed;inset:auto;z-index:2147483000;box-sizing:border-box;min-width:170px;max-height:min(320px,48vh);overflow:auto;overscroll-behavior:contain;
   padding:6px;margin:0;list-style:none;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
@@ -64,6 +88,31 @@ tr.s23-drag > *{box-shadow:none!important;border-top:1px solid #c9cff5!important
 .ftab-ink{position:absolute;left:0;bottom:0;height:3px;width:0;border-radius:3px 3px 0 0;background:#1b2733;pointer-events:none;opacity:0;
   transition:transform .55s cubic-bezier(.3,1.3,.4,1),width .55s cubic-bezier(.3,1.3,.4,1),opacity .2s}
 @media (prefers-reduced-motion:reduce){.ftab-ink{transition:none}}
+html[data-theme="dark"] .pk-pop{background:rgba(30,37,46,.97);border-color:#3b4755;color:#e7ecf1;box-shadow:0 22px 48px -14px rgba(0,0,0,.7)}
+html[data-theme="dark"] .pk-o.act{background:#262c55}
+@media (hover:hover){html[data-theme="dark"] .pk-o:hover{background:#232b40}}
+html[data-theme="dark"] .pk-o.muted,html[data-theme="dark"] .pk-o small{color:#9aa7b4}
+html[data-theme="dark"] .pk-o mark{background:#5a4a12;color:#fff}
+html[data-theme="dark"] .pk-sep{background:#2c3642}
+html[data-theme="dark"] .pk-btn.pk-field{background:#1a2129;border-color:#3b4755;color:#e7ecf1}
+html[data-theme="dark"] .pk-btn .pk-ch{color:#9aa7b4}
+html[data-theme="dark"] .ftabs{border-bottom-color:#2c3642}
+html[data-theme="dark"] .ftab{color:#9aa7b4}
+html[data-theme="dark"] .ftab[aria-selected="true"]{color:#e7ecf1}
+html[data-theme="dark"] .ftab .num{background:rgba(231,236,241,.1);color:#9aa7b4}
+html[data-theme="dark"] .ftab[aria-selected="true"] .num{background:#e7ecf1;color:#11161c}
+html[data-theme="dark"] .ftab-ink{background:#e7ecf1}
+html[data-theme="dark"] .s23-drag > *{background-color:#262c55!important}
+html[data-theme="classic"] .pk-pop{border-radius:0;border:1px solid #7f9db9;background:#fff;box-shadow:2px 2px 4px rgba(0,0,0,.35);padding:2px;animation:none;backdrop-filter:none;-webkit-backdrop-filter:none;font-family:Tahoma,Verdana,"Segoe UI",sans-serif}
+html[data-theme="classic"] .pk-o{border-radius:0;min-height:30px;padding:5px 10px;font-size:14px;animation:none}
+html[data-theme="classic"] .pk-o.act,html[data-theme="classic"] .pk-o:hover{background:#316ac5;color:#fff}
+html[data-theme="classic"] .pk-btn.pk-field{border-radius:2px;border-color:#7f9db9;min-height:30px;padding:4px 8px;font-size:14px}
+html[data-theme="classic"] .ftabs{border-bottom:1px solid #919b9c;gap:0;padding-left:4px}
+html[data-theme="classic"] .ftab{margin-top:3px;margin-bottom:-1px;border:1px solid #919b9c;border-bottom-color:#919b9c;border-radius:3px 3px 0 0;background:linear-gradient(#fff,#ecebe5);color:#000;padding:5px 12px;font-size:13.5px}
+html[data-theme="classic"] .ftab[aria-selected="true"]{margin-top:0;padding:7px 12px 7px;background:#fcfcfe;border-bottom-color:#fcfcfe;border-top:2px solid #e68b2c;font-weight:700;color:#000}
+html[data-theme="classic"] .ftab .num{background:none;color:#444;padding:0}
+html[data-theme="classic"] .ftab[aria-selected="true"] .num{background:none;color:#000}
+html[data-theme="classic"] .ftab-ink{display:none}
 @media (prefers-reduced-motion:reduce){.pk-pop,.pk-o{animation:none}.pk-btn .pk-ch,.s23-settle{transition:none!important}}
 `;
   const style = document.createElement('style');

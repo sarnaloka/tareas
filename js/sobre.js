@@ -1,8 +1,13 @@
 /* /23 · Sobre /23 y pantalla de novedades */
 /* ---------- Sobre este software ---------- */
-const APP_VERSION = '2.6.2', APP_DATE = '2026-12-11';
+const APP_VERSION = '2.7.0', APP_DATE = '2026-12-11';
 /* Cada versión: nuevo (lo que no había), mejor (lo que ya había y ahora va mejor), arreglado (fallos corregidos) */
 const CHANGELOG = [
+  { v: '2.7.0', d: 'diciembre de 2026',
+    nuevo: ['Modo oscuro: en Ajustes → Apariencia eliges Automático (sigue al iPhone o al Mac), Claro u Oscuro. Caja, Horas y Festival cambian a la vez.',
+      'Color de acento: ocho colores para elegir, o el que tú quieras.',
+      'Hay un tema escondido. Pista: está en «Sobre /23» y hay que insistir.'],
+    mejor: ['Guardar va unas cuatro veces más rápido: solo se repinta la sección que tienes delante, y las demás cuando entras en ellas.'] },
   { v: '2.6.2', d: 'diciembre de 2026',
     mejor: ['Por dentro, la app está ordenada en archivos más pequeños, uno por sección. No cambia nada de lo que ves ni de tus datos, pero las próximas versiones serán más seguras de hacer.'] },
   { v: '2.6.1', d: 'diciembre de 2026',

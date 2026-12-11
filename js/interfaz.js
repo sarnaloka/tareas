@@ -14,10 +14,29 @@ function render(){
     (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(()=>{});
   }
 
-  /* Contadores de las pestañas */
+  /* Solo se pinta la sección que tienes delante; las demás quedan pendientes y se pintan al entrar */
+  Object.keys(PAGE_RENDER).forEach(k => dirty.add(k));
+  renderPage(tab, g, pend);
+  renderNav();
+  renderPeople();
+}
+const PAGE_RENDER = {
+  hoy: (g) => renderHoy(g || grouped(db.tasks.filter(t => !t.done))),
+  todas: (g, pend) => renderAll(pend || db.tasks.filter(t => !t.done)),
+  rutinas: () => renderRoutines(),
+  recados: () => renderMessages(),
+  prestamos: () => renderLoans(),
+  respuestas: () => renderReplies(),
+  listados: () => renderLists(),
+  eventos: () => renderEvents(),
+  difusion: () => renderDif(),
+  tickets: () => renderTickets(),
+  ajustes: () => renderSettings()
+};
+const dirty = new Set(Object.keys(PAGE_RENDER));
+function renderPage(t, g, pend){ const f = PAGE_RENDER[t]; if (!f) return; f(g, pend); dirty.delete(t); }
+function renderHoy(g){
   const open = msgsOpen().length, out = loansOut(), lateLoans = out.filter(loanLate).length;
-
-  /* Hoy */
   const notes = [];
   if (open) notes.push(`<button class="spill warn" type="button" data-go="recados">${ic('msg')}<span>${plural(open, 'recado', 'recados')} por entregar</span></button>`);
   if (lateLoans) notes.push(`<button class="spill err" type="button" data-go="prestamos">${ic('key')}<span>${plural(lateLoans, 'préstamo atrasado', 'préstamos atrasados')}</span></button>`);
@@ -33,19 +52,6 @@ function render(){
   }
   $('#hoyList').innerHTML = hoy;
   if (typeof renderHoyClases === 'function') renderHoyClases();
-
-  renderAll(pend);
-  renderRoutines();
-  renderMessages();
-  renderLoans();
-  renderReplies();
-  renderLists();
-  renderEvents();
-  renderDif();
-  renderTickets();
-  renderNav();
-  renderPeople();
-  renderSettings();
 }
 
 /* Pestañas de vista (raya que se desliza: pick23.js). Las pastillas quedan para filtrar. */
@@ -66,7 +72,8 @@ document.addEventListener('click', e => {
   if (name === 'ajustes') showSettingsTab(); else if (name === 'sobre') renderSobre(); else render();
 });
 function showSettingsTab(){
-  $('#ajTabs').innerHTML = ftabs('ajustes', [['datos', 'Copia y datos'], ['etiquetas', 'Etiquetas'], ['nombres', 'Nombres'], ['eventos', 'Eventos'], ['herramientas', 'Herramientas']], VIEW.ajustes);
+  $('#ajTabs').innerHTML = ftabs('ajustes', [['datos', 'Copia y datos'], ['apariencia', 'Apariencia'], ['etiquetas', 'Etiquetas'], ['nombres', 'Nombres'], ['eventos', 'Eventos'], ['herramientas', 'Herramientas']], VIEW.ajustes);
+  if (VIEW.ajustes === 'apariencia') renderTheme();
   $$('#v-ajustes [data-sec]').forEach(p => p.hidden = p.dataset.sec !== VIEW.ajustes);
 }
 
@@ -287,7 +294,9 @@ $('#fab').onclick = openComposer;
 function go(t, push = true){
   if (!TABS.includes(t)) t = 'hoy';
   if (t !== tab && document.startViewTransition && !reduced.matches && $('#side').children.length){
-    document.startViewTransition(() => goNow(t, push));
+    const vt = document.startViewTransition(() => goNow(t, push));
+    // si se cambia de página muy seguido, el navegador salta la animación anterior: no es un error
+    vt.ready.catch(() => {}); vt.finished.catch(() => {}); if (vt.updateCallbackDone) vt.updateCallbackDone.catch(() => {});
   } else goNow(t, push);
 }
 function blobTarget(nav){
@@ -361,6 +370,7 @@ addEventListener('resize', () => { if (TOOLS[tab]) sizeTools(); });
 
 function goNow(t, push){
   tab = t;
+  if (dirty.has(t)) renderPage(t);
   TABS.forEach(k => $('#v-' + k).hidden = k !== t);
   const item = pageOf(t), area = areaOf(t);
   lastPage[area.id] = t;

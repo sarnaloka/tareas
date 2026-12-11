@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/temas.css">
 <script src="pick23.js"></script>
 </head>
 <body>
@@ -132,6 +133,15 @@
     <!-- AJUSTES -->
     <section id="v-ajustes" hidden>
       <div id="ajTabs"></div>
+      <div class="panel" data-sec="apariencia">
+        <h2>Apariencia</h2>
+        <p>Se guarda en este dispositivo. Caja, Horas y Festival cambian a la vez.</p>
+        <label class="f">Tema</label>
+        <div class="pills" id="themeModes" role="radiogroup" aria-label="Tema"></div>
+        <label class="f" style="margin-top:14px">Color de acento</label>
+        <div class="swatches" id="themeAccents" role="radiogroup" aria-label="Color de acento"></div>
+        <p class="help" id="themeHelp"></p>
+      </div>
       <div class="panel" data-sec="etiquetas">
         <h2>Etiquetas</h2>
         <p>Sirven para agrupar las tareas, por ejemplo «Recepción» o «Stock».</p>

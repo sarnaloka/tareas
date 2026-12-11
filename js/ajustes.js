@@ -129,3 +129,33 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-copy-now]')){ $('#exportBtn').click(); renderBackupNag(); toast('ok', 'Copia descargada. La tienes en la carpeta Descargas.'); }
   else if (e.target.closest('[data-copy-later]')){ localStorage.setItem(COPY_LATER, String(Date.now() + 864e5)); renderBackupNag(); }
 });
+
+/* ---------- Apariencia: tema y color de acento ---------- */
+const ACCENTS = [['Azul', null], ['Violeta', '#7b4fd6'], ['Verde', '#1f8a5b'], ['Turquesa', '#0f8597'], ['Naranja', '#c8641a'], ['Rosa', '#c73a7c'], ['Rojo', '#c23b2e'], ['Grafito', '#4a5562']];
+function renderTheme(){
+  const t = Tema.get();
+  const modes = [['auto', 'Automático'], ['claro', 'Claro'], ['oscuro', 'Oscuro'], ...(t.clasico ? [['clasico', 'Clásico']] : [])];
+  $('#themeModes').innerHTML = modes.map(([k, l]) => `<button class="pill" type="button" role="radio" data-mode="${k}" aria-pressed="${t.modo === k}" aria-checked="${t.modo === k}">${l}</button>`).join('');
+  const cur = t.acento || null;
+  $('#themeAccents').innerHTML = ACCENTS.map(([l, c]) => `<button class="sw" type="button" role="radio" data-acc="${c || ''}" aria-checked="${cur === c}" aria-label="${l}" title="${l}" style="--sw:${c || '#3d4fc4'}"></button>`).join('')
+    + `<label class="sw sw-custom${cur && !ACCENTS.some(a => a[1] === cur) ? ' on' : ''}" title="Otro color"><input type="color" id="accCustom" value="${cur || '#3d4fc4'}" aria-label="Otro color"><span>Otro</span></label>`;
+  $('#themeHelp').textContent = t.modo === 'auto' ? 'Automático sigue al iPhone o al Mac: claro de día, oscuro si lo tienes puesto en oscuro.'
+    : t.modo === 'clasico' ? 'El tema Clásico usa sus propios colores, así que el color de acento no se aplica.' : '';
+}
+$('#themeModes').onclick = e => { const b = e.target.closest('[data-mode]'); if (!b) return; Tema.set({ modo: b.dataset.mode }); renderTheme(); };
+$('#themeAccents').onclick = e => { const b = e.target.closest('[data-acc]'); if (!b) return; Tema.set({ acento: b.dataset.acc || null }); renderTheme(); };
+$('#themeAccents').addEventListener('input', e => { if (e.target.id === 'accCustom'){ Tema.set({ acento: e.target.value }); } });
+$('#themeAccents').addEventListener('change', e => { if (e.target.id === 'accCustom') renderTheme(); });
+/* Ajuste oculto: toca 7 veces el logo de «Sobre /23» */
+let eggN = 0, eggT = 0;
+document.addEventListener('click', e => {
+  if (!e.target.closest('#sobre .about-hero img')) return;
+  clearTimeout(eggT); eggT = setTimeout(() => eggN = 0, 1500);
+  if (++eggN < 7) return;
+  eggN = 0;
+  const t = Tema.get();
+  if (t.clasico && t.modo === 'clasico'){ Tema.set({ modo: 'auto' }); toast('ok', 'Vuelves al tema de siempre.'); return; }
+  Tema.set({ clasico: true, modo: 'clasico' });
+  buzz(40);
+  toast('ok', 'Has encontrado el tema Clásico. Lo tienes en Ajustes → Apariencia; toca el logo otra vez para volver.');
+});
