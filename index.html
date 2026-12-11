@@ -296,7 +296,106 @@ dialog::backdrop{background:rgba(27,39,51,.45)}
 .tick[aria-pressed="true"]{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok-ink);font-weight:700}
 .tick[aria-pressed="true"]::before{content:"✓ "}
 .add-row{display:flex;gap:8px;margin-bottom:14px}
+.add-row .btn{flex:none}
 .chip-edit{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+/* Aviso de copia */
+.nag{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;border-radius:var(--r);background:var(--warn-bg);border:1px solid #f0d98a;color:var(--warn-ink)}
+.nag b{display:block;color:#4d3600}.nag span{font-size:14.5px}
+.nag > div:first-child{flex:1 1 260px}
+.nag-b{display:flex;align-items:center;gap:12px}
+/* Buscador general */
+.gs-btn{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(197,206,216,.9);background:rgba(255,255,255,.85);color:var(--ink);cursor:pointer}
+@media (hover:hover){.gs-btn:hover{background:#fff}}
+#gsDlg{max-width:620px;margin:6vh auto auto;border-radius:16px;max-height:80vh}
+@media (max-width:699px){#gsDlg{margin:0;width:100%;max-width:none;height:100%;max-height:none;border-radius:0}}
+.gs{display:flex;flex-direction:column;max-height:inherit;height:100%}
+.gs-top{display:flex;align-items:center;gap:10px;padding:12px 14px calc(12px);border-bottom:1px solid var(--line);color:var(--ink2)}
+@media (max-width:699px){.gs-top{padding-top:calc(12px + env(safe-area-inset-top))}}
+.gs-top input{flex:1;border:0;background:none;font-size:17px;padding:8px 2px;color:var(--ink);min-width:0}
+.gs-top input:focus{outline:none}
+.gs-res{overflow:auto;padding:6px 8px 16px;flex:1}
+.gs-g h3{font-size:13px;color:var(--ink2);margin:12px 8px 4px;font-weight:700}
+.gs-g h3 .num{font-weight:400}
+.gs-r{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:10px;cursor:pointer;font:inherit;color:var(--ink)}
+.gs-r b{display:block;font-size:15.5px}
+.gs-r small{display:block;color:var(--ink2);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-r.sel,.gs-r:hover{background:var(--blue-soft)}
+.gs-r mark{background:#ffe9a0;color:inherit;border-radius:3px;padding:0 1px}
+.gs-hint,.gs-more{color:var(--ink2);font-size:14.5px;margin:14px 10px}
+.gs-more{font-size:13px;margin:2px 10px 6px}
+.gs-hit{animation:gsHit 1.8s ease}
+@keyframes gsHit{0%,40%{box-shadow:0 0 0 3px var(--sel);background:#fff7d6}}
+.lgrid tr.gs-hit > *{animation:freshRow 1.8s ease}
+/* Listados: pestañas que fluyen y tabla de celdas */
+.ltabs{position:relative;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:0 0 14px;padding:0 2px}
+.ltabs::-webkit-scrollbar{display:none}
+.ltab{flex:none;display:inline-flex;align-items:center;gap:7px;border:0;background:none;padding:10px 12px 12px;font:inherit;font-size:15.5px;color:var(--ink2);white-space:nowrap;cursor:pointer;border-radius:10px 10px 0 0;transition:color .2s,background .2s}
+.ltab .num{font-size:12.5px;min-width:22px;text-align:center;padding:1px 7px;border-radius:99px;background:rgba(27,39,51,.07);color:var(--ink2);transition:background .3s,color .3s}
+.ltab[aria-selected="true"]{color:var(--ink);font-weight:700}
+.ltab[aria-selected="true"] .num{background:var(--ink);color:#fff}
+.ltab.add{font-size:21px;line-height:1;padding:8px 14px 11px;color:var(--blue)}
+@media (hover:hover){.ltab:hover{color:var(--ink);background:rgba(27,39,51,.045)}}
+.ltab-ink{position:absolute;left:0;bottom:0;height:3px;width:0;border-radius:3px 3px 0 0;background:var(--ink);pointer-events:none;transition:transform .55s var(--spring,ease),width .55s var(--spring,ease)}
+.list-head .lh-b{display:flex;align-items:center;gap:12px}
+.lgrid-wrap{overflow:auto;max-height:70vh;background:rgba(255,255,255,.94);border:1px solid rgba(214,221,228,.75);border-radius:var(--r);box-shadow:var(--sh-1);overscroll-behavior-x:contain}
+.lgrid{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+.lgrid th,.lgrid td{border-bottom:1px solid #e6ebf0;padding:0;text-align:left;vertical-align:middle;background:#fff}
+.lgrid thead th{position:sticky;top:0;z-index:2;background:#f5f7f9;font-size:13px;color:var(--ink2);font-weight:700;white-space:nowrap;border-bottom-color:var(--line)}
+.lgrid thead th button,.lgrid thead th > span{display:flex;align-items:center;gap:4px;width:100%;border:0;background:none;font:inherit;color:inherit;padding:10px 12px;text-align:left;cursor:pointer}
+.lgrid thead th.g-num button,.lgrid thead th.g-eur button{justify-content:flex-end}
+.lgrid thead th.g-check button{justify-content:center}
+.lgrid thead th[aria-sort]{color:var(--ink)}
+.sarr{color:var(--blue);font-size:12px}
+.lgrid .gname{position:sticky;left:0;z-index:1;min-width:130px;max-width:44vw;border-right:1px solid #e6ebf0}
+.lgrid thead .gname{z-index:3}
+.lgrid tbody .gname,.lgrid tfoot .gname{box-shadow:4px 0 8px -6px rgba(27,39,51,.18)}
+.lgrid .lname{display:block;width:100%;border:0;background:none;font:inherit;font-weight:700;color:var(--ink);text-align:left;padding:10px 12px;overflow-wrap:anywhere;cursor:pointer}
+.lgrid td.gc{text-align:center;min-width:72px}
+.cell-tick{width:46px;height:34px;margin:5px 8px;border:1px solid var(--field);border-radius:8px;background:#fff;color:transparent;font-weight:700;font-size:16px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.cell-tick[aria-pressed="true"]{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok-ink)}
+.cell-tick.pop{animation:tickPop .45s var(--spring,ease)}
+@keyframes tickPop{40%{transform:scale(1.18)}}
+.cell{display:block;width:100%;min-width:96px;border:0;border-radius:0;background:transparent;padding:10px 12px;font:inherit;color:var(--ink)}
+.gn .cell{text-align:right;font-variant-numeric:tabular-nums;min-width:84px}
+.cell:hover{background:#f7f9fb}
+.cell:focus{outline:2px solid var(--blue);outline-offset:-2px;background:#fff}
+.gnote{color:var(--ink2);font-size:14px;padding:10px 12px!important;min-width:160px}
+.lgrid tbody tr:last-child > *{border-bottom:0}
+.lgrid tfoot th,.lgrid tfoot td{position:sticky;bottom:0;background:#f5f7f9;font-weight:700;padding:10px 12px;border-top:1px solid var(--line);border-bottom:0;white-space:nowrap}
+.lgrid tfoot .gname{z-index:3}
+.lgrid tfoot td.gn{text-align:right}
+.lgrid .gh{width:40px;position:sticky;left:0;z-index:1}
+.lgrid .gh + .gname{left:40px}
+.grip{display:grid;place-items:center;width:40px;height:44px;border:0;background:none;color:var(--ink2);font-size:18px;cursor:grab;touch-action:none}
+.grip:active{cursor:grabbing}
+.lgrid tr.dragging > *{background:var(--blue-soft)}
+.lgrid tr.dragging{box-shadow:0 6px 18px rgba(27,39,51,.18)}
+.lgrid tr.fresh > *{animation:freshRow 1.4s ease}
+@keyframes freshRow{0%,30%{background:#fff7d6}}
+.ledit{background:#f7f9fb!important}
+.fe-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.fe-row input{flex:1;min-width:150px}
+.fe-add select{width:auto;flex:none}
+.fe-newopts{flex:1 1 100%!important}
+.fe-opts{display:block;margin-top:6px;width:100%;font-size:14px;padding:6px 8px}
+select.cell{appearance:none;-webkit-appearance:none;min-width:90px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--ink2) 50%),linear-gradient(135deg,var(--ink2) 50%,transparent 50%);background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:24px}
+.lgrid .cell{border:0!important;box-shadow:none!important;border-radius:0!important;min-height:0}
+.lgrid .cell:not(:focus){background-color:transparent}
+.cell.cdate{min-width:140px}
+.paste-link{display:block;margin:-6px 0 12px;padding:4px 0;font-size:14px}
+.pastebox{margin-bottom:14px}.pastebox textarea{width:100%}
+.fe-list{list-style:none;margin:6px 0 10px;padding:0;border:1px solid var(--line);border-radius:10px;background:#fff}
+.fe-list li{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:8px 10px;border-top:1px solid #e6ebf0}
+.fe-list li:first-child{border-top:0}
+.fe-n b{display:block}.fe-n small{color:var(--ink2);font-size:13px}
+.fe-sum{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink2);white-space:nowrap}
+.fe-b{display:flex;gap:4px}
+.ib{width:36px;height:36px;border:1px solid var(--field);background:#fff;border-radius:8px;font-size:16px;color:var(--ink);cursor:pointer}
+.ib:disabled{opacity:.35;cursor:default}
+.ib.del{color:var(--err-ink)}
+@media (pointer:coarse){.cell{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.ltab-ink{transition:none}.cell-tick.pop,.lgrid tr.fresh > *{animation:none}}
+
 
 /* Eventos */
 .evtag{display:inline-block;border-radius:99px;padding:0 9px;font-size:13.5px;font-weight:700;margin-right:8px;vertical-align:2px}
@@ -729,6 +828,7 @@ body.tool-mode .fab{display:none}
       <h1 id="secTitle">Hoy</h1>
       <div class="sub" id="secSub"></div>
     </div>
+    <button class="gs-btn" id="gsBtn" type="button" aria-label="Buscar en toda la app" title="Buscar en toda la app (⌘K)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button>
     <div class="tickets" id="tickets">
       <button class="ticket late" id="tkLate" type="button"><b class="num" id="nLate">0</b><span>Atrasadas</span></button>
       <button class="ticket now" id="tkToday" type="button"><b class="num" id="nToday">0</b><span>Para hoy</span></button>
@@ -739,6 +839,7 @@ body.tool-mode .fab{display:none}
   <main>
     <!-- HOY -->
     <section id="v-hoy">
+      <div id="hoyBackup"></div>
       <div class="notes-today" id="hoyNotes"></div>
       <div id="hoyClases"></div>
       <div id="hoyList"></div>
@@ -784,7 +885,7 @@ body.tool-mode .fab{display:none}
 
     <!-- LISTADOS -->
     <section id="v-listados" hidden>
-      <div class="pills" id="listTabs" style="margin-bottom:14px"></div>
+      <div id="listTabs"></div>
       <div id="listView"></div>
     </section>
 
@@ -865,6 +966,7 @@ body.tool-mode .fab{display:none}
           <input type="file" id="importFile" accept="application/json,.json" multiple hidden>
         </div>
         <p class="help">«Cargar copia» acepta la copia de /23 y también las copias antiguas de Caja, Horas y Festival (las de su apartado Ajustes). Puedes elegir varias a la vez.</p>
+        <p class="help" id="lastCopy"></p>
         <div id="backupMsg"></div>
       </div>
       <div class="panel">
@@ -893,6 +995,12 @@ body.tool-mode .fab{display:none}
 <div class="toasts" id="toast" aria-live="polite"></div>
 
 <dialog id="panelDlg" aria-label="Formulario"><div id="sheetHost"></div></dialog>
+<dialog id="gsDlg" aria-label="Buscar en toda la app">
+  <div class="gs">
+    <div class="gs-top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><input type="search" id="gsQ" placeholder="Buscar en toda la app" aria-label="Buscar en toda la app" autocomplete="off" enterkeyhint="search"><button class="link quiet" type="button" data-gs-close>Cerrar</button></div>
+    <div class="gs-res" id="gsRes" role="list"></div>
+  </div>
+</dialog>
 <dialog id="newsDlg" aria-labelledby="newsTitle">
   <div class="sheet news">
     <h2 id="newsTitle" class="sr-only">Novedades de /23</h2>
@@ -1106,7 +1214,7 @@ body.tool-mode .fab{display:none}
     <h2 id="rowTitle">Editar</h2>
     <label class="f" for="rwName">Nombre</label>
     <input type="text" id="rwName" list="dlPeople" required maxlength="80">
-    <div id="rwAmountBox"><label class="f" for="rwAmount">Importe</label><input type="text" id="rwAmount" inputmode="decimal" placeholder="0,00 €"></div>
+    <div id="rwFields"></div>
     <label class="f" for="rwNote">Nota</label>
     <textarea id="rwNote" maxlength="400" style="min-height:60px"></textarea>
     <div class="actions">
@@ -1189,7 +1297,7 @@ function load(){
     const d = JSON.parse(localStorage.getItem(KEY));
     if (d && Array.isArray(d.tasks)){
       for (const k of Object.keys(base)) if (d[k] === undefined) d[k] = base[k];
-      return d;
+      return migrateLists(d);
     }
   } catch(e){}
   return base;
@@ -1317,6 +1425,7 @@ const routineDone = r => r.items.filter(i => r.done[i.id] === today()).length;
 /* ---------- Pintar ---------- */
 function render(){
   const now = new Date();
+  if (typeof renderBackupNag === 'function'){ try { renderBackupNag(); $('#lastCopy').textContent = lastCopyText(); } catch(e){} }
   const pend = db.tasks.filter(t => !t.done);
   const g = grouped(pend);
   $('#nLate').textContent = g.late.length;
@@ -1557,7 +1666,7 @@ const lastPage = {};
 const COMPOSER = { hoy:'addForm', todas:'addForm', recados:'recForm', tickets:'tkNewForm', prestamos:'preForm', eventos:'evForm', difusion:'difForm', respuestas:'resForm' };
 const FAB_LABEL = { hoy:'Nueva tarea', todas:'Nueva tarea', rutinas:'Nueva rutina', recados:'Nuevo recado', tickets:'Nuevo ticket', prestamos:'Nuevo préstamo', listados:'Nuevo listado', eventos:'Nuevo evento', difusion:'Nueva difusión', respuestas:'Nueva respuesta' };
 const HINT = {
-  listados: ['Listados', 'Toca el nombre de una persona para añadir una nota o un importe. Con «Editar listado» cambias las casillas.'],
+  listados: ['Listados', 'Escribe directamente en las celdas. Toca el nombre de una persona para añadir una nota, o el de una columna para ordenar por ella. Con «Editar listado» añades y mueves columnas.'],
   rutinas: ['Rutinas', 'Marca los pasos a medida que los haces. Mañana empiezan de cero.'],
   ajustes: ['Ajustes', 'Etiquetas, nombres guardados, tipos de evento, ajustes de cada herramienta y copia de seguridad.'],
   sobre: ['Sobre /23', 'Versión, novedades, privacidad y licencias.'],
@@ -1761,9 +1870,23 @@ async function openToolSettings(id){
 }
 
 /* ---------- Sobre este software ---------- */
-const APP_VERSION = '2.5', APP_DATE = '2026-12-11';
+const APP_VERSION = '2.6.0', APP_DATE = '2026-12-11';
 /* Cada versión: nuevo (lo que no había), mejor (lo que ya había y ahora va mejor), arreglado (fallos corregidos) */
 const CHANGELOG = [
+  { v: '2.6.0', d: 'diciembre de 2026',
+    nuevo: ['Listados en forma de tabla: cada persona es una fila y cada dato una columna, y escribes directamente en la celda.',
+      'Columnas de cuatro tipos: casilla, texto, número e importe. Los números y los importes se pueden sumar, y el total sale abajo.',
+      'Botón Excel para descargar el listado, con los totales ya calculados.',
+      'Cambia el orden: toca el nombre de una columna para ordenar por ella, o usa «Ordenar a mano» y arrastra las filas.',
+      'Listados: columnas de opciones (por ejemplo S, M, L), con el recuento de cada una arriba, y columnas de fecha.',
+      'Listados: «Pegar varios nombres de golpe», copiados de Excel o de un mensaje, y duplicar un listado con sus columnas, con o sin las mismas personas.',
+      'Buscador general: la lupa de arriba busca en toda la app a la vez, también en el festival y en el horario. En el ordenador, ⌘K o /.',
+      'Aviso en «Hoy» cuando hace más de una semana que no descargas una copia de seguridad, y en Ajustes la fecha de la última.',
+      'Festival → Actuaciones: el orden de salida de cada turno, con la clase, la profe y su audio. Cambias el orden arrastrando.',
+      'Festival → Actuaciones: «Descargar ZIP» baja todos los audios renombrados y en orden, con una carpeta por turno: «01. Hip Hop - Nora.mp3».'],
+    mejor: ['Los listados se cambian con pestañas arriba, con el número de personas de cada uno.',
+      'En «Editar listado» puedes mover las columnas y cambiar la posición del listado entre los demás.',
+      'Tus listados de antes se pasan solos al formato nuevo, sin perder nada; el importe por persona es ahora una columna de importe.'] },
   { v: '2.5', d: 'diciembre de 2026',
     nuevo: ['Festival: precio de las entradas de cada turno y cambio inicial de la caja, en Festival → Ajustes → Precios y caja.',
       'Festival: antes de guardar un registro sale una pantalla para comprobarlo, con lo que hay que cobrar, la forma de pago y el cambio que tienes que devolver.',
@@ -2258,63 +2381,177 @@ $('#peopleList').onclick = e => {
 
 /* ---------- Listados ---------- */
 const money = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
-const toNum = v => { const n = parseFloat(String(v ?? '').replace(/[^\d,.-]/g, '').replace(',', '.')); return isNaN(n) ? null : n; };
+const toNum = v => { const s = String(v ?? '').trim(); if (!s) return null; let t = s.replace(/[^\d,.-]/g, ''); if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, ''); const n = parseFloat(t.replace(',', '.')); return isNaN(n) ? null : n; };
+const nfmt = n => n.toLocaleString('es-ES', { maximumFractionDigits: 2 });
+const FTYPES = { check: 'Casilla', text: 'Texto', num: 'Número', eur: 'Importe (€)', opt: 'Opciones', date: 'Fecha' };
+const optsOf = s => [...new Set(String(s || '').split(/[,;\n]+/).map(x => x.trim()).filter(Boolean))].slice(0, 30);
+const fmtD = v => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(v || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : (v || ''); };
+let pasteOpen = false;
+const isNumF = f => f.type === 'num' || f.type === 'eur';
+/* Listados antiguos (casillas + importe) → columnas. Las copias viejas se convierten al cargarlas. */
+function migrateLists(d){
+  (d.lists || []).forEach(l => {
+    if (!Array.isArray(l.fields)){
+      l.fields = (l.cols || []).map(c => ({ id: 'f' + uid(), name: c, type: 'check' }));
+      const a = l.amount ? { id: 'f' + uid(), name: 'Importe', type: 'eur', sum: true } : null;
+      if (a) l.fields.push(a);
+      (l.rows || []).forEach(r => {
+        r.v = r.v || {};
+        l.fields.forEach(f => { if (f.type === 'check' && r.checks && r.checks[f.name]) r.v[f.id] = true; });
+        if (a && r.amount) r.v[a.id] = r.amount;
+        delete r.checks; delete r.amount;
+      });
+      delete l.cols; delete l.amount;
+      if (!l.sort) l.sort = 'az';
+    }
+    l.rows = l.rows || [];
+    l.rows.forEach(r => { if (!r.v) r.v = {}; });
+  });
+  return d;
+}
+function fmtCell(f, v){ const n = toNum(v); if (f.type === 'eur') return n === null ? (v || '') : money.format(n); if (f.type === 'num') return n === null ? (v || '') : nfmt(n); return v || ''; }
+function sortedRows(l){
+  const rows = l.rows.slice(), s = l.sort || 'az', byName = (a, b) => a.name.localeCompare(b.name, 'es');
+  if (s === 'manual') return rows;
+  if (s === 'az' || s === 'za'){ rows.sort(byName); return s === 'za' ? rows.reverse() : rows; }
+  const [, id, dir] = s.split(':'), f = l.fields.find(x => x.id === id);
+  if (!f){ rows.sort(byName); return rows; }
+  const val = r => f.type === 'check' ? (r.v[id] ? 1 : 0) : isNumF(f) ? toNum(r.v[id]) : f.type === 'opt' ? (r.v[id] ? ((f.opts || []).indexOf(r.v[id]) + 1 || 999) : null) : f.type === 'date' ? (r.v[id] || '') : fold(r.v[id]);
+  rows.sort((a, b) => {
+    const x = val(a), y = val(b), ex = x === null || x === '', ey = y === null || y === '';
+    if (ex !== ey) return ex ? 1 : -1;                 // vacíos siempre al final
+    let c = ex ? 0 : typeof x === 'string' ? x.localeCompare(y, 'es') : x - y;
+    if (dir === 'desc') c = -c;
+    return c || byName(a, b);
+  });
+  return rows;
+}
+const sortOf = l => { const s = l.sort || 'az'; if (s === 'az' || s === 'za') return ['name', s === 'az' ? 'asc' : 'desc']; if (s === 'manual') return [null, null]; const p = s.split(':'); return [p[1], p[2]]; };
+function listSummary(l){
+  const n = l.rows.length, chk = l.fields.find(f => f.type === 'check');
+  return l.fields.map(f => {
+    if (f.type === 'check') return `<span><b class="num">${l.rows.filter(r => r.v[f.id]).length}</b> de ${n} · ${esc(f.name)}</span>`;
+    if (f.type === 'opt'){ const c = (f.opts || []).map(o => [o, l.rows.filter(r => r.v[f.id] === o).length]).filter(x => x[1]); return c.length ? `<span>${esc(f.name)}: ${c.map(x => `<b class="num">${x[1]}</b> ${esc(x[0])}`).join(' · ')}</span>` : ''; }
+    if (!isNumF(f) || !f.sum) return '';
+    const tot = l.rows.reduce((a, r) => a + (toNum(r.v[f.id]) || 0), 0);
+    if (f.type === 'eur' && chk){
+      const got = l.rows.filter(r => r.v[chk.id]).reduce((a, r) => a + (toNum(r.v[f.id]) || 0), 0);
+      return `<span><b class="num">${money.format(got)}</b> de ${money.format(tot)} · ${esc(f.name)} con «${esc(chk.name)}»</span>`;
+    }
+    return `<span><b class="num">${f.type === 'eur' ? money.format(tot) : nfmt(tot)}</b> · total de ${esc(f.name)}</span>`;
+  }).join('');
+}
+function listFoot(l, manual){
+  if (!l.rows.length || !l.fields.some(f => f.type === 'check' || (isNumF(f) && f.sum))) return '';
+  return `<tr>${manual ? '<td></td>' : ''}<th scope="row" class="gname">Total</th>${l.fields.map(f => {
+    if (f.type === 'check') return `<td class="gc num">${l.rows.filter(r => r.v[f.id]).length}/${l.rows.length}</td>`;
+    if (isNumF(f) && f.sum){ const t = l.rows.reduce((a, r) => a + (toNum(r.v[f.id]) || 0), 0); return `<td class="gn num">${f.type === 'eur' ? money.format(t) : nfmt(t)}</td>`; }
+    return '<td></td>';
+  }).join('')}${l.rows.some(r => r.note) ? '<td></td>' : ''}</tr>`;
+}
+let tabInk = null;
+function renderListTabs(){
+  const box = $('#listTabs');
+  box.innerHTML = `<div class="ltabs" role="tablist" aria-label="Listados">${db.lists.map(l => `<button class="ltab" role="tab" type="button" data-list="${l.id}" aria-selected="${l.id === curList}">${esc(l.name)}<span class="num">${l.rows.length}</span></button>`).join('')}<button class="ltab add" type="button" data-newlist aria-label="Nuevo listado" title="Nuevo listado">+</button><span class="ltab-ink" aria-hidden="true"></span></div>`;
+  const strip = box.firstChild, act = strip.querySelector('[aria-selected="true"]'), ink = strip.querySelector('.ltab-ink');
+  if (!act){ ink.hidden = true; tabInk = null; return; }
+  const to = [act.offsetLeft, act.offsetWidth];
+  if (tabInk){ ink.style.transition = 'none'; ink.style.transform = `translateX(${tabInk[0]}px)`; ink.style.width = tabInk[1] + 'px'; ink.offsetWidth; ink.style.transition = ''; }
+  ink.style.transform = `translateX(${to[0]}px)`; ink.style.width = to[1] + 'px'; tabInk = to;
+  if (act.offsetLeft < strip.scrollLeft || act.offsetLeft + act.offsetWidth > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = Math.max(0, act.offsetLeft - 24);
+}
 function renderLists(){
   if (!db.lists.some(l => l.id === curList)) curList = db.lists[0] ? db.lists[0].id : null;
-  $('#listTabs').innerHTML = db.lists.map(l => `<button class="pill" type="button" data-list="${l.id}" aria-pressed="${l.id === curList}">${esc(l.name)}</button>`).join('')
-    + `<button class="pill" type="button" data-newlist>+ Nueva lista</button>`;
+  renderListTabs();
   const l = db.lists.find(x => x.id === curList);
   if (!l){
     $('#listView').innerHTML = `<div class="empty"><p><b>No tienes listados.</b></p><small>Crea uno para llevar quién ha pagado, quién se ha apuntado o quién ha entregado algo.</small><div style="margin-top:12px"><button class="btn" type="button" data-newlist>Crear listado</button></div></div>`;
     return;
   }
-  const n = l.rows.length;
-  const missing = r => l.cols.some(c => !r.checks[c]);
+  migrateLists({ lists: [l] });
+  const n = l.rows.length, manual = l.sort === 'manual', hasChk = l.fields.some(f => f.type === 'check');
+  if (!hasChk && listFilter === 'missing') listFilter = 'all';
   const q = fold(listQuery);
-  const rows = l.rows.filter(r => (!q || fold(r.name + ' ' + (r.note || '')).includes(q)) && (listFilter === 'all' || missing(r)))
-    .sort((a, b) => a.name.localeCompare(b.name, 'es'));
-  let summary = l.cols.map(c => `<span><b class="num">${l.rows.filter(r => r.checks[c]).length}</b> de ${n} · ${esc(c)}</span>`).join('');
-  if (l.amount && l.cols.length){
-    const total = l.rows.reduce((a, r) => a + (toNum(r.amount) || 0), 0);
-    const paid = l.rows.filter(r => r.checks[l.cols[0]]).reduce((a, r) => a + (toNum(r.amount) || 0), 0);
-    summary += `<span><b class="num">${money.format(paid)}</b> de ${money.format(total)} · cobrado</span>`;
-  }
-  const rowHTML = r => {
-    const sub = [l.amount && toNum(r.amount) !== null ? money.format(toNum(r.amount)) : '', r.note].filter(Boolean).map(esc).join(' · ');
-    return `<div class="lrow${fr(r.id)}" data-lrow="${r.id}">
-      <button class="lname" type="button">${esc(r.name)}${sub ? `<small>${sub}</small>` : ''}</button>
-      <div class="lchecks">${l.cols.map(c => `<button class="tick${popKey === r.id + '|' + c ? ' pop' : ''}" type="button" data-col="${esc(c)}" aria-pressed="${!!r.checks[c]}">${esc(c)}</button>`).join('')}</div>
-    </div>`;
-  };
-  const edit = editingList ? `<div class="panel" style="background:#f7f9fb">
-      <form data-lrename style="display:flex;gap:8px;margin-bottom:14px"><input type="text" value="${esc(l.name)}" aria-label="Nombre del listado" maxlength="40"><button class="btn sec" type="submit">Cambiar nombre</button></form>
-      <label class="f">Casillas de cada persona</label>
-      <div class="chip-edit tag-list">${l.cols.map(c => `<span class="tag">${esc(c)}<button type="button" data-delcol="${esc(c)}" aria-label="Quitar casilla ${esc(c)}">×</button></span>`).join('') || '<span class="help">Sin casillas.</span>'}</div>
-      <form data-addcol style="display:flex;gap:8px"><input type="text" placeholder="Por ejemplo: Autorización" aria-label="Nueva casilla" maxlength="24"><button class="btn sec" type="submit">Añadir</button></form>
-      <label class="switch"><input type="checkbox" data-amount${l.amount ? ' checked' : ''}> Importe por persona</label>
-      <p class="help">Con importe, la primera casilla cuenta como pagado para sumar lo cobrado.</p>
+  const rows = sortedRows(l).filter(r => (!q || fold([r.name, r.note, ...l.fields.filter(f => f.type !== 'check').map(f => f.type === 'date' ? fmtD(r.v[f.id]) : r.v[f.id])].join(' ')).includes(q))
+    && (listFilter === 'all' || l.fields.some(f => f.type === 'check' && !r.v[f.id])));
+  const hasNote = l.rows.some(r => r.note);
+  const [sk, sd] = sortOf(l);
+  const arrow = k => k === sk ? `<span class="sarr" aria-hidden="true">${sd === 'desc' ? '↓' : '↑'}</span>` : '';
+  const ariaSort = k => k === sk ? ` aria-sort="${sd === 'desc' ? 'descending' : 'ascending'}"` : '';
+  const head = `<tr>${manual ? '<th class="gh" aria-label="Mover"></th>' : ''}<th class="gname" scope="col"${ariaSort('name')}><button type="button" data-sortby="name">Nombre${arrow('name')}</button></th>${l.fields.map(f =>
+    `<th scope="col" class="g-${f.type}"${ariaSort(f.id)}><button type="button" data-sortby="${f.id}">${esc(f.name)}${arrow(f.id)}</button></th>`).join('')}${hasNote ? '<th scope="col" class="g-note"><span>Nota</span></th>' : ''}</tr>`;
+  const rowHTML = r => `<tr class="${fr(r.id).trim()}" data-lrow="${r.id}">${manual ? `<td class="gh"><button class="grip" type="button" aria-label="Mover a ${esc(r.name)}. Usa las flechas arriba y abajo.">⠿</button></td>` : ''}<th scope="row" class="gname"><button class="lname" type="button">${esc(r.name)}</button></th>${l.fields.map(f => f.type === 'check'
+      ? `<td class="gc"><button class="cell-tick${popKey === r.id + '|' + f.id ? ' pop' : ''}" type="button" data-col="${f.id}" aria-pressed="${!!r.v[f.id]}" aria-label="${esc(f.name)}: ${esc(r.name)}">✓</button></td>`
+      : f.type === 'opt' ? `<td class="gt"><select class="cell" data-cell="${f.id}" aria-label="${esc(f.name)}: ${esc(r.name)}"><option value=""></option>${[...(f.opts || []), ...(r.v[f.id] && !(f.opts || []).includes(r.v[f.id]) ? [r.v[f.id]] : [])].map(o => `<option${o === r.v[f.id] ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></td>`
+      : f.type === 'date' ? `<td class="gt"><input class="cell cdate" type="date" data-cell="${f.id}" value="${esc(r.v[f.id] || '')}" aria-label="${esc(f.name)}: ${esc(r.name)}"></td>`
+      : `<td class="${isNumF(f) ? 'gn' : 'gt'}"><input class="cell" data-cell="${f.id}" value="${esc(r.v[f.id] || '')}" ${isNumF(f) ? 'inputmode="decimal"' : ''} aria-label="${esc(f.name)}: ${esc(r.name)}" enterkeyhint="next" autocomplete="off"></td>`).join('')}${hasNote ? `<td class="gnote">${esc(r.note || '')}</td>` : ''}</tr>`;
+  const fieldsEdit = l.fields.map((f, i) => `<li data-fid="${f.id}"><span class="fe-n"><b>${esc(f.name)}</b><small>${FTYPES[f.type]}</small>${f.type === 'opt' ? `<input type="text" class="fe-opts" data-fopts value="${esc((f.opts || []).join(', '))}" aria-label="Opciones de ${esc(f.name)}" placeholder="S, M, L">` : ''}</span>
+      ${isNumF(f) ? `<label class="fe-sum"><input type="checkbox" data-fsum${f.sum ? ' checked' : ''}> Sumar</label>` : '<span class="fe-sum"></span>'}
+      <span class="fe-b"><button type="button" class="ib" data-fmove="-1" aria-label="Mover ${esc(f.name)} a la izquierda"${i ? '' : ' disabled'}>←</button><button type="button" class="ib" data-fmove="1" aria-label="Mover ${esc(f.name)} a la derecha"${i < l.fields.length - 1 ? '' : ' disabled'}>→</button><button type="button" class="ib del" data-fdel aria-label="Quitar columna ${esc(f.name)}">×</button></span></li>`).join('');
+  const li = db.lists.indexOf(l);
+  const edit = editingList ? `<div class="panel ledit">
+      <form data-lrename class="fe-row"><input type="text" value="${esc(l.name)}" aria-label="Nombre del listado" maxlength="40"><button class="btn sec" type="submit">Cambiar nombre</button></form>
+      <label class="f">Columnas</label>
+      ${l.fields.length ? `<ul class="fe-list">${fieldsEdit}</ul>` : '<p class="help">Sin columnas: solo los nombres.</p>'}
+      <form data-addcol class="fe-row fe-add"><input type="text" placeholder="Nombre de la columna" aria-label="Nueva columna" maxlength="24"><select aria-label="Tipo de columna" data-ftype>${Object.entries(FTYPES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select><input type="text" class="fe-newopts" data-newopts placeholder="Opciones separadas por comas: S, M, L" aria-label="Opciones" hidden><button class="btn sec" type="submit">Añadir</button></form>
+      <p class="help">Casilla: se marca o no. Texto: lo que quieras, como un teléfono. Número e importe: se pueden sumar. Opciones: eliges entre unas pocas, como S, M, L. Fecha: un día del calendario.</p>
+      ${db.lists.length > 1 ? `<label class="f">Posición del listado</label><div class="fe-row"><button class="btn sec small" type="button" data-lmove="-1"${li ? '' : ' disabled'}>← Antes</button><button class="btn sec small" type="button" data-lmove="1"${li < db.lists.length - 1 ? '' : ' disabled'}>Después →</button></div>` : ''}
+      <label class="f">Duplicar el listado</label><div class="fe-row"><button class="btn sec small" type="button" data-dup="cols">Solo las columnas</button><button class="btn sec small" type="button" data-dup="rows">Con las mismas personas</button></div>
       <div class="actions"><button class="link" type="button" data-dellist>Borrar listado</button><button class="btn small" type="button" data-editlist>Listo</button></div>
     </div>` : '';
-  $('#listView').innerHTML = `<div class="list-head"><h2>${esc(l.name)}</h2><button class="link quiet" type="button" data-editlist>${editingList ? 'Cerrar edición' : 'Editar listado'}</button></div>
-    ${n ? `<div class="summary">${summary}</div>` : ''}
+  $('#listView').innerHTML = `<div class="list-head"><h2>${esc(l.name)}</h2><div class="lh-b"><button class="btn sec small" type="button" data-xlsx${n ? '' : ' disabled'}>Excel</button><button class="link quiet" type="button" data-editlist>${editingList ? 'Cerrar edición' : 'Editar listado'}</button></div></div>
+    ${n ? `<div class="summary" id="lsum">${listSummary(l)}</div>` : ''}
     ${edit}
     <form class="add-row" data-addrow><input type="text" list="dlPeople" placeholder="Añade a una persona" aria-label="Añadir persona" maxlength="80"><button class="btn" type="submit">Añadir</button></form>
+    ${pasteOpen ? `<form class="panel pastebox" data-paste><label class="f" for="pasteTxt">Pega los nombres</label><textarea id="pasteTxt" rows="6" placeholder="Uno por línea. Puedes copiarlos de una columna de Excel o de un mensaje."></textarea><div class="actions"><button class="link quiet" type="button" data-pasteopen>Cancelar</button><button class="btn" type="submit">Añadir todos</button></div></form>` : `<button class="link quiet paste-link" type="button" data-pasteopen>Pegar varios nombres de golpe</button>`}
     ${n ? `<div class="tools">${n > 8 || listQuery ? `<input type="search" id="listQ" placeholder="Busca en este listado" aria-label="Buscar en el listado" value="${esc(listQuery)}">` : ''}
-      <div class="pills"><button class="pill" type="button" data-lf="all" aria-pressed="${listFilter === 'all'}">Todos</button><button class="pill" type="button" data-lf="missing" aria-pressed="${listFilter === 'missing'}">Les falta algo</button></div></div>` : ''}
-    ${rows.length ? `<div class="list">${rows.map(rowHTML).join('')}</div>`
+      <div class="pills">${hasChk ? `<button class="pill" type="button" data-lf="all" aria-pressed="${listFilter === 'all'}">Todos</button><button class="pill" type="button" data-lf="missing" aria-pressed="${listFilter === 'missing'}">Les falta algo</button>` : ''}<button class="pill" type="button" data-manual aria-pressed="${manual}">${manual ? '⠿ Orden a mano' : 'Ordenar a mano'}</button></div></div>` : ''}
+    ${rows.length ? `<div class="lgrid-wrap"><table class="lgrid"><thead>${head}</thead><tbody>${rows.map(rowHTML).join('')}</tbody><tfoot>${listFoot(l, manual)}</tfoot></table></div>
+      ${manual ? '<p class="help">Arrastra ⠿ para cambiar el orden. Toca el nombre de una columna para volver a ordenar por ella.</p>' : '<p class="help">Toca el nombre de una columna para ordenar por ella, o el de una persona para añadir una nota.</p>'}`
       : `<div class="empty"><p><b>${n ? (listFilter === 'missing' && !q ? 'Todo el mundo lo tiene todo.' : 'No hay nadie con «' + esc(listQuery.trim()) + '».') : 'Este listado está vacío.'}</b></p><small>${n ? '' : 'Escribe un nombre arriba para añadir a la primera persona.'}</small></div>`}`;
   const lq = $('#listQ');
   if (lq) lq.oninput = e => { listQuery = e.target.value; const pos = e.target.selectionStart; renderLists(); const x = $('#listQ'); x.focus(); x.setSelectionRange(pos, pos); };
 }
+const curL = () => db.lists.find(x => x.id === curList);
+function saveQuiet(){ try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e){ toast('err', 'No se ha podido guardar. Libera espacio en el dispositivo y vuelve a intentarlo.'); } }
+function refreshTotals(l){ const s = $('#lsum'); if (s) s.innerHTML = listSummary(l); const f = $('.lgrid tfoot'); if (f) f.innerHTML = listFoot(l, l.sort === 'manual'); }
 $('#v-listados').addEventListener('click', e => {
   const tabB = e.target.closest('[data-list]');
-  if (tabB){ curList = tabB.dataset.list; editingList = false; listQuery = ''; listFilter = 'all'; renderLists(); return; }
+  if (tabB){ if (tabB.dataset.list === curList) return; curList = tabB.dataset.list; editingList = false; pasteOpen = false; listQuery = ''; listFilter = 'all'; renderLists(); return; }
   if (e.target.closest('[data-newlist]')){ newList(); return; }
-  const l = db.lists.find(x => x.id === curList); if (!l) return;
+  const l = curL(); if (!l) return;
   const lf = e.target.closest('[data-lf]'); if (lf){ listFilter = lf.dataset.lf; renderLists(); return; }
+  if (e.target.closest('[data-manual]')){
+    if (l.sort === 'manual') l.sort = 'az';
+    else { l.rows = sortedRows(l); l.sort = 'manual'; listFilter = 'all'; listQuery = ''; }
+    save(); return;
+  }
+  const sb = e.target.closest('[data-sortby]');
+  if (sb){ const k = sb.dataset.sortby, [ck, cd] = sortOf(l), dir = k === ck && cd === 'asc' ? 'desc' : 'asc';
+    l.sort = k === 'name' ? (dir === 'asc' ? 'az' : 'za') : `f:${k}:${dir}`; save(); return; }
+  if (e.target.closest('[data-xlsx]')){ exportListXlsx(l); return; }
+  if (e.target.closest('[data-pasteopen]')){ pasteOpen = !pasteOpen; renderLists(); if (pasteOpen) $('#pasteTxt').focus(); return; }
+  const dup = e.target.closest('[data-dup]');
+  if (dup){
+    const map = {}, fields = l.fields.map(f => { const n = Object.assign({}, f, { id: 'f' + uid() }); if (f.opts) n.opts = f.opts.slice(); map[f.id] = n.id; return n; });
+    const c = { id: uid(), name: (l.name + ' (copia)').slice(0, 40), fields, sort: l.sort && l.sort.startsWith('f:') ? 'az' : (l.sort || 'az'),
+      rows: dup.dataset.dup === 'rows' ? l.rows.map(r => ({ id: uid(), name: r.name, v: {}, note: '' })) : [] };
+    db.lists.splice(db.lists.indexOf(l) + 1, 0, c); curList = c.id; editingList = true; save();
+    toast('ok', `Listado duplicado: ${c.name}.`);
+    const i = $('[data-lrename] input'); if (i){ i.focus(); i.select(); }
+    return;
+  }
   if (e.target.closest('[data-editlist]')){ editingList = !editingList; renderLists(); return; }
-  const dc = e.target.closest('[data-delcol]');
-  if (dc){ const c = dc.dataset.delcol, i = l.cols.indexOf(c); l.cols.splice(i, 1); save(); toast('warn', `Casilla quitada: ${c}.`, () => { l.cols.splice(i, 0, c); save(); }); return; }
+  const lm = e.target.closest('[data-lmove]');
+  if (lm){ const i = db.lists.indexOf(l), j = i + Number(lm.dataset.lmove); if (j < 0 || j >= db.lists.length) return; db.lists.splice(i, 1); db.lists.splice(j, 0, l); save(); return; }
+  const fe = e.target.closest('[data-fid]');
+  if (fe){
+    const fi = l.fields.findIndex(f => f.id === fe.dataset.fid), f = l.fields[fi];
+    const mv = e.target.closest('[data-fmove]');
+    if (mv){ const j = fi + Number(mv.dataset.fmove); if (j < 0 || j >= l.fields.length) return; l.fields.splice(fi, 1); l.fields.splice(j, 0, f); save(); return; }
+    if (e.target.closest('[data-fdel]')){ l.fields.splice(fi, 1); if ((l.sort || '').includes(':' + f.id + ':')) l.sort = 'az'; save(); toast('warn', `Columna quitada: ${f.name}.`, () => { l.fields.splice(fi, 0, f); save(); }); }
+    return;
+  }
   if (e.target.closest('[data-dellist]')){
     const i = db.lists.indexOf(l); db.lists.splice(i, 1); editingList = false; save();
     toast('warn', `Listado borrado: ${l.name}.`, () => { db.lists.splice(i, 0, l); curList = l.id; save(); }); return;
@@ -2322,54 +2559,166 @@ $('#v-listados').addEventListener('click', e => {
   const row = e.target.closest('[data-lrow]'); if (!row) return;
   const r = l.rows.find(x => x.id === row.dataset.lrow); if (!r) return;
   const tick = e.target.closest('[data-col]');
-  if (tick){ const c = tick.dataset.col; r.checks[c] = !r.checks[c]; if (!r.checks[c]) delete r.checks[c]; popKey = r.id + '|' + c; if (r.checks[c]) buzz(); save(); popKey = null; return; }
-  if (e.target.closest('.lname')){
-    editingRow = r.id;
-    $('#rowTitle').textContent = r.name; $('#rwName').value = r.name; $('#rwNote').value = r.note || '';
-    $('#rwAmountBox').hidden = !l.amount; $('#rwAmount').value = r.amount || '';
-    openPanel('rowForm');
-  }
+  if (tick){ const c = tick.dataset.col; r.v[c] = !r.v[c]; if (!r.v[c]) delete r.v[c]; popKey = r.id + '|' + c; if (r.v[c]) buzz(); save(); popKey = null; return; }
+  if (e.target.closest('.lname')) openRowForm(l, r);
 });
 $('#v-listados').addEventListener('change', e => {
-  if (!e.target.matches('[data-amount]')) return;
-  const l = db.lists.find(x => x.id === curList); if (l){ l.amount = e.target.checked; save(); }
+  const l = curL(); if (!l) return;
+  if (e.target.matches('[data-ftype]')){ const o = e.target.form.querySelector('[data-newopts]'); o.hidden = e.target.value !== 'opt'; if (!o.hidden) o.focus(); return; }
+  if (e.target.matches('[data-fopts]')){ const f = l.fields.find(x => x.id === e.target.closest('[data-fid]').dataset.fid); if (f){ const o = optsOf(e.target.value); if (!o.length){ toast('err', 'Escribe al menos una opción.'); e.target.value = (f.opts || []).join(', '); return; } f.opts = o; save(); } return; }
+  if (e.target.matches('[data-fsum]')){ const f = l.fields.find(x => x.id === e.target.closest('[data-fid]').dataset.fid); if (f){ f.sum = e.target.checked; save(); } return; }
+  if (!e.target.matches('[data-cell]')) return;
+  const r = l.rows.find(x => x.id === e.target.closest('[data-lrow]').dataset.lrow), f = l.fields.find(x => x.id === e.target.dataset.cell);
+  if (!r || !f) return;
+  const v = e.target.value.trim();
+  if (v && isNumF(f) && toNum(v) === null){ toast('err', `«${f.name}» va con números, por ejemplo 25 o 12,50.`); e.target.value = r.v[f.id] || ''; return; }
+  if (v) r.v[f.id] = v; else delete r.v[f.id];
+  saveQuiet(); refreshTotals(l);
 });
+$('#v-listados').addEventListener('keydown', e => {
+  if (e.target.matches('input[data-cell]:not([type=date])') && (e.key === 'Enter' || ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !e.altKey))){
+    e.preventDefault();
+    const td = e.target.closest('td'), tr = td.parentElement, col = [...tr.children].indexOf(td);
+    const next = (e.key === 'ArrowUp' ? tr.previousElementSibling : tr.nextElementSibling);
+    const inp = next && next.children[col] && next.children[col].querySelector('input');
+    if (inp){ inp.focus(); inp.select(); } else e.target.blur();
+    return;
+  }
+  if (e.target.matches('.grip') && (e.key === 'ArrowUp' || e.key === 'ArrowDown')){
+    e.preventDefault();
+    const l = curL(), id = e.target.closest('[data-lrow]').dataset.lrow, i = l.rows.findIndex(r => r.id === id), j = i + (e.key === 'ArrowUp' ? -1 : 1);
+    if (j < 0 || j >= l.rows.length) return;
+    const [r] = l.rows.splice(i, 1); l.rows.splice(j, 0, r); save();
+    const g = $(`[data-lrow="${id}"] .grip`); if (g) g.focus();
+  }
+});
+/* Arrastrar filas en el orden a mano */
+let drag = null;
+$('#v-listados').addEventListener('pointerdown', e => {
+  const g = e.target.closest('.grip'); if (!g) return;
+  e.preventDefault();
+  const tr = g.closest('tr'); g.setPointerCapture(e.pointerId);
+  drag = { tr, id: e.pointerId, g }; tr.classList.add('dragging'); buzz(8);
+});
+$('#v-listados').addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const body = drag.tr.parentElement;
+  for (const o of body.children){
+    if (o === drag.tr) continue;
+    const b = o.getBoundingClientRect();
+    if (e.clientY > b.top && e.clientY < b.bottom){
+      const after = e.clientY > b.top + b.height / 2;
+      body.insertBefore(drag.tr, after ? o.nextSibling : o);
+      break;
+    }
+  }
+});
+function endDrag(e){
+  if (!drag || (e && e.pointerId !== drag.id)) return;
+  const l = curL(), ids = [...drag.tr.parentElement.children].map(t => t.dataset.lrow);
+  drag.tr.classList.remove('dragging'); drag = null;
+  if (!l) return;
+  const map = new Map(l.rows.map(r => [r.id, r]));
+  const moved = ids.map(id => map.get(id)).filter(Boolean);
+  if (moved.length === l.rows.length && moved.some((r, i) => r !== l.rows[i])){ l.rows = moved; save(); }
+}
+$('#v-listados').addEventListener('pointerup', endDrag);
+$('#v-listados').addEventListener('pointercancel', endDrag);
 $('#v-listados').addEventListener('submit', e => {
   e.preventDefault();
-  const l = db.lists.find(x => x.id === curList); if (!l) return;
+  const l = curL(); if (!l) return;
+  if (e.target.matches('[data-paste]')){
+    const names = [...new Set($('#pasteTxt').value.split(/\n|;/).map(x => x.split('\t')[0].replace(/^\s*(\d+[.)\-]|[-•*])\s*/, '').trim()).filter(Boolean))];
+    if (!names.length){ toast('err', 'Pega al menos un nombre.'); $('#pasteTxt').focus(); return; }
+    let add = 0, had = 0;
+    names.forEach(n => { const name = person(n); if (!name) return; if (l.rows.some(r => fold(r.name) === fold(name))){ had++; return; } l.rows.push({ id: uid(), name, v: {}, note: '' }); add++; });
+    pasteOpen = false; save();
+    toast('ok', `${add ? 'Añadidas ' + plural(add, 'persona', 'personas') : 'No se ha añadido a nadie'}${had ? `; ${had === 1 ? 'una ya estaba' : had + ' ya estaban'}` : ''}.`);
+    return;
+  }
   const input = e.target.querySelector('input'), v = input.value.trim();
   if (!v) return;
   if (e.target.matches('[data-addrow]')){
     const name = person(v);
     if (l.rows.some(r => fold(r.name) === fold(name))){ toast('warn', `${name} ya está en este listado.`); return; }
     const rid = uid(); markFresh(rid);
-    l.rows.push({ id: rid, name, checks: {}, amount: '', note: '' }); save();
+    l.rows.push({ id: rid, name, v: {}, note: '' }); save();
     toast('ok', `Añadido: ${name}.`);
     $('[data-addrow] input').focus();
   } else if (e.target.matches('[data-addcol]')){
-    if (l.cols.some(c => fold(c) === fold(v))){ toast('warn', `Ya hay una casilla «${v}».`); return; }
-    l.cols.push(v); save(); $('[data-addcol] input').focus();
+    if (l.fields.some(f => fold(f.name) === fold(v))){ toast('warn', `Ya hay una columna «${v}».`); return; }
+    const type = e.target.querySelector('select').value, nf = { id: 'f' + uid(), name: v, type, sum: type === 'eur' };
+    if (type === 'opt'){ nf.opts = optsOf(e.target.querySelector('[data-newopts]').value); if (!nf.opts.length){ toast('err', 'Escribe las opciones separadas por comas, por ejemplo: S, M, L.'); e.target.querySelector('[data-newopts]').focus(); return; } }
+    l.fields.push(nf); save();
+    const s = $('[data-addcol] select'); if (s){ s.value = type; $('[data-newopts]').hidden = type !== 'opt'; }
+    $('[data-addcol] input').focus();
   } else if (e.target.matches('[data-lrename]')){
     l.name = v; save(); toast('ok', `Nombre cambiado: ${v}.`);
   }
 });
+function openRowForm(l, r){
+  editingRow = r.id;
+  $('#rowTitle').textContent = r.name; $('#rwName').value = r.name; $('#rwNote').value = r.note || '';
+  $('#rwFields').innerHTML = l.fields.map(f => f.type === 'check'
+    ? `<label class="switch"><input type="checkbox" data-rf="${f.id}"${r.v[f.id] ? ' checked' : ''}> ${esc(f.name)}</label>`
+    : f.type === 'opt' ? `<label class="f" for="rf_${f.id}">${esc(f.name)}</label><select id="rf_${f.id}" data-rf="${f.id}"><option value=""></option>${(f.opts || []).map(o => `<option${o === r.v[f.id] ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+    : f.type === 'date' ? `<label class="f" for="rf_${f.id}">${esc(f.name)}</label><input type="date" id="rf_${f.id}" data-rf="${f.id}" value="${esc(r.v[f.id] || '')}">`
+    : `<label class="f" for="rf_${f.id}">${esc(f.name)}</label><input type="text" id="rf_${f.id}" data-rf="${f.id}" value="${esc(r.v[f.id] || '')}"${isNumF(f) ? ` inputmode="decimal" placeholder="${f.type === 'eur' ? '0,00 €' : '0'}"` : ''}>`).join('');
+  openPanel('rowForm');
+}
 $('#rowForm').onsubmit = e => {
   e.preventDefault();
-  const l = db.lists.find(x => x.id === curList), r = l && l.rows.find(x => x.id === editingRow); if (!r) return;
+  const l = curL(), r = l && l.rows.find(x => x.id === editingRow); if (!r) return;
   const name = person($('#rwName').value); if (!name){ $('#rwName').focus(); return; }
-  if (l.amount && $('#rwAmount').value.trim() && toNum($('#rwAmount').value) === null){ toast('err', 'Escribe el importe con números, por ejemplo 25 o 12,50.'); $('#rwAmount').focus(); return; }
-  Object.assign(r, { name, note: $('#rwNote').value.trim(), amount: $('#rwAmount').value.trim() });
+  for (const el of $('#rwFields').querySelectorAll('input[type=text]')){
+    const f = l.fields.find(x => x.id === el.dataset.rf);
+    if (f && isNumF(f) && el.value.trim() && toNum(el.value) === null){ toast('err', `«${f.name}» va con números, por ejemplo 25 o 12,50.`); el.focus(); return; }
+  }
+  $('#rwFields').querySelectorAll('[data-rf]').forEach(el => {
+    const id = el.dataset.rf, v = el.type === 'checkbox' ? el.checked : el.value.trim();
+    if (v) r.v[id] = v; else delete r.v[id];
+  });
+  Object.assign(r, { name, note: $('#rwNote').value.trim() });
   closePanel(); save(); toast('ok', `Guardado: ${name}.`);
 };
 $('#rwDel').onclick = () => {
-  const l = db.lists.find(x => x.id === curList); if (!l) return;
+  const l = curL(); if (!l) return;
   const i = l.rows.findIndex(x => x.id === editingRow); if (i < 0) return;
   const [r] = l.rows.splice(i, 1); closePanel(); save();
   toast('warn', `Quitado de la lista: ${r.name}.`, () => { l.rows.splice(i, 0, r); save(); });
 };
+/* Exportar a Excel (SheetJS, la misma librería que usa Caja) */
+let xlsxReady = null;
+function loadXlsx(){
+  if (window.XLSX) return Promise.resolve();
+  return xlsxReady = xlsxReady || new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'vendor/xlsx.full.min.js'; s.onload = res; s.onerror = () => { xlsxReady = null; rej(); }; document.head.appendChild(s); });
+}
+async function exportListXlsx(l){
+  try { await loadXlsx(); } catch(e){ toast('err', 'No se ha podido preparar el Excel. Abre la app con conexión una vez y vuelve a probar.'); return; }
+  const rows = sortedRows(l), hasNote = l.rows.some(r => r.note), X = window.XLSX;
+  const head = ['Nombre', ...l.fields.map(f => f.name + (f.type === 'eur' ? ' (€)' : '')), ...(hasNote ? ['Nota'] : [])];
+  const aoa = [head, ...rows.map(r => [r.name, ...l.fields.map(f => f.type === 'check' ? (r.v[f.id] ? 'Sí' : '') : isNumF(f) ? (toNum(r.v[f.id]) ?? (r.v[f.id] || '')) : f.type === 'date' && /^\d{4}-\d\d-\d\d$/.test(r.v[f.id] || '') ? parse(r.v[f.id]) : (r.v[f.id] || '')), ...(hasNote ? [r.note || ''] : [])])];
+  const ws = X.utils.aoa_to_sheet(aoa, { cellDates: true }), last = rows.length + 1, foot = rows.length + 2;
+  const colL = i => X.utils.encode_col(i);
+  let hasFoot = false;
+  l.fields.forEach((f, i) => {
+    const c = colL(i + 1);
+    if (f.type === 'eur') for (let k = 2; k <= last; k++){ const cell = ws[c + k]; if (cell && cell.t === 'n') cell.z = '#,##0.00 "€"'; }
+    if (f.type === 'date') for (let k = 2; k <= last; k++){ const cell = ws[c + k]; if (cell && cell.t === 'd') cell.z = 'dd/mm/yyyy'; }
+    if (f.type === 'check'){ ws[c + foot] = { t: 'n', f: `COUNTIF(${c}2:${c}${last},"Sí")`, v: rows.filter(r => r.v[f.id]).length }; hasFoot = true; }
+    else if (isNumF(f) && f.sum){ ws[c + foot] = { t: 'n', f: `SUM(${c}2:${c}${last})`, v: rows.reduce((a, r) => a + (toNum(r.v[f.id]) || 0), 0), z: f.type === 'eur' ? '#,##0.00 "€"' : undefined }; hasFoot = true; }
+  });
+  if (hasFoot){ ws['A' + foot] = { t: 's', v: 'Total' }; ws['!ref'] = X.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: foot - 1, c: head.length - 1 } }); }
+  ws['!cols'] = head.map((h, i) => ({ wch: Math.min(40, Math.max(h.length + 2, ...aoa.map(r => String(r[i] ?? '').length + 2))) }));
+  const wb = X.utils.book_new();
+  X.utils.book_append_sheet(wb, ws, (l.name.replace(/[\[\]:*?\/\\]/g, ' ').trim() || 'Listado').slice(0, 31));
+  const file = `${fold(l.name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'listado'}-${today()}.xlsx`;
+  X.writeFile(wb, file);
+  toast('ok', `Excel descargado: ${file}.`);
+}
 
 function newList(){
-  const l = { id: uid(), name: 'Nuevo listado', cols: ['Pagado'], amount: false, rows: [] };
+  const l = { id: uid(), name: 'Nuevo listado', fields: [{ id: 'f' + uid(), name: 'Pagado', type: 'check' }], sort: 'az', rows: [] };
   db.lists.push(l); curList = l.id; editingList = true; listQuery = ''; listFilter = 'all'; save();
   const i = $('[data-lrename] input'); i.scrollIntoView({ block: 'center' }); i.focus(); i.select();
 }
@@ -2693,7 +3042,9 @@ $('#exportBtn').onclick = () => {
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   const n = Object.keys(tools).length;
-  $('#backupMsg').innerHTML = `<div class="msg ok inline-msg">Copia descargada${n ? ', con Caja, Horas y Festival incluidos' : ''}. La tienes en la carpeta Descargas.</div>`;
+  $('#backupMsg').innerHTML = `<div class="msg ok inline-msg">Copia descargada${n ? ', con Caja, Horas y Festival incluidos' : ''}. La tienes en la carpeta Descargas.${festAudios() ? ' Los audios del festival van aparte: descarga el ZIP en Festival → Actuaciones.' : ''}</div>`;
+  try { localStorage.setItem(COPY_KEY, String(Date.now())); localStorage.removeItem(COPY_LATER); } catch(e){}
+  $('#lastCopy').textContent = lastCopyText();
 };
 $('#importBtn').onclick = () => $('#importFile').click();
 
@@ -2730,6 +3081,7 @@ async function importOne(file){
   const base = defaults();
   db = {};
   for (const k of Object.keys(base)) db[k] = d[k] !== undefined ? d[k] : base[k];
+  migrateLists(db);
   save();
   if (hasTools){
     Object.keys(toolSnapshot()).forEach(k => localStorage.removeItem(k));
@@ -2751,6 +3103,94 @@ $('#importFile').onchange = async e => {
   $('#backupMsg').innerHTML = `<div class="msg ${bad ? 'warn' : 'ok'} inline-msg">${out.map(esc).join('<br>')}</div>`;
 };
 
+/* ---------- Aviso de copia de seguridad ---------- */
+const COPY_KEY = '23.copia', COPY_LATER = '23.copiaLuego', WEEK = 7 * 864e5;
+function hasStuff(){ return ['tasks', 'messages', 'tickets', 'loans', 'lists', 'events', 'broadcasts'].some(k => db[k] && db[k].length) || Object.keys(toolSnapshot()).length > 0; }
+function festAudios(){ try { const d = JSON.parse(localStorage.getItem('fest.data') || 'null'); return d && Array.isArray(d.acts) ? d.acts.filter(a => a.file).length : 0; } catch(e){ return 0; } }
+function lastCopyText(){ const t = +localStorage.getItem(COPY_KEY) || 0; if (!t) return 'Todavía no has descargado ninguna copia desde este dispositivo.'; const d = Math.floor((Date.now() - t) / 864e5); return `Última copia: ${d === 0 ? 'hoy' : d === 1 ? 'ayer' : 'hace ' + d + ' días'}.`; }
+function renderBackupNag(){
+  const box = $('#hoyBackup'); if (!box) return;
+  const last = +localStorage.getItem(COPY_KEY) || 0, later = +localStorage.getItem(COPY_LATER) || 0;
+  const due = hasStuff() && Date.now() > later && (!last || Date.now() - last > WEEK);
+  if (!due){ box.innerHTML = ''; return; }
+  const d = last ? Math.floor((Date.now() - last) / 864e5) : 0, au = festAudios();
+  box.innerHTML = `<div class="nag" role="status"><div><b>${last ? `Hace ${d} días de tu última copia` : 'Haz una copia de seguridad'}</b><span>Todo vive solo en este dispositivo. Si se pierde o se borra, la copia es lo único que lo recupera.${au ? ' Los audios del festival van aparte: descarga el ZIP en Festival → Actuaciones.' : ''}</span></div><div class="nag-b"><button class="btn small" type="button" data-copy-now>Descargar copia</button><button class="link quiet" type="button" data-copy-later>Mañana</button></div></div>`;
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-copy-now]')){ $('#exportBtn').click(); renderBackupNag(); toast('ok', 'Copia descargada. La tienes en la carpeta Descargas.'); }
+  else if (e.target.closest('[data-copy-later]')){ localStorage.setItem(COPY_LATER, String(Date.now() + 864e5)); renderBackupNag(); }
+});
+
+/* ---------- Buscador general ---------- */
+const DAYN = { L: 'lunes', M: 'martes', X: 'miércoles', J: 'jueves', V: 'viernes', S: 'sábado', D: 'domingo' };
+function gsSources(){
+  const S = [];
+  const add = (grp, items) => { if (items.length) S.push([grp, items]); };
+  add('Tareas', db.tasks.map(t => ({ t: t.title, s: [t.done ? 'Hecha' : t.due ? 'Para ' + dayWord(t.due) : 'Sin fecha', t.tag, t.notes].filter(Boolean).join(' · '), h: [t.title, t.notes, t.tag], go: () => { go(t.done ? 'todas' : 'todas'); setTimeout(() => openEdit(t), 150); } })));
+  add('Recados', db.messages.map(m => ({ t: `Para ${m.para}`, s: [m.de ? 'De ' + m.de : '', m.text, m.delivered ? 'Entregado' : 'Sin entregar'].filter(Boolean).join(' · '), h: [m.para, m.de, m.text, m.tel], go: () => gsFlash('recados', `[data-msg="${m.id}"]`) })));
+  add('Préstamos', db.loans.map(l => ({ t: l.que, s: [l.quien, l.returned ? 'Devuelto' : 'Prestado'].join(' · '), h: [l.que, l.quien], go: () => gsFlash('prestamos', `[data-loan="${l.id}"]`) })));
+  add('Tickets', db.tickets.map(t => ({ t: `#${t.num} ${t.title}`, s: [t.who, t.resolved ? 'Resuelto' : t.status === 'esperando' ? 'Esperando' : 'Abierto'].filter(Boolean).join(' · '), h: [t.title, t.desc, t.who, '#' + t.num], go: () => { go('tickets'); setTimeout(() => openTicket(t), 150); } })));
+  add('Eventos', db.events.map(ev => ({ t: `${ev.typeName}: ${ev.person}`, s: [stamp(ev.at), ev.note].filter(Boolean).join(' · '), h: [ev.person, ev.typeName, ev.note, ...Object.values(ev.f || {})], go: () => gsFlash('eventos', `[data-ev="${ev.id}"]`) })));
+  const lr = [];
+  db.lists.forEach(l => {
+    lr.push({ t: l.name, s: plural(l.rows.length, 'persona', 'personas'), h: [l.name], go: () => { curList = l.id; editingList = false; listQuery = ''; listFilter = 'all'; go('listados'); renderLists(); } });
+    (l.rows || []).forEach(r => lr.push({ t: r.name, s: 'En ' + l.name + (r.note ? ' · ' + r.note : ''), h: [r.name, r.note, l.name, ...Object.values(r.v || {}).filter(v => typeof v === 'string')], go: () => { curList = l.id; editingList = false; listQuery = ''; listFilter = 'all'; gsFlash('listados', `[data-lrow="${r.id}"]`); } }));
+  });
+  add('Listados', lr);
+  add('Difusión', db.broadcasts.map(b => ({ t: b.title, s: [b.to, b.date ? dayWord(b.date) : ''].filter(Boolean).join(' · '), h: [b.title, b.text, b.to], go: () => gsFlash('difusion', `[data-dif="${b.id}"]`) })));
+  add('Respuestas', db.replies.map(r => ({ t: r.title, s: (r.es || '').slice(0, 80), h: [r.title, r.es, r.ca], go: () => gsFlash('respuestas', `[data-reply="${r.id}"]`) })));
+  try {
+    const F = JSON.parse(localStorage.getItem('fest.data') || 'null');
+    if (F){ const T = i => (F.cfg && F.cfg.t && F.cfg.t[i]) || 'Turno ' + (i + 1);
+      add('Festival', [
+        ...(F.list || []).map(r => ({ t: r.name, s: `${T(r.turno)} · entradas ${r.tix.join(', ')}`, h: [r.name, r.note, ...r.tix], go: () => gsFest('list', r.name) })),
+        ...(F.acts || []).map(a => { const L = F.acts.filter(x => x.turno === a.turno); return { t: `${a.cls}${a.prof ? ' · ' + a.prof : ''}`, s: `Actuación ${L.indexOf(a) + 1} de ${T(a.turno)}${a.file ? '' : ' · falta el audio'}`, h: [a.cls, a.prof], go: () => gsFest('act') }; })
+      ]); }
+  } catch(e){}
+  try {
+    const vs = JSON.parse(localStorage.getItem('profes.vers') || 'null'), raw = Array.isArray(vs) && vs.length ? vs[vs.length - 1].raw : JSON.parse(localStorage.getItem('profes.sched') || '""');
+    add('Horario', String(raw || '').split('\n').map(l => l.split(';')).filter(p => p.length >= 4 && p[2]).map(p => ({ t: `${p[2].trim()} · ${p[3].trim()}`, s: `${DAYN[p[0].trim().toUpperCase()] || p[0]} a las ${p[1].trim()}`, h: [p[2], p[3]], go: () => go('horas') })));
+  } catch(e){}
+  return S;
+}
+function gsFlash(page, sel){
+  go(page);
+  setTimeout(() => { const el = $(sel); if (!el) return; el.scrollIntoView({ block: 'center', behavior: reduced.matches ? 'auto' : 'smooth' }); el.classList.add('gs-hit'); setTimeout(() => el.classList.remove('gs-hit'), 1800); }, 200);
+}
+async function gsFest(view, q){
+  go('festival');
+  const fr = await loadTool('festival');
+  setTimeout(() => { const d = fr.contentDocument; if (!d) return; const b = d.querySelector(`[data-v="${view}"]`); if (b) b.click(); if (q){ const i = d.getElementById('q'); if (i){ i.value = q; i.dispatchEvent(new Event('input')); } } }, 80);
+}
+const hl = (txt, qs) => { let h = esc(txt); const f = fold(txt); const q = qs[0]; if (!q) return h; const i = f.indexOf(q); if (i < 0) return h; return esc(txt.slice(0, i)) + '<mark>' + esc(txt.slice(i, i + q.length)) + '</mark>' + esc(txt.slice(i + q.length)); };
+let gsItems = [], gsSel = 0;
+function gsRun(){
+  const raw = $('#gsQ').value, qs = fold(raw).split(' ').filter(Boolean);
+  gsItems = []; gsSel = 0;
+  if (!qs.length){ $('#gsRes').innerHTML = `<p class="gs-hint">Busca un nombre, una clase, un número de ticket o cualquier palabra. Mira en tareas, recados, préstamos, tickets, eventos, listados, difusión, respuestas, el festival y el horario.</p>`; return; }
+  let h = '';
+  gsSources().forEach(([grp, items]) => {
+    const hit = items.filter(it => { const f = fold(it.h.filter(Boolean).join(' ') + ' ' + it.t); return qs.every(q => f.includes(q)); });
+    if (!hit.length) return;
+    h += `<div class="gs-g"><h3>${grp} <span class="num">${hit.length}</span></h3>${hit.slice(0, 6).map(it => { gsItems.push(it); return `<button type="button" class="gs-r" data-gs="${gsItems.length - 1}"><b>${hl(it.t, qs)}</b>${it.s ? `<small>${hl(it.s, qs)}</small>` : ''}</button>`; }).join('')}${hit.length > 6 ? `<p class="gs-more">y ${hit.length - 6} más: escribe algo más concreto</p>` : ''}</div>`;
+  });
+  $('#gsRes').innerHTML = h || `<p class="gs-hint">No hay nada con «${esc(raw.trim())}». Prueba con otra palabra o solo con el nombre.</p>`;
+  gsMark();
+}
+function gsMark(){ $('#gsRes').querySelectorAll('.gs-r').forEach((b, i) => b.classList.toggle('sel', i === gsSel)); }
+function openSearch(){ $('#gsQ').value = ''; gsRun(); $('#gsDlg').showModal(); $('#gsQ').focus(); }
+function gsPick(i){ const it = gsItems[i]; if (!it) return; $('#gsDlg').close(); it.go(); }
+$('#gsBtn').onclick = openSearch;
+$('#gsQ').oninput = gsRun;
+$('#gsQ').onkeydown = e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); if (!gsItems.length) return; gsSel = (gsSel + (e.key === 'ArrowDown' ? 1 : -1) + gsItems.length) % gsItems.length; gsMark(); const s = $('#gsRes .gs-r.sel'); if (s) s.scrollIntoView({ block: 'nearest' }); }
+  else if (e.key === 'Enter'){ e.preventDefault(); gsPick(gsSel); }
+  else if (e.key === 'Escape'){ e.preventDefault(); $('#gsDlg').close(); }
+};
+$('#gsRes').onclick = e => { const b = e.target.closest('[data-gs]'); if (b) gsPick(+b.dataset.gs); };
+$('#gsDlg').addEventListener('click', e => { if (e.target === $('#gsDlg') || e.target.closest('[data-gs-close]')) $('#gsDlg').close(); });
+document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')){ e.preventDefault(); if (!$('#gsDlg').open) openSearch(); } });
+
 /* ---------- Instalación, teclado y actualización ---------- */
 let installEvt;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('#installBtn').hidden = false; });
@@ -2760,15 +3200,15 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().
 
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (e.target.closest('input,textarea,select') || $('#panelDlg').open || $('#moreDlg').open || $('#newsDlg').open) return;
+  if (e.target.closest('input,textarea,select') || $('#panelDlg').open || $('#moreDlg').open || $('#newsDlg').open || $('#gsDlg').open) return;
   if (e.key === 'n' || e.key === 'N'){ e.preventDefault(); openComposer(); }
-  else if (e.key === '/'){ const sInput = $('#v-' + tab + ' input[type=search]'); if (sInput){ e.preventDefault(); sInput.focus(); } }
+  else if (e.key === '/'){ const sInput = $('#v-' + tab + ' input[type=search]'); e.preventDefault(); if (sInput) sInput.focus(); else openSearch(); }
   else if (/^[1-6]$/.test(e.key)){ const a = AREAS[Number(e.key) - 1]; e.preventDefault(); go(lastPage[a.id] || a.pages[0]); }
 });
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && !editing && !$('#panelDlg').open){ db = load(); render(); }
 });
-setInterval(() => { if (!editing && !$('#panelDlg').open && !document.activeElement.closest('form')) render(); }, 60000);
+setInterval(() => { if (!editing && !$('#panelDlg').open && !document.activeElement.closest('form,.lgrid')) render(); }, 60000);
 
 if (!db.people.length){
   [...db.messages.flatMap(m => [m.para, m.de]), ...db.loans.map(l => l.quien)].forEach(n => n && person(n));
