@@ -85,10 +85,41 @@ button,a,[role="button"],input,select,textarea,label{touch-action:manipulation;-
 .kv dt{color:var(--ink2)}
 .kv dd{margin:0;font-variant-numeric:tabular-nums}
 .chg{margin:0;padding:0;list-style:none}
-.chg li{padding:10px 0;border-top:1px solid var(--line)}
-.chg li:first-child{border-top:0;padding-top:0}
+.chg > li{padding:10px 0;border-top:1px solid var(--line)}
+.chg > li:first-child{border-top:0;padding-top:0}
 .chg b{display:block}
 .chg span{color:var(--ink2);font-size:14.5px}
+.chg-k{display:grid;grid-template-columns:84px 1fr;gap:8px;align-items:start;margin-top:6px}
+.chg-k ul{margin:0;padding:0;list-style:none}
+.chg-k li{position:relative;padding:1px 0 3px 14px;font-size:14.5px;color:var(--ink)}
+.chg-k li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--kc)}
+.chg-tag{justify-self:start;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--kb);color:var(--ki);margin-top:1px}
+.k-nuevo{--kc:var(--blue);--kb:var(--blue-soft);--ki:var(--blue)}
+.k-mejor{--kc:var(--sel-line);--kb:var(--warn-bg);--ki:var(--warn-ink)}
+.k-arreglado{--kc:#2f8a5f;--kb:var(--ok-bg);--ki:var(--ok-ink)}
+#newsDlg{max-width:480px}
+.sheet.news{padding:22px 20px calc(18px + env(safe-area-inset-bottom))}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.news-hero{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.news-hero img{width:64px;height:auto}
+.news-hero span{display:block;color:var(--ink2);font-size:14px}
+.news-hero b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.01em}
+.news .chg-k{grid-template-columns:1fr;gap:6px;margin-top:14px}
+.news .chg-k li{font-size:16px;padding:3px 0 5px 16px}
+.news .chg-k li::before{top:.7em;width:7px;height:7px}
+.news-also{margin:18px 0 4px;color:var(--ink2);font-size:14px}
+.news-old{border-top:1px solid var(--line);padding:8px 0}
+.news-old summary{cursor:pointer;font-weight:700;font-size:15px}
+.news-old .chg-k{margin-top:8px}
+.news-old .chg-k li{font-size:14.5px}
+.news-btns{display:flex;gap:10px;margin-top:20px}
+.news-btns .btn{flex:1}
+#newsDlg[open] .news-hero,#newsDlg[open] .chg-k{animation:newsIn .5s var(--spring,ease) both}
+#newsDlg[open] .chg-k:nth-of-type(2){animation-delay:.06s}
+#newsDlg[open] .chg-k:nth-of-type(3){animation-delay:.12s}
+#newsDlg[open] .chg-k:nth-of-type(4){animation-delay:.18s}
+@keyframes newsIn{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){#newsDlg[open] .news-hero,#newsDlg[open] .chg-k{animation:none}}
 .lic{margin:0;padding-left:18px;font-size:14.5px;color:var(--ink2)}
 .lic li{margin:3px 0}
 .lic b{color:var(--ink)}
@@ -862,6 +893,13 @@ body.tool-mode .fab{display:none}
 <div class="toasts" id="toast" aria-live="polite"></div>
 
 <dialog id="panelDlg" aria-label="Formulario"><div id="sheetHost"></div></dialog>
+<dialog id="newsDlg" aria-labelledby="newsTitle">
+  <div class="sheet news">
+    <h2 id="newsTitle" class="sr-only">Novedades de /23</h2>
+    <div id="newsBody"></div>
+    <div class="news-btns"><button class="btn" type="button" id="newsOk">Entendido</button><button class="btn sec" type="button" id="newsAll">Ver todas</button></div>
+  </div>
+</dialog>
 <dialog id="moreDlg" aria-label="Más secciones">
   <div class="sheet">
     <div class="grab"></div>
@@ -1156,6 +1194,7 @@ function load(){
   } catch(e){}
   return base;
 }
+const FIRST_RUN = (() => { try { return !localStorage.getItem(KEY) && !Object.keys(localStorage).some(k => /^(profes|caja|fest)\./.test(k)); } catch(e){ return false; } })();
 let db = load();
 function save(){
   try { localStorage.setItem(KEY, JSON.stringify(db)); }
@@ -1722,15 +1761,60 @@ async function openToolSettings(id){
 }
 
 /* ---------- Sobre este software ---------- */
-const APP_VERSION = '2.3', APP_DATE = '2026-12-11';
+const APP_VERSION = '2.4', APP_DATE = '2026-12-11';
+/* Cada versión: nuevo (lo que no había), mejor (lo que ya había y ahora va mejor), arreglado (fallos corregidos) */
 const CHANGELOG = [
-  ['2.3', 'diciembre de 2026', 'Las salas dicen qué clase hay y quién la da. Clases con el mismo nombre y profes distintas pueden tener cada una su sala.'],
-  ['2.2', 'diciembre de 2026', 'Mapa de fichajes en Horas: cada profe y cada día de un vistazo, con el detalle al tocar.'],
-  ['2.1', 'diciembre de 2026', 'Caja pensada para el dedo: botones − / + para contar, pasos del cierre arriba y el resultado siempre a la vista.'],
-  ['2.0', 'diciembre de 2026', 'Todo ordenado en seis áreas con un mismo estilo. Caja, Horas y Festival dentro de la app. «Hoy» con las clases del día. Copia de seguridad única. Este apartado.'],
-  ['1.5', 'diciembre de 2026', 'Tickets, Difusión, logo /23, cristal y movimiento, deslizar para completar.'],
-  ['1.0', 'diciembre de 2026', 'Tareas con fechas, rutinas, recados, préstamos, listados, eventos y respuestas rápidas.']
+  { v: '2.4', d: 'diciembre de 2026',
+    nuevo: ['Al abrir una versión nueva sale esta pantalla con lo que ha cambiado.'],
+    mejor: ['En «Sobre /23», las novedades de cada versión van separadas en nuevo, mejor y arreglado.'] },
+  { v: '2.3', d: 'diciembre de 2026',
+    nuevo: ['Las clases con el mismo nombre y profes distintas pueden ir cada una a su sala. Se elige en Horas → Ajustes → Salas.'],
+    mejor: ['En «Hoy» y en Horas → Ahora, cada sala dice qué clase hay y quién la da, y cuál viene después.'],
+    arreglado: ['Dos clases con el mismo nombre ya no acaban siempre en la misma sala.'] },
+  { v: '2.2', d: 'diciembre de 2026',
+    nuevo: ['Mapa de fichajes en Horas: cada profe y cada día de un vistazo, con el detalle al tocar.'] },
+  { v: '2.1', d: 'diciembre de 2026',
+    mejor: ['Caja pensada para el dedo: botones − / + para contar billetes y monedas.', 'Los pasos del cierre arriba y el resultado siempre a la vista.'],
+    arreglado: ['En el móvil, Caja ya no se desplaza hacia los lados.'] },
+  { v: '2.0', d: 'diciembre de 2026',
+    nuevo: ['Caja, Horas y Festival dentro de la app.', '«Hoy» con las clases del día.', 'Una sola copia de seguridad para todo, que también abre las copias antiguas.', 'El apartado «Sobre /23».'],
+    mejor: ['Todo ordenado en seis áreas, con un mismo estilo.'] },
+  { v: '1.5', d: 'diciembre de 2026',
+    nuevo: ['Tickets y Difusión.', 'El logo /23.'],
+    mejor: ['Efecto cristal y movimiento.', 'Desliza una tarea a la derecha para completarla.'] },
+  { v: '1.0', d: 'diciembre de 2026',
+    nuevo: ['Tareas con fechas, rutinas, recados, préstamos, listados, eventos y respuestas rápidas.'] }
 ];
+const CHG_KINDS = [['nuevo', 'Nuevo'], ['mejor', 'Mejor'], ['arreglado', 'Arreglado']];
+const verNum = v => String(v || '0').split('.').reduce((n, x, i) => n + Number(x || 0) / Math.pow(1000, i), 0);
+function chgBody(c){
+  return CHG_KINDS.filter(([k]) => c[k] && c[k].length).map(([k, label]) =>
+    `<div class="chg-k k-${k}"><span class="chg-tag">${label}</span><ul>${c[k].map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
+}
+/* Pantalla de novedades: sale sola la primera vez que se abre cada versión */
+const SEEN_KEY = '23.visto';
+function showNews(all){
+  const seen = localStorage.getItem(SEEN_KEY);
+  const list = all ? CHANGELOG.slice(0, 1) : CHANGELOG.filter(c => verNum(c.v) > verNum(seen)).slice(0, 4);
+  if (!list.length) return;
+  const [cur, ...older] = list;
+  $('#newsBody').innerHTML = `
+    <div class="news-hero"><img src="logo.svg" alt=""><div><span>Novedades</span><b>Versión ${cur.v}</b></div></div>
+    ${chgBody(cur)}
+    ${older.length ? `<p class="news-also">También desde la última vez que entraste:</p>` + older.map(c => `<details class="news-old"><summary>Versión ${c.v}</summary>${chgBody(c)}</details>`).join('') : ''}`;
+  $('#newsDlg').showModal();
+  $('#newsOk').focus();
+}
+$('#newsOk').onclick = () => $('#newsDlg').close();
+$('#newsAll').onclick = () => { $('#newsDlg').close(); go('sobre'); };
+$('#newsDlg').addEventListener('close', () => { try { localStorage.setItem(SEEN_KEY, APP_VERSION); } catch(e){} });
+$('#newsDlg').addEventListener('click', e => { if (e.target === $('#newsDlg')) $('#newsDlg').close(); });
+function maybeShowNews(){
+  let seen = null; try { seen = localStorage.getItem(SEEN_KEY); } catch(e){ return; }
+  if (seen === APP_VERSION) return;
+  if (!seen && FIRST_RUN){ try { localStorage.setItem(SEEN_KEY, APP_VERSION); } catch(e){} return; }
+  setTimeout(() => { if (!$('#panelDlg').open && !$('#moreDlg').open) showNews(!seen); }, 600);
+}
 function storageKB(){
   let n = 0;
   for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); n += (k.length + (localStorage.getItem(k) || '').length) * 2; }
@@ -1766,7 +1850,8 @@ function renderSobre(){
     </div>
     <div class="panel">
       <h2>Novedades</h2>
-      <ul class="chg">${CHANGELOG.map(([v, d, t]) => `<li><b>Versión ${v} · ${d}</b><span>${esc(t)}</span></li>`).join('')}</ul>
+      <ul class="chg">${CHANGELOG.map(c => `<li><b>Versión ${c.v} · ${c.d}</b>${chgBody(c)}</li>`).join('')}</ul>
+      <div class="row-btns" style="margin-top:10px"><button class="btn sec" type="button" id="newsAgain">Ver la pantalla de novedades</button></div>
     </div>
     <div class="panel">
       <h2>Hecho con</h2>
@@ -1778,6 +1863,7 @@ function renderSobre(){
       </ul>
     </div>`;
   $('#updBtn').onclick = checkUpdate;
+  $('#newsAgain').onclick = () => showNews(true);
 }
 async function checkUpdate(){
   const msg = t => { $('#updMsg').innerHTML = `<div class="msg ok inline-msg">${esc(t)}</div>`; };
@@ -2668,7 +2754,7 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().
 
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (e.target.closest('input,textarea,select') || $('#panelDlg').open || $('#moreDlg').open) return;
+  if (e.target.closest('input,textarea,select') || $('#panelDlg').open || $('#moreDlg').open || $('#newsDlg').open) return;
   if (e.key === 'n' || e.key === 'N'){ e.preventDefault(); openComposer(); }
   else if (e.key === '/'){ const sInput = $('#v-' + tab + ' input[type=search]'); if (sInput){ e.preventDefault(); sInput.focus(); } }
   else if (/^[1-6]$/.test(e.key)){ const a = AREAS[Number(e.key) - 1]; e.preventDefault(); go(lastPage[a.id] || a.pages[0]); }
@@ -2719,6 +2805,7 @@ document.addEventListener('click', e => { if (swSuppress && e.target.closest('.r
 render();
 if (!reduced.matches){ document.body.classList.add('intro'); setTimeout(() => document.body.classList.remove('intro'), 900); }
 go(location.hash.slice(1) || 'hoy', false);
+maybeShowNews();
 </script>
 </body>
 </html>
