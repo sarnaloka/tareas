@@ -1,5 +1,5 @@
 // Cambia este número cada vez que subas una versión nueva de index.html
-const VERSION = 'tareas-v25';
+const VERSION = 'tareas-2.7.1';
 const FILES = ['./', './index.html', './manifest.json', './logo.svg', './pick23.js', './logo-oscuro.svg', './css/app.css', './css/temas.css', './js/nucleo.js', './js/interfaz.js', './js/sobre.js', './js/hoy.js', './js/tareas.js', './js/rutinas.js', './js/recepcion.js', './js/comunicacion.js', './js/listados.js', './js/ajustes.js', './js/buscador.js', './js/arranque.js', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './herramientas/tools.css', './herramientas/caja23.js', './herramientas/horas23.js', './herramientas/caja.html', './herramientas/horas.html', './herramientas/festival.html', './vendor/jspdf.umd.min.js', './vendor/jspdf.plugin.autotable.min.js', './vendor/xlsx.full.min.js'];
 
 self.addEventListener('install', e => {

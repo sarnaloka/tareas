@@ -42,6 +42,7 @@
   <main>
     <!-- HOY -->
     <section id="v-hoy">
+      <div id="hoySpace"></div>
       <div id="hoyBackup"></div>
       <div class="notes-today" id="hoyNotes"></div>
       <div id="hoyClases"></div>
@@ -185,6 +186,16 @@
         <p class="help">«Cargar copia» acepta la copia de /23 y también las copias antiguas de Caja, Horas y Festival (las de su apartado Ajustes). Puedes elegir varias a la vez.</p>
         <p class="help" id="lastCopy"></p>
         <div id="backupMsg"></div>
+      </div>
+      <div class="panel" data-sec="datos">
+        <div class="sp-head"><h2>Espacio</h2><span id="spTxt"></span></div>
+        <div class="sp-bar" id="spMeter" role="img"></div>
+        <ul class="sp-legend" id="spLegend"></ul>
+        <h3 class="sp-sub sp-fold"><button type="button" id="spFold" aria-expanded="true" aria-controls="spRecsWrap">Recomendaciones <span class="num" id="spRecN"></span><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button></h3>
+        <div class="sp-recs-wrap" id="spRecsWrap"><div><div class="sp-recs" id="spRecs"></div></div></div>
+        <h3 class="sp-sub">Qué ocupa cada parte</h3>
+        <ul class="sp-list" id="spList"></ul>
+        <p class="help" id="spMore"></p>
       </div>
       <div class="panel" data-sec="datos">
         <h2>Limpiar lo terminado</h2>

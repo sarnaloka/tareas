@@ -80,7 +80,7 @@ const FIRST_RUN = (() => { try { return !localStorage.getItem(KEY) && !Object.ke
 let db = load();
 function save(){
   try { localStorage.setItem(KEY, JSON.stringify(db)); }
-  catch(e){ toast('err', 'No se ha podido guardar. Libera espacio en el dispositivo y vuelve a intentarlo.'); }
+  catch(e){ toast('err', 'No se ha podido guardar: el espacio de la app está lleno. Descarga una copia y borra lo terminado en Ajustes → Copia y datos. Libera espacio en el dispositivo y vuelve a intentarlo.'); }
   render();
 }
 

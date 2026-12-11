@@ -159,3 +159,95 @@ document.addEventListener('click', e => {
   buzz(40);
   toast('ok', 'Has encontrado el tema Clásico. Lo tienes en Ajustes → Apariencia; toca el logo otra vez para volver.');
 });
+
+/* ---------- Espacio: cuánto ocupan los datos y aviso antes de que se llene ---------- */
+const SP_LIMIT = 5e6;   // caracteres; Safari y Chrome dan unos 5 MB al almacenamiento local
+function spUse(){
+  let n = 0; for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); n += k.length + (localStorage.getItem(k) || '').length; }
+  return { chars: n, pct: n / SP_LIMIT };
+}
+const mb = c => c < 1e5 ? Math.max(1, Math.round(c / 1e3)) + ' KB' : (c / 1e6).toFixed(c < 1e6 ? 2 : 1).replace('.', ',') + ' MB';
+/* Colores en orden fijo (paleta validada: se distinguen también con daltonismo); el nombre y el tamaño siempre van escritos */
+const SP_CATS = [
+  ['tareas', 'Tareas', 'var(--sp1)', ['tasks', 'routines'], []],
+  ['recepcion', 'Recepción', 'var(--sp2)', ['messages', 'loans', 'tickets', 'events'], []],
+  ['listados', 'Listados', 'var(--sp3)', ['lists'], []],
+  ['comunicacion', 'Comunicación', 'var(--sp4)', ['broadcasts', 'replies'], []],
+  ['horas', 'Horas', 'var(--sp5)', [], ['profes.']],
+  ['cajafest', 'Caja y Festival', 'var(--sp6)', [], ['caja.', 'fest.']]
+];
+function lsOf(pre){ let n = 0; for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (k.startsWith(pre)) n += k.length + (localStorage.getItem(k) || '').length; } return n; }
+function spParts(){
+  const u = spUse(); let known = 0;
+  const parts = SP_CATS.map(([id, label, color, keys, pres]) => {
+    const n = keys.reduce((a, k) => a + (db[k] ? JSON.stringify(db[k]).length : 0), 0) + pres.reduce((a, p) => a + lsOf(p), 0);
+    known += n; return { id, label, color, n };
+  });
+  parts.push({ id: 'otros', label: 'Ajustes y otros', color: 'var(--sp0)', n: Math.max(0, u.chars - known) });
+  return parts;
+}
+function spRecs(){
+  const recs = [], sz = a => JSON.stringify(a).length;
+  const done = db.tasks.filter(t => t.done);
+  if (done.length) recs.push({ ic: 'check', t: 'Borrar las tareas hechas', d: `${plural(done.length, 'tarea hecha', 'tareas hechas')}. Puedes deshacerlo justo después.`, n: sz(done), act: 'clearDone', btn: 'Borrar' });
+  const closed = [...db.messages.filter(x => x.delivered), ...db.loans.filter(x => x.returned)];
+  if (closed.length) recs.push({ ic: 'msg', t: 'Borrar recados entregados y préstamos devueltos', d: `${plural(closed.length, 'elemento cerrado', 'elementos cerrados')} que ya no hacen falta.`, n: sz(closed), act: 'clearOld', btn: 'Borrar' });
+  const yearAgo = Date.now() - 365 * 864e5, oldEv = db.events.filter(e => e.at < yearAgo);
+  if (oldEv.length) recs.push({ ic: 'cal', t: 'Borrar los eventos de hace más de un año', d: `${plural(oldEv.length, 'evento', 'eventos')}. Descarga antes una copia si quieres guardarlos.`, n: sz(oldEv), act: 'oldEvents', btn: 'Borrar' });
+  const solved = db.tickets.filter(t => t.status === 'resuelto' && t.resolved && t.resolved < Date.now() - 90 * 864e5);
+  if (solved.length) recs.push({ ic: 'ticket', t: 'Borrar los tickets resueltos hace más de 3 meses', d: plural(solved.length, 'ticket', 'tickets') + '.', n: sz(solved), act: 'oldTickets', btn: 'Borrar' });
+  const last = +localStorage.getItem(COPY_KEY) || 0;
+  if (!last || Date.now() - last > WEEK) recs.unshift({ ic: 'shield', t: 'Descargar una copia de seguridad', d: last ? `La última es de hace ${Math.floor((Date.now() - last) / 864e5)} días.` : 'Todavía no hay ninguna desde este dispositivo.', act: 'copy', btn: 'Descargar' });
+  return recs;
+}
+function renderSpace(){
+  if (!$('#spMeter')) return;
+  const u = spUse(), pct = Math.min(100, Math.round(u.pct * 100)), parts = spParts().filter(p => p.n > 0);
+  $('#spTxt').innerHTML = `<span class="num">${mb(u.chars)}</span> de unos 5 MB`;
+  const free = Math.max(0, SP_LIMIT - u.chars);
+  $('#spMeter').className = 'sp-bar' + (u.pct >= .9 ? ' err' : u.pct >= .7 ? ' warn' : '');
+  $('#spMeter').setAttribute('aria-label', `Usado ${pct} %: ` + parts.map(p => `${p.label} ${mb(p.n)}`).join(', ') + `. Libre ${mb(free)}.`);
+  $('#spMeter').innerHTML = parts.map(p => `<i style="--c:${p.color};flex:${p.n} 0 4px" title="${p.label}: ${mb(p.n)}"></i>`).join('')
+    + `<span class="sp-free" style="flex:${free} 0 auto"><span class="num">${mb(free)}</span> libres</span>`;
+  $('#spLegend').innerHTML = parts.map(p => `<li><i style="--c:${p.color}"></i>${p.label}</li>`).join('');
+  const recs = spRecs();
+  $('#spRecN').textContent = recs.length || '';
+  const shut = localStorage.getItem('23.recsPlegadas') === '1';
+  $('#spFold').setAttribute('aria-expanded', String(!shut)); $('#spRecsWrap').classList.toggle('shut', shut);
+  $('#spRecs').innerHTML = recs.length ? recs.map(r => `<div class="sp-rec"><span class="sp-ic">${ic(r.ic)}</span><div class="sp-rt"><b>${r.t}</b><span>${r.n ? `Libera ${mb(r.n)}. ` : ''}${r.d}</span></div><button class="link" type="button" data-sprec="${r.act}">${r.btn}</button></div>`).join('')
+    : `<div class="sp-rec"><span class="sp-ic ok">${ic('check')}</span><div class="sp-rt"><b>Todo en orden</b><span>No hace falta liberar nada por ahora.</span></div></div>`;
+  $('#spList').innerHTML = parts.sort((a, b) => b.n - a.n).map(p => `<li><i style="--c:${p.color}"></i><span>${p.label}</span><span class="num">${mb(p.n)}</span></li>`).join('');
+  $('#spMore').textContent = '';
+  if (navigator.storage && navigator.storage.estimate){
+    navigator.storage.estimate().then(e => { const au = festAudios(); if (e && e.usage) $('#spMore').textContent = `Aparte, ${au ? 'los audios del festival y ' : ''}la copia de la app para usarla sin conexión ocupan ${mb(Math.max(0, e.usage - u.chars * 2))}. Eso va en otro espacio con mucho más margen.`; }).catch(() => {});
+  }
+}
+$('#spRecs').onclick = e => {
+  const b = e.target.closest('[data-sprec]'); if (!b) return;
+  const a = b.dataset.sprec;
+  if (a === 'clearDone') $('#clearDone').click();
+  else if (a === 'clearOld') $('#clearOld').click();
+  else if (a === 'copy'){ $('#exportBtn').click(); }
+  else if (a === 'oldEvents'){ const before = db.events, y = Date.now() - 365 * 864e5, n = before.filter(e => e.at < y).length; db.events = before.filter(e => e.at >= y); save(); toast('warn', `Borrados ${plural(n, 'evento antiguo', 'eventos antiguos')}.`, () => { db.events = before; save(); }); }
+  else if (a === 'oldTickets'){ const before = db.tickets, y = Date.now() - 90 * 864e5, n = before.filter(t => t.status === 'resuelto' && t.resolved && t.resolved < y).length; db.tickets = before.filter(t => !(t.status === 'resuelto' && t.resolved && t.resolved < y)); save(); toast('warn', `Borrados ${plural(n, 'ticket resuelto', 'tickets resueltos')}.`, () => { db.tickets = before; save(); }); }
+  renderSpace();
+};
+function renderSpaceNag(){
+  const box = $('#hoySpace'); if (!box) return;
+  const u = spUse(), later = +localStorage.getItem('23.espacioLuego') || 0;
+  if (u.pct < .7 || (u.pct < .9 && Date.now() < later)){ box.innerHTML = ''; return; }
+  const full = u.pct >= .9;
+  box.innerHTML = `<div class="nag${full ? ' full' : ''}" role="status"><div><b>${full ? 'El espacio está casi lleno' : 'El espacio se está llenando'}</b><span>Usas ${Math.round(u.pct * 100)} % del espacio de la app. Descarga una copia y borra lo que ya no necesites, como tareas hechas o recados entregados.</span></div><div class="nag-b"><button class="btn small" type="button" data-space-see>Ver qué ocupa</button>${full ? '' : '<button class="link quiet" type="button" data-space-later>Luego</button>'}</div></div>`;
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-space-see]')){ VIEW.ajustes = 'datos'; go('ajustes'); setTimeout(() => { const p = $('#spMeter'); if (p) p.closest('.panel').scrollIntoView({ block: 'center' }); }, 250); }
+  else if (e.target.closest('[data-space-later]')){ localStorage.setItem('23.espacioLuego', String(Date.now() + 3 * 864e5)); renderSpaceNag(); }
+});
+
+/* Plegar y desplegar las recomendaciones (se recuerda en este dispositivo) */
+$('#spFold').onclick = () => {
+  const open = $('#spFold').getAttribute('aria-expanded') !== 'true';
+  $('#spFold').setAttribute('aria-expanded', String(open));
+  $('#spRecsWrap').classList.toggle('shut', !open);
+  try { localStorage.setItem('23.recsPlegadas', open ? '0' : '1'); } catch(e){}
+};

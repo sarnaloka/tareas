@@ -1,8 +1,13 @@
 /* /23 · Sobre /23 y pantalla de novedades */
 /* ---------- Sobre este software ---------- */
-const APP_VERSION = '2.7.0', APP_DATE = '2026-12-11';
+const APP_VERSION = '2.7.1', APP_DATE = '2026-12-11';
 /* Cada versión: nuevo (lo que no había), mejor (lo que ya había y ahora va mejor), arreglado (fallos corregidos) */
 const CHANGELOG = [
+  { v: '2.7.1', d: 'diciembre de 2026',
+    nuevo: ['Espacio, en Ajustes → Copia y datos, al estilo del iPhone: una barra con lo que ocupa cada parte, lo que queda libre y recomendaciones para liberar espacio con un toque. Las recomendaciones se pliegan y se despliegan tocando su título.',
+      '«Hoy» te avisa si el espacio pasa del 70 %, para que descargues una copia y borres lo terminado antes de que se llene.'],
+    arreglado: ['Si alguna vez no se puede guardar por falta de espacio, el aviso te dice dónde liberarlo.',
+      'Cambiar de pantalla muy deprisa ya no deja ningún error escondido.'] },
   { v: '2.7.0', d: 'diciembre de 2026',
     nuevo: ['Modo oscuro: en Ajustes → Apariencia eliges Automático (sigue al iPhone o al Mac), Claro u Oscuro. Caja, Horas y Festival cambian a la vez.',
       'Color de acento: ocho colores para elegir, o el que tú quieras.',

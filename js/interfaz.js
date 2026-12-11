@@ -2,7 +2,7 @@
 /* ---------- Pintar ---------- */
 function render(){
   const now = new Date();
-  if (typeof renderBackupNag === 'function'){ try { renderBackupNag(); $('#lastCopy').textContent = lastCopyText(); } catch(e){} }
+  if (typeof renderBackupNag === 'function'){ try { renderBackupNag(); renderSpaceNag(); $('#lastCopy').textContent = lastCopyText(); } catch(e){} }
   const pend = db.tasks.filter(t => !t.done);
   const g = grouped(pend);
   $('#nLate').textContent = g.late.length;
@@ -74,6 +74,7 @@ document.addEventListener('click', e => {
 function showSettingsTab(){
   $('#ajTabs').innerHTML = ftabs('ajustes', [['datos', 'Copia y datos'], ['apariencia', 'Apariencia'], ['etiquetas', 'Etiquetas'], ['nombres', 'Nombres'], ['eventos', 'Eventos'], ['herramientas', 'Herramientas']], VIEW.ajustes);
   if (VIEW.ajustes === 'apariencia') renderTheme();
+  if (VIEW.ajustes === 'datos') renderSpace();
   $$('#v-ajustes [data-sec]').forEach(p => p.hidden = p.dataset.sec !== VIEW.ajustes);
 }
 
@@ -89,6 +90,8 @@ function toast(kind, text, undo){
 /* ---------- Navegación y paneles ---------- */
 const ICONS = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>',
+  shield: '<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+  cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
   check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.2 9.6"/>',
   rutina: '<path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6.2l1.4 1.4 2.4-2.6M3.5 12.2l1.4 1.4 2.4-2.6"/><circle cx="5.2" cy="18" r="1.4"/>',
   msg: '<path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9.5h8M8 12.5h5"/>',
