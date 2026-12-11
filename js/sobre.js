@@ -1,0 +1,151 @@
+/* /23 · Sobre /23 y pantalla de novedades */
+/* ---------- Sobre este software ---------- */
+const APP_VERSION = '2.6.2', APP_DATE = '2026-12-11';
+/* Cada versión: nuevo (lo que no había), mejor (lo que ya había y ahora va mejor), arreglado (fallos corregidos) */
+const CHANGELOG = [
+  { v: '2.6.2', d: 'diciembre de 2026',
+    mejor: ['Por dentro, la app está ordenada en archivos más pequeños, uno por sección. No cambia nada de lo que ves ni de tus datos, pero las próximas versiones serán más seguras de hacer.'] },
+  { v: '2.6.1', d: 'diciembre de 2026',
+    arreglado: ['Listados: al marcar una casilla, elegir una opción u ordenar, la tabla ya no vuelve arriba del todo; se queda donde estabas.'],
+    nuevo: ['Menús de opciones propios, con animación, en vez de los del sistema: en las celdas de opciones, en «Editar listado» y en Festival.',
+      'Sugerencias de nombres propias mientras escribes, con lo que coincide resaltado, en toda la app y en Festival y Horas.'],
+    mejor: ['Más pestañas: Tareas (pendientes y hechas), Recados, Préstamos, Tickets, Rutinas, Respuestas, Ajustes y Sobre cambian de vista con pestañas, y una raya se desliza hasta la que eliges. Las pastillas quedan para filtrar.',
+      'Caja, Horas y Festival: sus apartados también son pestañas, debajo de las pastillas de Gestión.',
+      'Listados y Actuaciones: al arrastrar una fila, las demás se apartan con animación y la fila va pegada al dedo o al ratón. Si llegas al borde de la tabla, se desplaza sola.',
+      'Listados: marcar y desmarcar casillas es más rápido.'] },
+  { v: '2.6.0', d: 'diciembre de 2026',
+    nuevo: ['Listados en forma de tabla: cada persona es una fila y cada dato una columna, y escribes directamente en la celda.',
+      'Columnas de cuatro tipos: casilla, texto, número e importe. Los números y los importes se pueden sumar, y el total sale abajo.',
+      'Botón Excel para descargar el listado, con los totales ya calculados.',
+      'Cambia el orden: toca el nombre de una columna para ordenar por ella, o usa «Ordenar a mano» y arrastra las filas.',
+      'Listados: columnas de opciones (por ejemplo S, M, L), con el recuento de cada una arriba, y columnas de fecha.',
+      'Listados: «Pegar varios nombres de golpe», copiados de Excel o de un mensaje, y duplicar un listado con sus columnas, con o sin las mismas personas.',
+      'Buscador general: la lupa de arriba busca en toda la app a la vez, también en el festival y en el horario. En el ordenador, ⌘K o /.',
+      'Aviso en «Hoy» cuando hace más de una semana que no descargas una copia de seguridad, y en Ajustes la fecha de la última.',
+      'Festival → Actuaciones: el orden de salida de cada turno, con la clase, la profe y su audio. Cambias el orden arrastrando.',
+      'Festival → Actuaciones: «Descargar ZIP» baja todos los audios renombrados y en orden, con una carpeta por turno: «01. Hip Hop - Nora.mp3».'],
+    mejor: ['Los listados se cambian con pestañas arriba, con el número de personas de cada uno.',
+      'En «Editar listado» puedes mover las columnas y cambiar la posición del listado entre los demás.',
+      'Tus listados de antes se pasan solos al formato nuevo, sin perder nada; el importe por persona es ahora una columna de importe.'] },
+  { v: '2.5', d: 'diciembre de 2026',
+    nuevo: ['Festival: precio de las entradas de cada turno y cambio inicial de la caja, en Festival → Ajustes → Precios y caja.',
+      'Festival: antes de guardar un registro sale una pantalla para comprobarlo, con lo que hay que cobrar, la forma de pago y el cambio que tienes que devolver.',
+      'Festival: pestaña Caja con el dinero que tiene que haber en la caja, lo cobrado por forma de pago y por turno, y cada cobro con su importe.'],
+    mejor: ['Festival: el listado y el CSV llevan el importe y la forma de pago de cada registro.',
+      'Festival: si cambias las entradas de un registro, te dice cuánto cobrar de más o devolver.'] },
+  { v: '2.4', d: 'diciembre de 2026',
+    nuevo: ['Al abrir una versión nueva sale esta pantalla con lo que ha cambiado.'],
+    mejor: ['En «Sobre /23», las novedades de cada versión van separadas en nuevo, mejor y arreglado.'] },
+  { v: '2.3', d: 'diciembre de 2026',
+    nuevo: ['Las clases con el mismo nombre y profes distintas pueden ir cada una a su sala. Se elige en Horas → Ajustes → Salas.'],
+    mejor: ['En «Hoy» y en Horas → Ahora, cada sala dice qué clase hay y quién la da, y cuál viene después.'],
+    arreglado: ['Dos clases con el mismo nombre ya no acaban siempre en la misma sala.'] },
+  { v: '2.2', d: 'diciembre de 2026',
+    nuevo: ['Mapa de fichajes en Horas: cada profe y cada día de un vistazo, con el detalle al tocar.'] },
+  { v: '2.1', d: 'diciembre de 2026',
+    mejor: ['Caja pensada para el dedo: botones − / + para contar billetes y monedas.', 'Los pasos del cierre arriba y el resultado siempre a la vista.'],
+    arreglado: ['En el móvil, Caja ya no se desplaza hacia los lados.'] },
+  { v: '2.0', d: 'diciembre de 2026',
+    nuevo: ['Caja, Horas y Festival dentro de la app.', '«Hoy» con las clases del día.', 'Una sola copia de seguridad para todo, que también abre las copias antiguas.', 'El apartado «Sobre /23».'],
+    mejor: ['Todo ordenado en seis áreas, con un mismo estilo.'] },
+  { v: '1.5', d: 'diciembre de 2026',
+    nuevo: ['Tickets y Difusión.', 'El logo /23.'],
+    mejor: ['Efecto cristal y movimiento.', 'Desliza una tarea a la derecha para completarla.'] },
+  { v: '1.0', d: 'diciembre de 2026',
+    nuevo: ['Tareas con fechas, rutinas, recados, préstamos, listados, eventos y respuestas rápidas.'] }
+];
+const CHG_KINDS = [['nuevo', 'Nuevo'], ['mejor', 'Mejor'], ['arreglado', 'Arreglado']];
+const verNum = v => String(v || '0').split('.').reduce((n, x, i) => n + Number(x || 0) / Math.pow(1000, i), 0);
+function chgBody(c){
+  return CHG_KINDS.filter(([k]) => c[k] && c[k].length).map(([k, label]) =>
+    `<div class="chg-k k-${k}"><span class="chg-tag">${label}</span><ul>${c[k].map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
+}
+/* Pantalla de novedades: sale sola la primera vez que se abre cada versión */
+const SEEN_KEY = '23.visto';
+function showNews(all){
+  const seen = localStorage.getItem(SEEN_KEY);
+  const list = all ? CHANGELOG.slice(0, 1) : CHANGELOG.filter(c => verNum(c.v) > verNum(seen)).slice(0, 4);
+  if (!list.length) return;
+  const [cur, ...older] = list;
+  $('#newsBody').innerHTML = `
+    <div class="news-hero"><img src="logo.svg" alt=""><div><span>Novedades</span><b>Versión ${cur.v}</b></div></div>
+    ${chgBody(cur)}
+    ${older.length ? `<p class="news-also">También desde la última vez que entraste:</p>` + older.map(c => `<details class="news-old"><summary>Versión ${c.v}</summary>${chgBody(c)}</details>`).join('') : ''}`;
+  $('#newsDlg').showModal();
+  $('#newsOk').focus();
+}
+$('#newsOk').onclick = () => $('#newsDlg').close();
+$('#newsAll').onclick = () => { $('#newsDlg').close(); go('sobre'); };
+$('#newsDlg').addEventListener('close', () => { try { localStorage.setItem(SEEN_KEY, APP_VERSION); } catch(e){} });
+$('#newsDlg').addEventListener('click', e => { if (e.target === $('#newsDlg')) $('#newsDlg').close(); });
+function maybeShowNews(){
+  let seen = null; try { seen = localStorage.getItem(SEEN_KEY); } catch(e){ return; }
+  if (seen === APP_VERSION) return;
+  if (!seen && FIRST_RUN){ try { localStorage.setItem(SEEN_KEY, APP_VERSION); } catch(e){} return; }
+  setTimeout(() => { if (!$('#panelDlg').open && !$('#moreDlg').open) showNews(!seen); }, 600);
+}
+function storageKB(){
+  let n = 0;
+  for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); n += (k.length + (localStorage.getItem(k) || '').length) * 2; }
+  return n / 1024;
+}
+function renderSobre(){
+  const kb = storageKB();
+  const counts = [
+    [db.tasks.length, 'tarea', 'tareas'], [db.messages.length, 'recado', 'recados'], [db.tickets.length, 'ticket', 'tickets'],
+    [db.loans.length, 'préstamo', 'préstamos'], [db.lists.length, 'listado', 'listados'], [db.events.length, 'evento', 'eventos'],
+    [db.broadcasts.length, 'difusión', 'difusiones'], [db.replies.length, 'respuesta', 'respuestas']
+  ].filter(c => c[0]).map(c => plural(c[0], c[1], c[2]));
+  const tools = Object.keys(TOOLS).filter(id => Object.keys(toolSnapshot()).some(k => k.startsWith(TOOLS[id].key))).map(id => TOOLS[id].name);
+  const nv = CHANGELOG.length;
+  $('#sobre').innerHTML = ftabs('sobre', [['info', 'Información'], ['nov', 'Novedades', nv], ['hecho', 'Hecho con']], VIEW.sobre) + `
+    <div class="panel" data-ab="info">
+      <div class="about-hero"><img src="logo.svg" alt="/23"><div><b>/23 · Recepción</b><span>Versión ${APP_VERSION} · ${fmtDay.format(parse(APP_DATE))}</span></div></div>
+      <dl class="kv" style="margin-top:12px">
+        <dt>Creadora</dt><dd>sarnaloka</dd>
+        <dt>Código</dt><dd><a href="https://github.com/sarnaloka/tareas" target="_blank" rel="noopener">github.com/sarnaloka/tareas</a></dd>
+        <dt>Funciona en</dt><dd>iPhone, Mac y cualquier navegador actual, también sin conexión</dd>
+      </dl>
+      <div class="row-btns" style="margin-top:14px"><button class="btn" type="button" id="updBtn">Buscar actualización</button></div>
+      <div id="updMsg"></div>
+    </div>
+    <div class="panel" data-ab="info">
+      <h2>Tus datos</h2>
+      <p>Todo se guarda solo en este dispositivo. No hay cuentas, ni servidores, ni nada que salga de aquí: lo que hay en internet es el programa, no tus datos.</p>
+      <dl class="kv">
+        <dt>Ocupan</dt><dd>${kb < 1024 ? Math.max(1, Math.round(kb)) + ' KB' : (kb / 1024).toFixed(1).replace('.', ',') + ' MB'}</dd>
+        <dt>Guardado</dt><dd>${counts.length ? esc(counts.join(' · ')) : 'Todavía nada'}${tools.length ? ' · datos de ' + esc(tools.join(', ')) : ''}</dd>
+      </dl>
+      <div class="row-btns" style="margin-top:12px"><button class="btn sec" type="button" data-go="ajustes">Copia de seguridad</button></div>
+    </div>
+    <div class="panel" data-ab="nov">
+      <h2>Novedades</h2>
+      <ul class="chg">${CHANGELOG.map(c => `<li><b>Versión ${c.v} · ${c.d}</b>${chgBody(c)}</li>`).join('')}</ul>
+      <div class="row-btns" style="margin-top:10px"><button class="btn sec" type="button" id="newsAgain">Ver la pantalla de novedades</button></div>
+    </div>
+    <div class="panel" data-ab="hecho">
+      <h2>Hecho con</h2>
+      <ul class="lic">
+        <li><b>jsPDF</b> y <b>jsPDF-AutoTable</b>, para los PDF de Caja y Horas · licencia MIT</li>
+        <li><b>SheetJS</b> (edición Community), para leer el Excel de Caja · licencia Apache 2.0</li>
+        <li><b>Atkinson Hyperlegible</b>, la letra · licencia SIL Open Font</li>
+        <li><b>Peace Sans</b>, la letra del logo · licencia SIL Open Font</li>
+      </ul>
+    </div>`;
+  $$('#sobre [data-ab]').forEach(p => p.hidden = p.dataset.ab !== VIEW.sobre);
+  $('#updBtn').onclick = checkUpdate;
+  $('#newsAgain').onclick = () => showNews(true);
+}
+async function checkUpdate(){
+  const msg = t => { $('#updMsg').innerHTML = `<div class="msg ok inline-msg">${esc(t)}</div>`; };
+  if (!('serviceWorker' in navigator)){ msg('Este navegador se actualiza solo al recargar la página.'); return; }
+  const reg = await navigator.serviceWorker.getRegistration();
+  if (!reg){ msg('Recarga la página para tener la última versión.'); return; }
+  msg('Buscando…');
+  try { await reg.update(); } catch(e){ msg('No hay conexión. Prueba más tarde.'); return; }
+  if (reg.installing || reg.waiting){
+    msg('Hay una versión nueva. Se abre en un momento.');
+    navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
+    setTimeout(() => location.reload(), 2500);
+  } else msg(`Ya tienes la última versión (${APP_VERSION}).`);
+}
