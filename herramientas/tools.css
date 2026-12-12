@@ -221,27 +221,22 @@ html.embedded.t-caja body{padding-bottom:200px}
 
 /* ===================== Temas (los elige /23: Ajustes → Apariencia) ===================== */
 html[data-theme="dark"]{
-  --bg:#11161c;--paper:#1a2129;--ink:#e7ecf1;--soft:#9aa7b4;--line:#2c3642;
+  --bg:oklch(20% 0.011 40);--paper:oklch(25.5% 0.012 42);--ink:oklch(95% 0.006 70);--soft:oklch(74% 0.012 55);--line:oklch(32% 0.012 42);
   --t0:#8f9cff;--t0l:#262c55;--t1:#f0a35e;--t1l:#3a2a1b;--free:#163327;--freeb:#2f6b4f;--freet:#86dbb0;
   --sel:#ffd84d;--selb:#d4a514;--err:#ff9e88;--errl:#3d201b;--warn:#332a10;--warnt:#f2cf73;--ok:#86dbb0;
   --sh-1:0 1px 2px rgba(0,0,0,.3),0 3px 10px rgba(0,0,0,.25);--sh-2:0 2px 4px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35);--sh-3:0 6px 14px rgba(0,0,0,.4),0 24px 56px rgba(0,0,0,.5);
   color-scheme:dark}
-html[data-theme="dark"]:not(.embedded) body{background:#11161c}
-html[data-theme="dark"] .top{background:rgba(22,28,36,.72);border-bottom-color:#2c3642}
-html[data-theme="dark"] .panel,html[data-theme="dark"] .views .menu{background:rgba(26,33,41,.94)!important;border-color:#2c3642!important}
-html[data-theme="dark"] input[type=text],html[data-theme="dark"] input[type=date],html[data-theme="dark"] input[type=search],html[data-theme="dark"] input:not([type]),html[data-theme="dark"] input[type=number],html[data-theme="dark"] input[type=time],html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#141a21!important;border-color:#3b4755!important;color:#e7ecf1!important}
-html[data-theme="dark"] .btn{background:#e7ecf1!important;color:#11161c!important;border-color:#e7ecf1!important}
-html[data-theme="dark"] .btn.ghost,html[data-theme="dark"] .btn.sec,html[data-theme="dark"] .ghost{background:transparent!important;color:#e7ecf1!important;border-color:#3b4755!important}
-html[data-theme="dark"] .views button[aria-selected="true"],html[data-theme="dark"] .more.on summary{color:#e7ecf1!important}
-html[data-theme="dark"] .views{border-bottom-color:#2c3642}
-html[data-theme="dark"] .fm-name{background:rgba(26,33,41,.96)}
-html[data-theme="dark"] table td,html[data-theme="dark"] table th{border-color:#2c3642}
-html[data-theme="dark"] #cbar23{background:rgba(26,33,41,.9)!important;border-color:#2c3642!important;color:#e7ecf1}
-html[data-theme="dark"] .acr,html[data-theme="dark"] #fcf,html[data-theme="dark"] #acDlg{background:#1a2129;color:#e7ecf1}
-html[data-theme="dark"] .acmiss{background:#332a10;color:#f2cf73}
-html[data-theme="dark"] .fcf-tix{background:#141a21}
-html[data-theme="dark"] .fpay button,html[data-theme="dark"] .acplay{background:#1a2129;border-color:#3b4755;color:#e7ecf1}
-html[data-theme="dark"] .fpay button[aria-checked="true"]{background:#e7ecf1;color:#11161c}
+html[data-theme="dark"] .btn.ghost,html[data-theme="dark"] .btn.sec,html[data-theme="dark"] .ghost{background:transparent!important;color:var(--ink)!important;border-color:var(--c-rule2)!important}
+html[data-theme="dark"] .views button[aria-selected="true"],html[data-theme="dark"] .more.on summary{color:var(--ink)!important}
+html[data-theme="dark"] .views{border-bottom-color:var(--line)}
+html[data-theme="dark"] .fm-name{background:var(--paper)}
+html[data-theme="dark"] table td,html[data-theme="dark"] table th{border-color:var(--line)}
+html[data-theme="dark"] #cbar23{background:var(--paper)!important;border-color:var(--line)!important;color:var(--ink)}
+html[data-theme="dark"] .acr,html[data-theme="dark"] #fcf,html[data-theme="dark"] #acDlg{background:var(--paper);color:var(--ink)}
+html[data-theme="dark"] .acmiss{background:var(--warn);color:var(--warnt)}
+html[data-theme="dark"] .fcf-tix{background:var(--c-groove)}
+html[data-theme="dark"] .fpay button,html[data-theme="dark"] .acplay{background:var(--paper);border-color:var(--c-rule2);color:var(--ink)}
+html[data-theme="dark"] .fpay button[aria-checked="true"]{background:var(--c-board);color:var(--c-board-type)}
 
 html[data-theme="classic"]{
   --bg:#ece9d8;--paper:#fff;--ink:#000;--soft:#444;--line:#919b9c;--t0:#0a3ea8;--t0l:#d8e4f8;
@@ -259,18 +254,18 @@ html[data-theme="classic"] .views button,html[data-theme="classic"] .more summar
 html[data-theme="classic"] .views button[aria-selected="true"]{margin-top:0!important;padding:7px 12px!important;background:#fcfcfe!important;border-bottom-color:#fcfcfe!important;border-top:2px solid #e68b2c!important;font-weight:700!important}
 html[data-theme="classic"] .ftab-ink{display:none}
 /* oscuro: superficies claras propias de cada herramienta */
-html[data-theme="dark"] button:not(.btn):not(.fm-c):not(.stp.plus){background:#1f262e;border-color:#3b4755;color:#e7ecf1;box-shadow:none}
-html[data-theme="dark"] button:not(.btn):hover{background:#262f39}
-html[data-theme="dark"] .cls,html[data-theme="dark"] .cd,html[data-theme="dark"] .seg,html[data-theme="dark"] .seg button,html[data-theme="dark"] .menu,html[data-theme="dark"] .arr.late{background:#1a2129!important}
+html[data-theme="dark"] button:not(.btn):not(.fm-c):not(.stp.plus){background:var(--paper);border-color:var(--c-rule2);color:var(--ink);box-shadow:none}
+html[data-theme="dark"] button:not(.btn):hover{background:var(--c-groove)}
+html[data-theme="dark"] .cls,html[data-theme="dark"] .cd,html[data-theme="dark"] .seg,html[data-theme="dark"] .seg button,html[data-theme="dark"] .menu,html[data-theme="dark"] .arr.late{background:var(--paper)!important}
 html[data-theme="dark"] .cs,html[data-theme="dark"] .stat,html[data-theme="dark"] .av2,html[data-theme="dark"] tfoot td,html[data-theme="dark"] tr.dayh td,html[data-theme="dark"] .pill.done,html[data-theme="dark"] .cd i.n{background:#202831}
-html[data-theme="dark"] .cls.can{background:#1c2229}
-html[data-theme="dark"] .steps23 i{background:#2a333d;color:#e7ecf1}
-html[data-theme="dark"] .steps23 .cur,html[data-theme="dark"] .stp.plus{background:#e7ecf1!important;color:#11161c!important;border-color:#e7ecf1!important}
-html[data-theme="dark"] .steps23 .cur i{background:rgba(0,0,0,.15);color:#11161c}
-html[data-theme="dark"] .t-caja .d.has input{background:#141a21!important}
-html[data-theme="dark"] .fm-c.sel{box-shadow:0 0 0 2px #11161c,0 0 0 4px #e7ecf1!important}
-html[data-theme="dark"] .views .menu button:hover{background:#262f39!important}
-html[data-theme="dark"] .steps23{background:rgba(17,22,28,.86)!important}
+html[data-theme="dark"] .cls.can{background:var(--c-groove)}
+html[data-theme="dark"] .steps23 i{background:var(--c-groove);color:var(--ink)}
+html[data-theme="dark"] .steps23 .cur,html[data-theme="dark"] .stp.plus{background:var(--c-board)!important;color:var(--c-board-type)!important;border-color:var(--ink)!important}
+html[data-theme="dark"] .steps23 .cur i{background:rgba(0,0,0,.15);color:var(--c-board-type)}
+html[data-theme="dark"] .t-caja .d.has input{background:var(--c-groove)!important}
+html[data-theme="dark"] .fm-c.sel{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)!important}
+html[data-theme="dark"] .views .menu button:hover{background:var(--c-groove)!important}
+html[data-theme="dark"] .steps23{background:var(--bg)!important}
 html[data-theme="classic"] .steps23{background:#ece9d8!important;backdrop-filter:none;-webkit-backdrop-filter:none}
 
 /* Caja en el móvil: la barra de resultado más baja, para que tape menos */
@@ -297,7 +292,6 @@ html[data-theme="light"]{
   --c-focus:oklch(52% 0.17 30); --shade:32% 0.03 50; --lit:100% 0.005 80;
 }
 html[data-theme="dark"]{
-  --bg:oklch(20% 0.011 40); --paper:oklch(25.5% 0.012 42); --ink:oklch(95% 0.006 70); --soft:oklch(74% 0.012 55); --line:oklch(32% 0.012 42);
   --c-rule2:oklch(40% 0.013 45); --c-groove:oklch(24% 0.012 40); --c-board:oklch(92% 0.008 70); --c-board-type:oklch(21% 0.012 38);
   --c-focus:oklch(74% 0.13 30); --shade:0% 0 0; --lit:100% 0 0;
 }

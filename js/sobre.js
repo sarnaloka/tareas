@@ -1,8 +1,11 @@
 /* /23 · Sobre /23 y pantalla de novedades */
 /* ---------- Sobre este software ---------- */
-const APP_VERSION = '2.8.0', APP_DATE = '2026-12-12';
+const APP_VERSION = '2.8.1', APP_DATE = '2026-12-12';
 /* Cada versión: nuevo (lo que no había), mejor (lo que ya había y ahora va mejor), arreglado (fallos corregidos) */
 const CHANGELOG = [
+  { v: '2.8.1', d: 'diciembre de 2026',
+    mejor: ['La app pesa menos: ya no guarda la letra antigua, que no se usaba desde el diseño nuevo.',
+      'Caja, Horas y Festival en modo oscuro usan los mismos colores que el resto de /23 en todos sus rincones.'] },
   { v: '2.8.0', d: 'diciembre de 2026',
     nuevo: ['Diseño nuevo, más amable: papel cálido, tarjetas que parecen de cartulina y se hunden un poco al tocarlas, esquinas redondeadas y una letra nueva, Figtree. El modo oscuro tiene su versión, y Caja, Horas y Festival van a juego.',
       'Si cierras una ficha con cambios sin guardar, /23 te pregunta: Guardar, Descartar o Seguir editando.',
@@ -156,7 +159,7 @@ function renderSobre(){
       <ul class="lic">
         <li><b>jsPDF</b> y <b>jsPDF-AutoTable</b>, para los PDF de Caja y Horas · licencia MIT</li>
         <li><b>SheetJS</b> (edición Community), para leer el Excel de Caja · licencia Apache 2.0</li>
-        <li><b>Figtree</b>, la letra · licencia SIL Open Font</li><li><b>Geist Mono</b>, las cifras en columna · licencia SIL Open Font</li><li><b>Atkinson Hyperlegible</b>, la letra hasta la 2.7 · licencia SIL Open Font</li>
+        <li><b>Figtree</b>, la letra · licencia SIL Open Font</li><li><b>Geist Mono</b>, las cifras en columna · licencia SIL Open Font</li>
         <li><b>Peace Sans</b>, la letra del logo · licencia SIL Open Font</li>
       </ul>
     </div>`;
