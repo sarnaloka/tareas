@@ -161,7 +161,7 @@ function sortTasks(a, b){
 }
 function rowHTML(t){
   const subs = t.subs || [], sd = subs.filter(x => x.done).length;
-  const meta = [dueLabel(t), subs.length ? `<span>☑ ${sd} de ${subs.length}</span>` : '', t.repeat ? `<span>↻ ${REPEAT[t.repeat]}</span>` : '', t.tag ? `<span class="tag">${esc(t.tag)}</span>` : '', t.notes ? '<span class="notes">Notas</span>' : ''].join('');
+  const meta = [dueLabel(t), subs.length ? `<span>☑ ${sd} de ${subs.length}</span>` : '', t.repeat ? `<span>↻ ${REPEAT[t.repeat]}</span>` : '', t.tag ? `<span class="tag">${esc(t.tag)}</span>` : '', t.notes ? `<span class="notes" title="Tiene notas">${ic('text')}<span class="sr-only">Tiene notas</span></span>` : ''].join('');
   return `<div class="row${t.done ? ' done' : ''}${editing && editingId === t.id ? ' sel' : ''}${fr(t.id)}${popKey === t.id ? ' popped' : ''}" data-task="${t.id}">
     <button class="check" type="button" aria-label="${t.done ? 'Marcar como pendiente' : 'Marcar como hecha'}: ${esc(t.title)}"><i>${CHECK}</i></button>
     <button class="body" type="button"><span class="t">${esc(t.title)}</span><span class="meta">${meta}</span></button>

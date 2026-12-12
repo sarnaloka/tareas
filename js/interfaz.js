@@ -42,7 +42,7 @@ function renderHoy(g){
   if (lateLoans) notes.push(`<button class="spill err" type="button" data-go="prestamos">${ic('key')}<span>${plural(lateLoans, 'préstamo atrasado', 'préstamos atrasados')}</span></button>`);
   const rTot = db.routines.reduce((a, r) => a + r.items.length, 0), rDone = db.routines.reduce((a, r) => a + routineDone(r), 0);
   const tkr = tkToReview().length;
-  if (tkr) notes.push(`<button class="spill err" type="button" data-go="tickets">${ic('ticket')}<span>${plural(tkr, 'ticket para revisar', 'tickets para revisar')}</span></button>`);
+  if (tkr) notes.push(`<button class="spill err" type="button" data-go="tickets">${ic('ticket')}<span>${plural(tkr, 'caso para revisar', 'casos para revisar')}</span></button>`);
   if (rTot && rDone < rTot) notes.push(`<button class="spill warn" type="button" data-go="rutinas">${ic('rutina')}<span>Rutinas <span class="num">${rDone}/${rTot}</span></span></button>`);
   $('#hoyNotes').innerHTML = notes.join('');
   let hoy = groupHTML('late', g.late) + groupHTML('today', g.today) + groupHTML('tomorrow', g.tomorrow) + groupHTML('sin', g.sin.filter(t => t.star), 'Importantes sin fecha');
@@ -83,9 +83,18 @@ let toastTimer;
 function toast(kind, text, undo){
   clearTimeout(toastTimer);
   $('#toast').innerHTML = `<div class="msg ${kind}" role="status"><span>${esc(text)}</span>${undo ? '<button type="button" id="undoBtn">Deshacer</button>' : ''}</div>`;
-  if (undo) $('#undoBtn').onclick = () => { undo(); $('#toast').innerHTML = ''; };
-  toastTimer = setTimeout(() => $('#toast').innerHTML = '', undo ? 6000 : 3500);
+  if (undo){ lastUndo = { fn: undo, at: Date.now() }; $('#undoBtn').onclick = runUndo; }
+  toastTimer = setTimeout(() => $('#toast').innerHTML = '', undo ? 15000 : 3500);
 }
+/* Deshacer: el botón dura 15 s, y lo último se puede deshacer con ⌘Z / Ctrl+Z durante 10 minutos */
+let lastUndo = null;
+function runUndo(){ const u = lastUndo; if (!u) return; lastUndo = null; $('#toast').innerHTML = ''; u.fn(); }
+document.addEventListener('keydown', e => {
+  if (!(e.metaKey || e.ctrlKey) || e.shiftKey || (e.key !== 'z' && e.key !== 'Z')) return;
+  if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
+  if (!lastUndo || Date.now() - lastUndo.at > 6e5) return;
+  e.preventDefault(); runUndo();
+});
 
 /* ---------- Navegación y paneles ---------- */
 const ICONS = {
@@ -115,11 +124,11 @@ const NAV = [
   { id:'todas', label:'Tareas', icon:'check', group:'Mi día' },
   { id:'rutinas', label:'Rutinas', icon:'rutina', group:'Mi día' },
   { id:'recados', label:'Recados', icon:'msg', group:'Recepción' },
-  { id:'tickets', label:'Tickets', icon:'ticket', group:'Recepción' },
+  { id:'tickets', label:'Casos', icon:'ticket', group:'Recepción' },
   { id:'prestamos', label:'Préstamos', icon:'key', group:'Recepción' },
   { id:'listados', label:'Listados', icon:'table', group:'Recepción' },
   { id:'eventos', label:'Eventos', icon:'clock', group:'Recepción' },
-  { id:'difusion', label:'Difusión', icon:'mega', group:'Comunicación' },
+  { id:'difusion', label:'Comunicados', icon:'mega', group:'Comunicación' },
   { id:'respuestas', label:'Respuestas', icon:'text', group:'Comunicación' },
   { id:'caja', label:'Caja', icon:'cash', group:'Gestión' },
   { id:'horas', label:'Horas', icon:'hourglass', group:'Gestión' },
@@ -141,7 +150,7 @@ const areaOf = t => AREAS.find(a => a.pages.includes(t)) || AREAS[0];
 const pageOf = id => NAV.find(i => i.id === id);
 const lastPage = {};
 const COMPOSER = { hoy:'addForm', todas:'addForm', recados:'recForm', tickets:'tkNewForm', prestamos:'preForm', eventos:'evForm', difusion:'difForm', respuestas:'resForm' };
-const FAB_LABEL = { hoy:'Nueva tarea', todas:'Nueva tarea', rutinas:'Nueva rutina', recados:'Nuevo recado', tickets:'Nuevo ticket', prestamos:'Nuevo préstamo', listados:'Nuevo listado', eventos:'Nuevo evento', difusion:'Nueva difusión', respuestas:'Nueva respuesta' };
+const FAB_LABEL = { hoy:'Nueva tarea', todas:'Nueva tarea', rutinas:'Nueva rutina', recados:'Nuevo recado', tickets:'Nuevo caso', prestamos:'Nuevo préstamo', listados:'Nuevo listado', eventos:'Nuevo evento', difusion:'Nuevo comunicado', respuestas:'Nueva respuesta' };
 const HINT = {
   listados: ['Listados', 'Escribe directamente en las celdas. Toca el nombre de una persona para añadir una nota, o el de una columna para ordenar por ella. Con «Editar listado» añades y mueves columnas.'],
   rutinas: ['Rutinas', 'Marca los pasos a medida que los haces. Mañana empiezan de cero.'],
@@ -200,16 +209,24 @@ function renderSubtabs(){
   const cur = $('#subtabs [aria-current]'); if (cur){ const st = $('#subtabs'); st.scrollLeft = Math.max(0, cur.offsetLeft - 14); }
 }
 let navSig = '';
+/* Botón «Más» del móvil: si estás en una sección de dentro, lleva su nombre y su icono */
+function moreInner(inMain, n, late){
+  const p = pageOf(tab), lb = inMain ? 'Más' : (tab === 'ajustes' ? 'Ajustes' : p.label);
+  return `<span class="ic">${ic(inMain ? 'dots' : p.icon)}</span><span class="lb">${lb}</span>${n ? `<span class="badge num${late ? ' late' : ''}">${n}</span>` : ''}`;
+}
 function renderNav(){
   const a = areaOf(tab);
-  $('#secTitle').textContent = a.label;
+  const inMainA = MAIN_AREAS.includes(a.id);
+  /* En el móvil, lo que se abre desde «Más» ya es la sección: título con su nombre y sin pestañas de área encima (dos niveles como mucho) */
+  document.body.classList.toggle('in-more', !inMainA);
+  $('#secTitle').textContent = !inMainA && !sideMQ.matches ? (tab === 'ajustes' ? 'Ajustes' : pageOf(tab).label) : a.label;
   $('#secSub').textContent = subFor(tab);
   renderSubtabs();
   const sig = AREAS.map(x => { const b = badgeArea(x); return x.id + b.n + b.late; }).join() + fechaHoy();
   const inMain = MAIN_AREAS.includes(a.id);
   if (sig === navSig && $('#side').children.length){
     $$('[data-area]').forEach(b => b.dataset.area === a.id ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-    $$('[data-more]').forEach(b => inMain ? b.removeAttribute('aria-current') : b.setAttribute('aria-current', 'page'));
+    $$('[data-more]').forEach(b => { inMain ? b.removeAttribute('aria-current') : b.setAttribute('aria-current', 'page'); const bd = b.querySelector('.badge'); b.innerHTML = moreInner(inMain, bd ? +bd.textContent : 0, !!(bd && bd.classList.contains('late'))); });
     $$('#moreGrid [data-nav]').forEach(b => b.dataset.nav === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
     return;
   }
@@ -217,7 +234,7 @@ function renderNav(){
   const extras = AREAS.filter(x => !MAIN_AREAS.includes(x.id));
   const eb = extras.map(badgeArea);
   const moreN = eb.reduce((x, b) => x + b.n, 0), moreLate = eb.some(b => b.n && b.late);
-  const more = `<button class="nv more" type="button" data-more${inMain ? '' : ' aria-current="page"'}><span class="ic">${ic('dots')}</span><span class="lb">Más</span>${moreN ? `<span class="badge num${moreLate ? ' late' : ''}">${moreN}</span>` : ''}</button>`;
+  const more = `<button class="nv more" type="button" data-more${inMain ? '' : ' aria-current="page"'}>${moreInner(inMain, moreN, moreLate)}</button>`;
   $('#bottomnav').innerHTML = AREAS.filter(x => MAIN_AREAS.includes(x.id)).map(areaBtn).join('') + more;
   $('#side').innerHTML = `<div class="brand"><img class="logo" src="logo.svg" alt="/23"><div class="brand-txt"><b>Recepción</b><span>${esc(subFor('hoy'))}</span></div></div>`
     + AREAS.map(areaBtn).join('')
@@ -250,6 +267,8 @@ function showComposer(){
   }
   editing = false;
 }
+const coarseMQ = matchMedia('(pointer: coarse)');
+const sideMQ = matchMedia('(min-width:700px)');   // desde aquí hay barra lateral con todas las áreas
 function openPanel(id, isEdit = true){
   const f = $('#' + id);
   if (wideMQ.matches){
@@ -259,9 +278,31 @@ function openPanel(id, isEdit = true){
     [...$('#sheetHost').children].forEach(home);
     $('#sheetHost').appendChild(f);
     if (!$('#panelDlg').open) $('#panelDlg').showModal();
+    /* Al editar con el dedo no se abre el teclado solo: el foco va a la ficha, no al primer campo */
+    if (isEdit && coarseMQ.matches){ const sh = $('#sheetHost'); sh.tabIndex = -1; sh.focus({ preventScroll: true }); }
   }
   panelForm = id; editing = isEdit;
+  panelSnap = null;
+  if (isEdit) requestAnimationFrame(() => requestAnimationFrame(() => { if (panelForm === id) panelSnap = formState(f); }));
 }
+/* Cambios sin guardar: al cerrar una ficha de edición con cambios, se pregunta */
+let panelSnap = null;
+function formState(f){
+  if (!f) return '';
+  const vals = [...f.querySelectorAll('input,select,textarea')].map(e => (e.type === 'checkbox' || e.type === 'radio') ? e.checked : e.value);
+  const on = [...f.querySelectorAll('[aria-pressed="true"],[aria-checked="true"],[aria-selected="true"]')].map(b => JSON.stringify(b.dataset));
+  const items = [...f.querySelectorAll('li')].map(li => li.textContent.trim());
+  return JSON.stringify([vals, on, items]);
+}
+const panelDirty = () => editing && panelForm && panelSnap !== null && formState($('#' + panelForm)) !== panelSnap;
+function tryClosePanel(){
+  if (!panelDirty()){ closePanel(); return; }
+  $('#dirtyDlg').showModal(); $('#dirtySave').focus();
+}
+$('#dirtySave').onclick = () => { $('#dirtyDlg').close(); const f = $('#' + panelForm); if (f) f.requestSubmit(); };
+$('#dirtyDiscard').onclick = () => { $('#dirtyDlg').close(); panelSnap = null; closePanel(); };
+$('#dirtyKeep').onclick = () => $('#dirtyDlg').close();
+$('#dirtyDlg').addEventListener('cancel', e => { e.preventDefault(); $('#dirtyDlg').close(); });
 function closePanel(){
   editing = false;
   $$('.row.sel').forEach(r => r.classList.remove('sel'));
@@ -270,8 +311,14 @@ function closePanel(){
 }
 const doneCompose = () => { if (!wideMQ.matches) closePanel(); };
 $('#panelDlg').addEventListener('close', () => { editing = false; panelForm = null; setTimeout(() => { if (!$('#panelDlg').open) [...$('#sheetHost').children].forEach(home); }, 300); });
-$('#panelDlg').addEventListener('click', e => { if (e.target === $('#panelDlg')) closePanel(); });
-document.addEventListener('click', e => { if (e.target.closest('[data-close]')) closePanel(); });
+$('#panelDlg').addEventListener('click', e => { if (e.target === $('#panelDlg')) tryClosePanel(); });
+$('#panelDlg').addEventListener('cancel', e => { if (panelDirty()){ e.preventDefault(); tryClosePanel(); } });   // Esc en el móvil
+document.addEventListener('click', e => { if (e.target.closest('[data-close]')) tryClosePanel(); });
+document.addEventListener('keydown', e => {   // Esc en el ordenador: cierra la ficha de edición del panel lateral
+  if (e.key !== 'Escape' || !wideMQ.matches || !editing || $('#dirtyDlg').open || document.querySelector('dialog[open]')) return;
+  if (!$('#detail').contains(document.activeElement) && document.activeElement !== document.body) return;
+  e.preventDefault(); tryClosePanel();
+});
 wideMQ.addEventListener('change', () => {
   const id = panelForm, ed = editing;
   if (wideMQ.matches){
@@ -393,4 +440,8 @@ function goNow(t, push){
   window.scrollTo(0, 0);
 }
 window.addEventListener('popstate', () => go(location.hash.slice(1) || 'hoy', false));
-$('#tkLate').onclick = $('#tkToday').onclick = () => go('hoy');
+$('#tkLate').onclick = $('#tkToday').onclick = e => {
+  const key = e.currentTarget.id === 'tkLate' ? 'late' : 'today';
+  const jump = () => { const g = $('#hoyList .group.' + key); if (g){ const tb = $('.topbar'); scrollTo({ top: g.getBoundingClientRect().top + scrollY - (tb && getComputedStyle(tb).position === 'sticky' ? tb.offsetHeight : 0) - 8, behavior: reduced.matches ? 'auto' : 'smooth' }); } };
+  if (tab === 'hoy') jump(); else { go('hoy'); setTimeout(jump, 350); }
+};

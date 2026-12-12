@@ -1,8 +1,26 @@
 /* /23 · Sobre /23 y pantalla de novedades */
 /* ---------- Sobre este software ---------- */
-const APP_VERSION = '2.7.1', APP_DATE = '2026-12-11';
+const APP_VERSION = '2.8.0', APP_DATE = '2026-12-12';
 /* Cada versión: nuevo (lo que no había), mejor (lo que ya había y ahora va mejor), arreglado (fallos corregidos) */
 const CHANGELOG = [
+  { v: '2.8.0', d: 'diciembre de 2026',
+    nuevo: ['Diseño nuevo, más amable: papel cálido, tarjetas que parecen de cartulina y se hunden un poco al tocarlas, esquinas redondeadas y una letra nueva, Figtree. El modo oscuro tiene su versión, y Caja, Horas y Festival van a juego.',
+      'Si cierras una ficha con cambios sin guardar, /23 te pregunta: Guardar, Descartar o Seguir editando.',
+      'Deshacer dura más: el aviso se queda 15 segundos y, en el Mac, ⌘Z deshace lo último durante 10 minutos.',
+      'En el Mac, las listas de tareas se usan con teclado: j y k para bajar y subir, x para marcarla hecha, e o Intro para editarla.'],
+    mejor: ['Tickets ahora se llama Casos, y Difusión, Comunicados. Tus datos y copias siguen igual.',
+      'Casos: las pestañas Abiertos, Esperando y Resueltos ya no se pisan; cada caso está en una sola.',
+      'En el móvil, el botón «Más» lleva el nombre de la sección en la que estás, y lo que abres desde ahí ya no repite pestañas encima.',
+      'Hoy ya no repite cuántas atrasadas y para hoy tienes; los boletos de arriba te llevan a su grupo.',
+      'La ficha de editar tarea es más corta: notas y pasos vacíos se quedan en un botón hasta que los necesitas.',
+      'Más fácil de tocar con el dedo: filtros, chips, casillas y enlaces responden en una zona más grande. El + se aparta mientras bajas por una lista.',
+      'Al abrir una tarea en el iPhone ya no salta el teclado hasta que tocas un campo.',
+      'Se lee mejor: el naranja de Horas y Festival, los números de las pestañas, las casillas vacías y la sección activa en modo oscuro.',
+      'Animaciones más cortas, con un rebote más suave.',
+      'Caja, Horas y Festival se parecen más al resto de /23, y la vista de un día de Horas se llama «Día».',
+      'La letra va guardada dentro de la app: se ve igual sin conexión.',
+      'Las tareas con notas llevan un icono pequeño en vez de «☰ Notas».'],
+    arreglado: ['La barra de resultado de Caja ya no tapa «Añadir egreso» en el móvil.'] },
   { v: '2.7.1', d: 'diciembre de 2026',
     nuevo: ['Espacio, en Ajustes → Copia y datos, al estilo del iPhone: una barra con lo que ocupa cada parte, lo que queda libre y recomendaciones para liberar espacio con un toque. Las recomendaciones se pliegan y se despliegan tocando su título.',
       '«Hoy» te avisa si el espacio pasa del 70 %, para que descargues una copia y borres lo terminado antes de que se llene.'],
@@ -102,9 +120,9 @@ function storageKB(){
 function renderSobre(){
   const kb = storageKB();
   const counts = [
-    [db.tasks.length, 'tarea', 'tareas'], [db.messages.length, 'recado', 'recados'], [db.tickets.length, 'ticket', 'tickets'],
+    [db.tasks.length, 'tarea', 'tareas'], [db.messages.length, 'recado', 'recados'], [db.tickets.length, 'caso', 'casos'],
     [db.loans.length, 'préstamo', 'préstamos'], [db.lists.length, 'listado', 'listados'], [db.events.length, 'evento', 'eventos'],
-    [db.broadcasts.length, 'difusión', 'difusiones'], [db.replies.length, 'respuesta', 'respuestas']
+    [db.broadcasts.length, 'comunicado', 'comunicados'], [db.replies.length, 'respuesta', 'respuestas']
   ].filter(c => c[0]).map(c => plural(c[0], c[1], c[2]));
   const tools = Object.keys(TOOLS).filter(id => Object.keys(toolSnapshot()).some(k => k.startsWith(TOOLS[id].key))).map(id => TOOLS[id].name);
   const nv = CHANGELOG.length;
@@ -138,7 +156,7 @@ function renderSobre(){
       <ul class="lic">
         <li><b>jsPDF</b> y <b>jsPDF-AutoTable</b>, para los PDF de Caja y Horas · licencia MIT</li>
         <li><b>SheetJS</b> (edición Community), para leer el Excel de Caja · licencia Apache 2.0</li>
-        <li><b>Atkinson Hyperlegible</b>, la letra · licencia SIL Open Font</li>
+        <li><b>Figtree</b>, la letra · licencia SIL Open Font</li><li><b>Geist Mono</b>, las cifras en columna · licencia SIL Open Font</li><li><b>Atkinson Hyperlegible</b>, la letra hasta la 2.7 · licencia SIL Open Font</li>
         <li><b>Peace Sans</b>, la letra del logo · licencia SIL Open Font</li>
       </ul>
     </div>`;

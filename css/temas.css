@@ -2,7 +2,7 @@
 
 /* ===================== OSCURO ===================== */
 html[data-theme="dark"]{
-  --bg:#11161c; --panel:#1a2129; --line:#2c3642; --field:#3b4755;
+  --bg:#11161c; --panel:#1a2129; --line:#2c3642; --field:#3b4755; --tick-line:#6b7b8c;
   --ink:#e7ecf1; --ink2:#9aa7b4;
   --blue:#8f9cff; --blue-soft:#262c55;
   --ok-bg:#163327; --ok-line:#2f6b4f; --ok-ink:#86dbb0;
@@ -33,7 +33,11 @@ html[data-theme="dark"] .ticket.late.on{--c:#11161c}
 html[data-theme="dark"] input[type=date],html[data-theme="dark"] input[type=time]{color-scheme:dark}
 html[data-theme="dark"] mark{background:#5a4a12;color:#fff}
 html[data-theme="dark"] .blob{box-shadow:0 4px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5)}
-html[data-theme="dark"] .nv[aria-current="page"],html[data-theme="dark"] .has-blob .nv[aria-current="page"] .lb{color:#11161c}
+/* Sección activa: el icono va sobre la burbuja amarilla (tinta oscura); la etiqueta, debajo y sobre fondo oscuro, va clara.
+   Solo en la barra lateral ancha la burbuja cubre también la etiqueta. */
+html[data-theme="dark"] .nv[aria-current="page"] .ic{color:#11161c}
+html[data-theme="dark"] .nv[aria-current="page"] .lb{color:var(--ink)}
+@media (min-width:1200px){html[data-theme="dark"] .side .nv[aria-current="page"] .lb{color:#11161c}}
 html[data-theme="dark"] .msg.ok{background:var(--ok-bg);color:var(--ok-ink)}
 html[data-theme="dark"] iframe{color-scheme:dark}
 

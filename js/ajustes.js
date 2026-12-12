@@ -195,7 +195,7 @@ function spRecs(){
   const yearAgo = Date.now() - 365 * 864e5, oldEv = db.events.filter(e => e.at < yearAgo);
   if (oldEv.length) recs.push({ ic: 'cal', t: 'Borrar los eventos de hace más de un año', d: `${plural(oldEv.length, 'evento', 'eventos')}. Descarga antes una copia si quieres guardarlos.`, n: sz(oldEv), act: 'oldEvents', btn: 'Borrar' });
   const solved = db.tickets.filter(t => t.status === 'resuelto' && t.resolved && t.resolved < Date.now() - 90 * 864e5);
-  if (solved.length) recs.push({ ic: 'ticket', t: 'Borrar los tickets resueltos hace más de 3 meses', d: plural(solved.length, 'ticket', 'tickets') + '.', n: sz(solved), act: 'oldTickets', btn: 'Borrar' });
+  if (solved.length) recs.push({ ic: 'ticket', t: 'Borrar los casos resueltos hace más de 3 meses', d: plural(solved.length, 'caso', 'casos') + '.', n: sz(solved), act: 'oldTickets', btn: 'Borrar' });
   const last = +localStorage.getItem(COPY_KEY) || 0;
   if (!last || Date.now() - last > WEEK) recs.unshift({ ic: 'shield', t: 'Descargar una copia de seguridad', d: last ? `La última es de hace ${Math.floor((Date.now() - last) / 864e5)} días.` : 'Todavía no hay ninguna desde este dispositivo.', act: 'copy', btn: 'Descargar' });
   return recs;
@@ -229,7 +229,7 @@ $('#spRecs').onclick = e => {
   else if (a === 'clearOld') $('#clearOld').click();
   else if (a === 'copy'){ $('#exportBtn').click(); }
   else if (a === 'oldEvents'){ const before = db.events, y = Date.now() - 365 * 864e5, n = before.filter(e => e.at < y).length; db.events = before.filter(e => e.at >= y); save(); toast('warn', `Borrados ${plural(n, 'evento antiguo', 'eventos antiguos')}.`, () => { db.events = before; save(); }); }
-  else if (a === 'oldTickets'){ const before = db.tickets, y = Date.now() - 90 * 864e5, n = before.filter(t => t.status === 'resuelto' && t.resolved && t.resolved < y).length; db.tickets = before.filter(t => !(t.status === 'resuelto' && t.resolved && t.resolved < y)); save(); toast('warn', `Borrados ${plural(n, 'ticket resuelto', 'tickets resueltos')}.`, () => { db.tickets = before; save(); }); }
+  else if (a === 'oldTickets'){ const before = db.tickets, y = Date.now() - 90 * 864e5, n = before.filter(t => t.status === 'resuelto' && t.resolved && t.resolved < y).length; db.tickets = before.filter(t => !(t.status === 'resuelto' && t.resolved && t.resolved < y)); save(); toast('warn', `Borrados ${plural(n, 'caso resuelto', 'casos resueltos')}.`, () => { db.tickets = before; save(); }); }
   renderSpace();
 };
 function renderSpaceNag(){

@@ -1,0 +1,223 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Coral (by request, elegido entre Hum, Coral y Squeeze) · redesign: full
+ * nav: kept (barra lateral en el ordenador, barra de abajo en el móvil) · signature: los boletos de Hoy como fichas de papel con pestaña · states: vacío, lleno, aviso, atrasado, hecho · coral: papel y cartulina, una luz desde la izquierda
+ * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · brand: logo /23 y su amarillo #ffcc33 (lo elegido en la navegación y la pestaña de «para hoy») · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P (la letra General Sans no se puede guardar sin conexión), Figtree en su lugar, misma voz cálida y redonda */
+/* Hallmark · answered: radio · la creadora pidió «redondito»: tarjetas a 14 px y controles a 10 px en vez de los 8 px del tema */
+
+/* /23 · Sistema Coral. Va después de css/app.css y antes de css/temas.css.
+   Cambia el aspecto, nunca cómo funciona nada. El tema clásico no lo usa: todo va bajo html:not([data-theme="classic"]). */
+
+/* ---------- Tokens ---------- */
+:root{
+  /* Coral: papel gris cálido, cartulina de algodón, tinta cálida */
+  --color-paper:oklch(96.5% 0.007 60); --color-paper-2:oklch(94% 0.008 60); --color-paper-3:oklch(91.5% 0.009 55);
+  --color-cotton:oklch(99% 0.0045 80);
+  --color-ink:oklch(21% 0.012 38); --color-ink-2:oklch(29% 0.013 40); --color-muted:oklch(46% 0.013 45);
+  --color-rule:oklch(88% 0.009 55); --color-rule-2:oklch(80% 0.011 55);
+  --color-accent:oklch(74% 0.125 30); --color-accent-2:oklch(52% 0.165 29); --color-focus:oklch(52% 0.17 30);
+  --color-board:oklch(22% 0.011 40); --color-board-2:oklch(30% 0.012 40); --color-board-type:oklch(96.5% 0.006 70);
+  --color-brand:#ffcc33;              /* el amarillo del logo /23 */
+  --color-star:oklch(62% 0.13 80); --color-warn-icon:oklch(55% 0.12 80);
+  --veil:oklch(21% 0.012 38 / .35); --focus-ring:oklch(52% 0.17 30 / 0.16); --on-coral-dark:oklch(20% 0.011 40);
+  --font-sans:"Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-figures:"Geist Mono", ui-monospace, monospace;
+  --radius-card:14px; --radius-ctl:10px; --radius-groove:12px; --radius-input:10px;
+  --shade:32% 0.03 50; --lit:100% 0.005 80; --deep:7% 0.01 40;
+  --edge-stock:inset 0 1px 0 oklch(var(--lit) / 0.9), inset 0 -1px 0 oklch(var(--shade) / 0.07), 0 0 0 0.5px oklch(var(--shade) / 0.22), 0 1px 0 oklch(var(--shade) / 0.12);
+  --cast-stock:6px 5px 10px -6px oklch(var(--shade) / 0.3);
+  --cast-stock-lift:12px 10px 18px -8px oklch(var(--shade) / 0.3);
+  --press-groove:inset 1px 1.5px 2px oklch(var(--shade) / 0.16), inset -1px -1px 0 oklch(var(--lit) / 0.9), 0 0 0 0.5px oklch(var(--shade) / 0.2);
+  --dur-micro:120ms; --dur-short:220ms; --ease-out:cubic-bezier(0.16, 1, 0.3, 1);
+  --tracking-display:-0.02em;
+
+  /* Los nombres de siempre de /23, apuntando al sistema nuevo */
+  --bg:var(--color-paper); --panel:var(--color-cotton); --line:var(--color-rule); --field:var(--color-rule-2);
+  --ink:var(--color-ink); --ink2:var(--color-muted);
+  --blue:var(--color-accent-2); --blue-soft:oklch(94% 0.03 30);
+  --sel:var(--color-brand); --sel-line:oklch(62% 0.12 85);
+  --on-ink:var(--color-board-type);
+  --tick-line:var(--color-muted);
+  --r:var(--radius-card); --rs:var(--radius-ctl);
+}
+
+/* ---------- Base ---------- */
+html:not([data-theme="classic"]){
+  & body{font-family:var(--font-sans);background:var(--bg);-webkit-font-smoothing:antialiased}
+  & body::before{background:radial-gradient(90% 70% at 0% 0%, var(--color-cotton), transparent 60%), var(--bg)}
+  & ::selection{background:var(--color-brand);color:var(--color-ink)}
+  & :focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;transition:none}
+  & h1,& h2,& h3{letter-spacing:var(--tracking-display);font-weight:600;text-wrap:balance}
+  & {scrollbar-color:var(--color-rule-2) var(--bg)}
+  & a{text-decoration-thickness:1px;text-underline-offset:.16em}
+  & a:hover{text-decoration-color:var(--color-accent-2)}
+  & .num{font-variant-numeric:tabular-nums}
+
+  /* Sin vidrio: papel quieto. Las sombras caen siempre a la derecha, como con una luz desde la izquierda */
+  & .topbar,& .bottomnav,& .side,& .detail,& .toasts .msg{-webkit-backdrop-filter:none;backdrop-filter:none}
+  & dialog{-webkit-backdrop-filter:none;backdrop-filter:none}
+  & dialog[open]::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--veil)}
+
+  /* ---------- Cabecera ---------- */
+  & .topbar{background:var(--bg);border-bottom:1px solid var(--line);box-shadow:none}
+  & .topbar h1{font-weight:600}
+  & .topbar .sub{color:var(--ink2);font-weight:500}
+  & .gs-btn{background:var(--color-cotton);border:0;box-shadow:var(--edge-stock),var(--cast-stock);color:var(--ink)}
+  & .gs-btn:hover{transform:translateY(-1px);box-shadow:var(--edge-stock),var(--cast-stock-lift)}
+  & .gs-btn:active{transform:translateY(1px);box-shadow:var(--edge-stock)}
+
+  /* ---------- Firma: los boletos de Hoy como fichas de papel con pestaña ---------- */
+  & .tickets{gap:12px}
+  & .ticket{--c:var(--ink2);position:relative;border:0;border-radius:var(--radius-ctl);background:var(--color-cotton);color:var(--ink);
+    box-shadow:var(--edge-stock),var(--cast-stock);-webkit-mask:none;mask:none;clip-path:none;padding:8px 16px;text-align:left;overflow:visible;
+    transition:transform var(--dur-short) var(--ease-out),box-shadow var(--dur-short) var(--ease-out)}
+  & .ticket::before{display:block;content:"";position:absolute;left:12px;top:-5px;width:26px;height:7px;border-radius:4px 4px 0 0;background:var(--color-rule-2);box-shadow:none;-webkit-mask:none;mask:none}
+  & .ticket::after{display:none}
+  & .ticket b{font-weight:600;font-size:24px;line-height:1;letter-spacing:-0.03em}
+  & .ticket span{font-weight:500;color:var(--ink2)}
+  & .ticket.now.on::before{background:var(--color-brand)}
+  & .ticket.late.on::before{background:var(--color-accent-2)}
+  & .ticket.late.on b{color:var(--err-ink)}
+  & .ticket:not(.on) b{color:var(--ink2)}
+  & .ticket:hover{transform:translateY(-1px);box-shadow:var(--edge-stock),var(--cast-stock-lift)}
+  & .ticket:active{transform:translateY(1px);box-shadow:var(--edge-stock)}
+
+  /* ---------- Pestañas de área (Tareas | Rutinas…): una ranura con una ficha en la elegida ---------- */
+  & .subtabs{gap:4px}
+  & .stb{border:0;border-radius:var(--radius-ctl);background:transparent;box-shadow:none;font-weight:500;color:var(--ink2);min-height:40px;padding:8px 16px}
+  & .stb:hover{color:var(--ink);background:var(--color-paper-2)}
+  & .stb[aria-current="page"]{background:var(--color-cotton);color:var(--ink);box-shadow:var(--edge-stock),var(--cast-stock);font-weight:600}
+  & .stb .badge{border-radius:99px}
+  & .stb[aria-current="page"] .badge{background:var(--ink);color:var(--on-ink)}
+
+  /* ---------- Navegación: el amarillo /23 marca dónde estás ---------- */
+  & .badge{background:var(--ink);color:var(--on-ink);box-shadow:none}
+  & .badge.late{background:var(--err-ink);color:var(--color-cotton)}
+  & .bottomnav{background:var(--color-cotton);border:0;box-shadow:var(--edge-stock),0 10px 24px -10px oklch(var(--shade) / 0.35)}
+  & .blob{background:var(--color-brand);box-shadow:inset 0 1px 0 oklch(var(--lit) / 0.6),0 1px 2px oklch(var(--shade) / 0.2)}
+  & .nv{color:var(--ink2);font-weight:500}
+  & .nv[aria-current="page"]{color:var(--ink)}
+  & .nv[aria-current="page"] .lb{font-weight:600}
+
+  /* ---------- Avisos de Hoy: fichas pequeñas ---------- */
+  & .spill{border:0;border-radius:var(--radius-ctl);background:var(--color-cotton);color:var(--ink);box-shadow:var(--edge-stock),var(--cast-stock);font-weight:500}
+  & .spill:hover{transform:translateY(-1px);box-shadow:var(--edge-stock),var(--cast-stock-lift)}
+  & .spill:active{transform:translateY(1px);box-shadow:var(--edge-stock)}
+  & .spill.warn svg{color:var(--color-warn-icon)}
+  & .spill.err{color:var(--err-ink)}
+
+  /* ---------- Las listas: hojas de algodón sobre la mesa ---------- */
+  & .group > h2,& .sec-title{font-weight:600;font-size:14px;color:var(--ink2);letter-spacing:0}
+  & .group.late > h2{color:var(--err-ink)}
+  & .group.today > h2{color:var(--ink)}
+  & .list,& .card,& .panel,& .empty,& .person-head,& .routine{border:0;border-radius:var(--radius-card);background:var(--color-cotton);box-shadow:var(--edge-stock),var(--cast-stock)}
+  & .card:hover,& .list:hover,& .panel:hover{transform:none;box-shadow:var(--edge-stock),var(--cast-stock)}
+  & .group.late .list{box-shadow:var(--edge-stock),var(--cast-stock),inset 3px 0 0 var(--color-accent-2)}
+  & .row{border-top:1px solid var(--line)}
+  & .row:first-child{border-top:0}
+  & .row[data-task]{background:transparent}
+  & .row.sel{background:var(--blue-soft)}
+  & .check i{border:1.5px solid var(--color-muted);background:var(--color-cotton);box-shadow:var(--press-groove)}
+  /* Hecho: el único sitio donde se aprieta el coral (el estado resuelto) */
+  & .row.done .check i,& .check:active i{background:var(--color-accent-2);border-color:var(--color-accent-2);color:var(--color-cotton);box-shadow:inset 0 1px 2px oklch(var(--deep) / 0.25)}
+  & .row.done .t{color:var(--ink2)}
+  & .t{font-weight:500}
+  & .meta{color:var(--ink2)}
+  & .meta .late{color:var(--err-ink);font-weight:600}
+  & .tag{border-radius:6px;background:transparent;color:var(--ink-2, var(--color-ink-2));box-shadow:inset 0 0 0 1px var(--color-rule-2);font-weight:500;padding:0 8px}
+  & .star{color:var(--color-star)}
+  & .card.done{background:var(--color-paper-2)}
+
+  /* ---------- Filtros: una ranura en el papel con una ficha que va a la elegida ---------- */
+  & .pills{gap:2px;padding:4px;border-radius:var(--radius-groove);background:var(--color-paper-2);box-shadow:var(--press-groove);margin-block:0;width:max-content;max-width:100%}
+  & .pill{border:0;border-radius:var(--radius-ctl);background:transparent;box-shadow:none;font-weight:500;color:var(--ink2)}
+  & .pill:hover{color:var(--ink)}
+  & .pill[aria-pressed="true"]{background:var(--color-cotton);color:var(--ink);box-shadow:var(--edge-stock),var(--cast-stock);font-weight:600}
+  & .pill:active{transform:translateY(1px)}
+  & .chips button{border:0;border-radius:var(--radius-ctl);background:var(--color-cotton);box-shadow:var(--edge-stock),var(--cast-stock);font-weight:500}
+  & .chips button:hover{transform:translateY(-1px);box-shadow:var(--edge-stock),var(--cast-stock-lift)}
+  & .chips button[aria-pressed="true"]{background:var(--color-board);color:var(--color-board-type);box-shadow:var(--cast-stock)}
+  & .seg{border-radius:var(--radius-groove);background:var(--color-paper-2);box-shadow:var(--press-groove);border:0;padding:4px}
+  & .seg button{border:0;border-radius:var(--radius-ctl);background:transparent;box-shadow:none}
+  & .seg button[aria-pressed="true"]{background:var(--color-cotton);color:var(--ink);box-shadow:var(--edge-stock),var(--cast-stock)}
+
+  /* Pestañas de vista (Pendientes | Hechas) */
+  & .ftab{font-weight:500;color:var(--ink2)}
+  & .ftab[aria-selected="true"]{color:var(--ink);font-weight:600}
+  & .ftab .num{background:var(--color-paper-2);color:var(--ink2)}
+  & .ftab[aria-selected="true"] .num{background:var(--ink);color:var(--on-ink)}
+
+  /* ---------- Controles: fichas de cartulina que se hunden al tocarlas ---------- */
+  & .btn{border:0;border-radius:var(--radius-ctl);background:var(--color-board);color:var(--color-board-type);font-weight:600;min-height:46px;
+    text-shadow:0 -0.75px 0 var(--color-ink);box-shadow:var(--cast-stock);transition:transform var(--dur-short) var(--ease-out),box-shadow var(--dur-short) var(--ease-out)}
+  & .btn:hover{filter:none;transform:translateY(-1px);box-shadow:var(--cast-stock-lift)}
+  & .btn:active{transform:translateY(1px);box-shadow:none}
+  & .btn:disabled{background:var(--color-paper-3);color:var(--ink2);text-shadow:none;box-shadow:none;transform:none}
+  & .btn.sec{background:var(--color-cotton);color:var(--ink);text-shadow:0.5px 0.75px 0 var(--color-cotton);box-shadow:var(--edge-stock),var(--cast-stock)}
+  & .btn.sec:hover{box-shadow:var(--edge-stock),var(--cast-stock-lift)}
+  & .btn.sec:active{box-shadow:var(--edge-stock)}
+  & .link{color:var(--ink);text-decoration-color:var(--color-accent)}
+  & .link:hover{text-decoration-color:var(--color-accent-2)}
+  & .link.quiet{color:var(--ink2)}
+  & input[type=text],& input[type=search],& input[type=date],& input[type=time],& input[type=number],& input:not([type]),& select,& textarea{
+    border-radius:var(--radius-input);border:1px solid var(--color-rule-2);background:var(--color-cotton);box-shadow:inset 0 1px 2px oklch(var(--shade) / 0.08)}
+  & input:focus,& select:focus,& textarea:focus{border-color:var(--color-accent);box-shadow:0 0 0 3px var(--focus-ring);outline:none}
+  & label.f{font-weight:600}
+  & .help{color:var(--ink2)}
+
+  /* Botón +: la ficha oscura, la que más destaca */
+  & .fab{background:var(--color-board);color:var(--color-board-type);border:0;box-shadow:var(--cast-stock-lift)}
+  & .fab:active{transform:translateY(1px)}
+
+  /* ---------- Hojas y paneles ---------- */
+  & dialog{background:var(--color-cotton);box-shadow:var(--edge-stock),0 -12px 40px -16px oklch(var(--shade) / 0.35)}
+  & .grab{background:var(--color-rule-2)}
+  & .detail{background:var(--color-cotton);border-left:0;box-shadow:var(--edge-stock),-1px 0 0 var(--line)}
+  & .e-add{border:1.5px dashed var(--color-rule-2);border-radius:var(--radius-ctl)}
+  & .e-add:hover{border-style:solid;background:var(--color-paper)}
+  & .toasts .msg{background:var(--color-board);color:var(--color-board-type);border:0;box-shadow:var(--cast-stock-lift)}
+  & .toasts .msg button{color:var(--color-brand)}
+
+  /* ---------- Listados ---------- */
+  & .lgrid thead th{font-weight:600;color:var(--ink2)}
+  & .cell-tick{border:1.5px solid var(--color-muted);background:var(--color-cotton);box-shadow:var(--press-groove)}
+  & .cell-tick[aria-pressed="true"]{background:var(--color-accent-2);border-color:var(--color-accent-2);color:var(--color-cotton);box-shadow:inset 0 1px 2px oklch(var(--deep) / 0.25)}
+  & .lgrid td.num,& .lgrid tfoot td,& .summary b{font-family:var(--font-figures);font-variant-numeric:tabular-nums}
+
+  /* ---------- Menús propios (pick23) ---------- */
+  & .pk-pop{background:var(--color-cotton);border:0;box-shadow:var(--edge-stock),var(--cast-stock-lift)}
+}
+
+/* ---------- Ordenador: barra lateral en el segundo papel ---------- */
+@media (min-width:700px){
+  html:not([data-theme="classic"]){
+    & .side{background:var(--color-paper-2);border-right:1px solid var(--line);box-shadow:none}
+    & .detail{box-shadow:-1px 0 0 var(--line)}
+  }
+}
+
+/* ---------- Oscuro: la pizarra de Coral ---------- */
+:root[data-theme="dark"]{
+  --color-paper:oklch(20% 0.011 40); --color-paper-2:oklch(24% 0.012 40); --color-paper-3:oklch(27% 0.012 40);
+  --color-cotton:oklch(25.5% 0.012 42);
+  --color-ink:oklch(95% 0.006 70); --color-ink-2:oklch(86% 0.008 60); --color-muted:oklch(74% 0.012 55);
+  --color-rule:oklch(32% 0.012 42); --color-rule-2:oklch(40% 0.013 45);
+  --color-accent:oklch(74% 0.125 30); --color-accent-2:oklch(70% 0.14 30); --color-focus:oklch(74% 0.13 30);
+  --color-board:oklch(92% 0.008 70); --color-board-type:oklch(21% 0.012 38);
+  --shade:0% 0 0; --lit:100% 0 0;
+  --edge-stock:inset 0 1px 0 oklch(100% 0 0 / 0.06), 0 0 0 0.5px oklch(0% 0 0 / 0.5), 0 1px 0 oklch(0% 0 0 / 0.4);
+  --cast-stock:6px 5px 12px -6px oklch(0% 0 0 / 0.6);
+  --cast-stock-lift:12px 10px 20px -8px oklch(0% 0 0 / 0.6);
+  --press-groove:inset 1px 1.5px 3px oklch(0% 0 0 / 0.45), 0 0 0 0.5px oklch(0% 0 0 / 0.4);
+  --bg:var(--color-paper); --panel:var(--color-cotton); --line:var(--color-rule); --field:var(--color-rule-2);
+  --ink:var(--color-ink); --ink2:var(--color-muted);
+  --blue:var(--color-accent-2); --blue-soft:oklch(30% 0.04 30);
+  --sel:var(--color-brand); --on-ink:var(--color-board-type); --tick-line:var(--color-muted);
+}
+:root[data-theme="dark"] body::before{background:var(--bg)}
+html[data-theme="dark"] .btn{text-shadow:none}
+html[data-theme="dark"] .row.done .check i,html[data-theme="dark"] .cell-tick[aria-pressed="true"]{color:var(--on-coral-dark)}
+html[data-theme="dark"] .nv[aria-current="page"] .ic{color:var(--on-coral-dark)}
+
+@media (prefers-reduced-motion:reduce){
+  html:not([data-theme="classic"]) :is(.btn,.fab,.ticket,.spill,.gs-btn,.chips button,.pill){transition:none;transform:none!important}
+}

@@ -13,10 +13,10 @@
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" href="vendor/fuentes/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/fuentes/fuentes.css">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/sistema.css">
 <link rel="stylesheet" href="css/temas.css">
 <script src="pick23.js"></script>
 </head>
@@ -80,7 +80,7 @@
     <section id="v-tickets" hidden>
       <div id="tkTabs"></div>
       <div class="tools">
-        <input type="search" id="tkQ" placeholder="Busca por título, persona o nota" aria-label="Buscar tickets">
+        <input type="search" id="tkQ" placeholder="Busca por título, persona o nota" aria-label="Buscar casos">
       </div>
       <div id="tkList"></div>
     </section>
@@ -109,7 +109,7 @@
 
     <!-- DIFUSIÓN -->
     <section id="v-difusion" hidden>
-      <div class="tools"><input type="search" id="difQ" placeholder="Busca por título, destinatario o texto" aria-label="Buscar difusiones"></div>
+      <div class="tools"><input type="search" id="difQ" placeholder="Busca por título, destinatario o texto" aria-label="Buscar comunicados"></div>
       <div id="difList"></div>
     </section>
 
@@ -163,7 +163,7 @@
       </div>
       <div class="panel" data-sec="nombres">
         <h2>Nombres guardados</h2>
-        <p>Salen como sugerencia al escribir un nombre en Listados, Eventos, Recados, Préstamos y Difusión. Quita los que estén mal escritos.</p>
+        <p>Salen como sugerencia al escribir un nombre en Listados, Eventos, Recados, Préstamos y Comunicados. Quita los que estén mal escritos.</p>
         <div class="tag-list" id="peopleList"></div>
       </div>
       <div class="panel" data-sec="eventos">
@@ -223,6 +223,13 @@
 <div class="toasts" id="toast" aria-live="polite"></div>
 
 <dialog id="panelDlg" aria-label="Formulario"><div id="sheetHost"></div></dialog>
+<dialog id="dirtyDlg" aria-labelledby="dirtyT" aria-describedby="dirtyD">
+  <div class="sheet dirty">
+    <h2 id="dirtyT">¿Guardar los cambios?</h2>
+    <p id="dirtyD">Has cambiado algo en esta ficha y todavía no lo has guardado.</p>
+    <div class="dirty-b"><button class="btn" type="button" id="dirtySave">Guardar</button><button class="btn sec" type="button" id="dirtyDiscard">Descartar</button><button class="link quiet" type="button" id="dirtyKeep">Seguir editando</button></div>
+  </div>
+</dialog>
 <dialog id="gsDlg" aria-label="Buscar en toda la app">
   <div class="gs">
     <div class="gs-top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><input type="search" id="gsQ" placeholder="Buscar en toda la app" aria-label="Buscar en toda la app" autocomplete="off" enterkeyhint="search"><button class="link quiet" type="button" data-gs-close>Cerrar</button></div>
@@ -318,7 +325,7 @@
 
   <form class="sheet" id="tkNewForm" autocomplete="off">
     <div class="grab"></div>
-    <h2>Nuevo ticket</h2>
+    <h2>Nuevo caso</h2>
     <p class="lead">Para problemas que llevan tiempo o que dependen de otra persona. Irás apuntando cada paso.</p>
     <label class="f" for="tkTitle">Qué pasa</label>
     <input type="text" id="tkTitle" placeholder="Por ejemplo: La impresora de arriba no imprime" maxlength="120">
@@ -335,12 +342,12 @@
       <button type="button" data-rev="none" aria-pressed="false">Sin fecha</button>
     </div>
     <label class="switch"><input type="checkbox" id="tkStar"> Importante</label>
-    <button class="btn wide" type="submit">Abrir ticket</button>
+    <button class="btn wide" type="submit">Abrir caso</button>
   </form>
 
   <form class="sheet" id="tkForm" autocomplete="off">
     <div class="grab"></div>
-    <h2 id="tkHead">Ticket</h2>
+    <h2 id="tkHead">Caso</h2>
     <label class="f" for="tTitle">Qué pasa</label>
     <input type="text" id="tTitle" required maxlength="120">
     <label class="f" for="tDesc">Detalles</label>
@@ -363,9 +370,9 @@
     </div>
     <ul class="log" id="tLog"></ul>
     <div class="actions">
-      <button type="button" class="link" id="tDel">Borrar ticket</button>
+      <button type="button" class="link" id="tDel">Borrar caso</button>
       <div class="r">
-        <button type="button" class="btn sec" data-close>Cerrar</button>
+        <button type="button" class="btn sec" data-close>Cancelar</button>
         <button type="submit" class="btn">Guardar</button>
       </div>
     </div>
@@ -373,7 +380,7 @@
 
   <form class="sheet" id="difForm" autocomplete="off">
     <div class="grab"></div>
-    <h2>Nueva difusión</h2>
+    <h2>Nuevo comunicado</h2>
     <p class="lead">Apunta los mensajes que mandas a mucha gente a la vez, para saber qué se envió, a quién y cuándo.</p>
     <label class="f" for="difTitle">Título</label>
     <input type="text" id="difTitle" placeholder="Por ejemplo: Cierre por festivo" maxlength="100">
@@ -383,7 +390,7 @@
     <label class="f" for="difTxt">Texto</label>
     <textarea id="difTxt" placeholder="El mensaje tal como lo enviaste" maxlength="4000" style="min-height:120px"></textarea>
     <div class="two"><div><label class="f" for="difDate">Fecha de envío</label><input type="date" id="difDate"></div><div></div></div>
-    <button class="btn wide" type="submit">Guardar difusión</button>
+    <button class="btn wide" type="submit">Guardar comunicado</button>
   </form>
 
   <form class="sheet" id="resForm" autocomplete="off">
@@ -408,24 +415,34 @@
       <div><label class="f" for="eDate">Fecha límite</label><input type="date" id="eDate"></div>
       <div><label class="f" for="eTime">Hora</label><input type="time" id="eTime"></div>
     </div>
-    <label class="f" for="eRepeat">Repetir</label>
+    <div class="two">
+    <div><label class="f" for="eRepeat">Repetir</label>
     <select id="eRepeat">
       <option value="">No se repite</option>
       <option value="dia">Cada día</option>
       <option value="laborable">De lunes a viernes</option>
       <option value="semana">Cada semana</option>
       <option value="mes">Cada mes</option>
-    </select>
-    <p class="help" id="eRepeatHelp">Al marcarla como hecha, aparece la siguiente.</p>
-    <label class="f" for="eTag">Etiqueta</label>
-    <select id="eTag"></select>
+    </select></div>
+    <div><label class="f" for="eTag">Etiqueta</label>
+    <select id="eTag"></select></div>
+    </div>
+    <p class="help" id="eRepeatHelp" hidden>Al marcarla como hecha, aparece la siguiente.</p>
+    <div class="e-more" id="eMore">
+      <button type="button" class="e-add" data-reveal="eNotesBox">Añadir notas</button>
+      <button type="button" class="e-add" data-reveal="eStepsBox">Añadir pasos</button>
+    </div>
+    <div id="eNotesBox">
     <label class="f" for="eNotes">Notas</label>
     <textarea id="eNotes" placeholder="Detalles, teléfonos, a quién avisar…"></textarea>
+    </div>
+    <div id="eStepsBox">
     <label class="f" for="eSubIn">Pasos</label>
     <div class="subs" id="eSubs"></div>
     <div class="sub-add">
       <input type="text" id="eSubIn" placeholder="Añade un paso" maxlength="140">
       <button class="btn sec" type="button" id="eSubAdd">Añadir</button>
+    </div>
     </div>
     <label class="switch"><input type="checkbox" id="eStar"> Importante</label>
     <div class="actions">

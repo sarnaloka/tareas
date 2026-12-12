@@ -76,7 +76,10 @@ function openEdit(t){
   $('#eTag').value = t.tag || '';
   subDraft = (t.subs || []).map(x => ({ ...x }));
   renderSubs(); $('#eSubIn').value = '';
-  openPanel('editForm'); focusFirst('editForm');
+  /* Ficha corta: notas y pasos vacíos quedan plegados en un botón; la ayuda de repetir, solo si se repite */
+  eShow('eNotesBox', !!t.notes); eShow('eStepsBox', subDraft.length > 0);
+  $('#eRepeatHelp').hidden = !t.repeat;
+  openPanel('editForm'); if (!coarseMQ.matches) focusFirst('editForm');   // en el móvil no sale el teclado al abrir para editar
   $$('.row.sel').forEach(r => r.classList.remove('sel'));
   $$(`[data-task="${t.id}"]`).forEach(r => r.classList.add('sel'));
 }
@@ -112,6 +115,17 @@ function addSub(){
   subDraft.push({ id: uid(), text: v, done: false }); $('#eSubIn').value = ''; renderSubs(); $('#eSubIn').focus();
 }
 $('#eSubAdd').onclick = addSub;
+function eShow(id, on){
+  $('#' + id).hidden = !on;
+  const b = $(`#eMore [data-reveal="${id}"]`); b.hidden = on;
+  $('#eMore').hidden = ![...$$('#eMore [data-reveal]')].some(x => !x.hidden);
+}
+$('#eMore').addEventListener('click', e => {
+  const b = e.target.closest('[data-reveal]'); if (!b) return;
+  eShow(b.dataset.reveal, true);
+  $('#' + b.dataset.reveal).querySelector('textarea,input').focus();
+});
+$('#eRepeat').addEventListener('change', () => { $('#eRepeatHelp').hidden = !$('#eRepeat').value; });
 $('#eSubIn').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); addSub(); } });
 $('#eSubs').addEventListener('change', e => { const i = e.target.dataset.sub; if (i !== undefined){ subDraft[i].done = e.target.checked; renderSubs(); } });
 $('#eSubs').addEventListener('click', e => { const b = e.target.closest('[data-subx]'); if (b){ subDraft.splice(Number(b.dataset.subx), 1); renderSubs(); } });

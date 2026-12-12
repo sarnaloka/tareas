@@ -125,10 +125,12 @@ function ago(ts){
   return days <= 0 ? 'hoy' : days === 1 ? 'ayer' : `hace ${days} días`;
 }
 function renderTickets(){
-  const counts = { open: db.tickets.filter(t => t.status !== 'resuelto').length, esperando: db.tickets.filter(t => t.status === 'esperando').length, resuelto: db.tickets.filter(t => t.status === 'resuelto').length };
-  $('#tkTabs').innerHTML = ftabs('tk', [['open', 'Sin resolver', counts.open], ['esperando', 'Esperando', counts.esperando], ['resuelto', 'Resueltos', counts.resuelto]], tkFilter);
+  /* Pestañas que no se pisan: cada ticket está en una sola (Abiertos, Esperando o Resueltos) */
+  const isOpen = t => t.status !== 'resuelto' && t.status !== 'esperando';
+  const counts = { open: db.tickets.filter(isOpen).length, esperando: db.tickets.filter(t => t.status === 'esperando').length, resuelto: db.tickets.filter(t => t.status === 'resuelto').length };
+  $('#tkTabs').innerHTML = ftabs('tk', [['open', 'Abiertos', counts.open], ['esperando', 'Esperando', counts.esperando], ['resuelto', 'Resueltos', counts.resuelto]], tkFilter);
   const q = fold(tkQuery);
-  const pass = t => tkFilter === 'open' ? t.status !== 'resuelto' : t.status === tkFilter;
+  const pass = t => tkFilter === 'open' ? isOpen(t) : t.status === tkFilter;
   const list = db.tickets.filter(t => pass(t) && (!q || fold([t.title, t.desc, t.who, ...t.log.map(l => l.text)].join(' ')).includes(q)))
     .sort((a, b) => {
       if (tkFilter === 'resuelto') return (b.resolved || 0) - (a.resolved || 0);
@@ -138,7 +140,7 @@ function renderTickets(){
       return (a.review || '9999').localeCompare(b.review || '9999') || a.created - b.created;
     });
   if (!list.length){
-    $('#tkList').innerHTML = `<div class="empty"><p><b>${q ? 'No hay tickets con «' + esc(tkQuery.trim()) + '».' : tkFilter === 'resuelto' ? 'Todavía no has resuelto ningún ticket.' : 'No hay nada pendiente.'}</b></p><small>${q ? 'Prueba con otra palabra.' : 'Cuando algo se complique o dependa de otra persona, ábrelo con el botón +.'}</small></div>`;
+    $('#tkList').innerHTML = `<div class="empty"><p><b>${q ? 'No hay casos con «' + esc(tkQuery.trim()) + '».' : tkFilter === 'resuelto' ? 'Todavía no has resuelto ningún caso.' : tkFilter === 'esperando' ? 'No estás esperando a nadie.' : 'No hay casos abiertos.'}</b></p><small>${q ? 'Prueba con otra palabra.' : 'Cuando algo se complique o dependa de otra persona, ábrelo con el botón +.'}</small></div>`;
     return;
   }
   $('#tkList').innerHTML = list.map(t => {
@@ -181,7 +183,7 @@ $('#tkNewForm').onsubmit = e => {
   tkLog(t, who ? `Abierto. Esperando a ${who}.` : 'Abierto.', true);
   db.tickets.push(t); markFresh(t.id);
   e.target.reset(); setTkRev(3); save();
-  toast('ok', `Ticket #${t.num} abierto.`); doneCompose();
+  toast('ok', `Caso #${t.num} abierto.`); doneCompose();
 };
 function renderTkLog(t){
   $('#tLog').innerHTML = t.log.map(l => `<li class="${l.sys ? 'sys' : ''}"><small>${esc(stamp(l.at))}</small>${esc(l.text)}</li>`).join('');
@@ -189,7 +191,7 @@ function renderTkLog(t){
 function setTkStatus(st){ tkStatusDraft = st; $$('#tStatus [data-st]').forEach(b => b.setAttribute('aria-pressed', b.dataset.st === st)); }
 function openTicket(t){
   editingTk = t.id;
-  $('#tkHead').textContent = `Ticket #${t.num}`;
+  $('#tkHead').textContent = `Caso #${t.num}`;
   $('#tTitle').value = t.title; $('#tDesc').value = t.desc || ''; $('#tWho').value = t.who || '';
   $('#tRev').value = t.review || ''; $('#tStar').checked = !!t.star; $('#tLogIn').value = '';
   setTkStatus(t.status); renderTkLog(t);
@@ -219,12 +221,12 @@ $('#tkForm').onsubmit = e => {
   }
   Object.assign(t, { title, desc: $('#tDesc').value.trim(), who, review: $('#tRev').value || null, star: $('#tStar').checked, status: st, updated: Date.now() });
   closePanel(); save();
-  toast('ok', st === 'resuelto' ? `Ticket #${t.num} resuelto.` : `Guardado: ticket #${t.num}.`);
+  toast('ok', st === 'resuelto' ? `Caso #${t.num} resuelto.` : `Guardado: caso #${t.num}.`);
 };
 $('#tDel').onclick = () => {
   const i = db.tickets.findIndex(x => x.id === editingTk); if (i < 0) return;
   const [t] = db.tickets.splice(i, 1); closePanel(); save();
-  toast('warn', `Ticket #${t.num} borrado.`, () => { db.tickets.splice(i, 0, t); save(); });
+  toast('warn', `Caso #${t.num} borrado.`, () => { db.tickets.splice(i, 0, t); save(); });
 };
 
 /* ---------- Eventos ---------- */

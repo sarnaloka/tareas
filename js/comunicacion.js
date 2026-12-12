@@ -71,7 +71,7 @@ function renderDif(){
   const list = db.broadcasts.filter(b => !q || fold([b.title, b.to, b.text].join(' ')).includes(q))
     .sort((a, b) => b.date.localeCompare(a.date) || b.created - a.created);
   if (!list.length){
-    $('#difList').innerHTML = `<div class="empty"><p><b>${db.broadcasts.length ? 'No hay mensajes con «' + esc(difQuery.trim()) + '».' : 'Todavía no has apuntado ninguna difusión.'}</b></p><small>${db.broadcasts.length ? 'Prueba con otra palabra.' : 'Cuando mandes un mensaje a mucha gente, apúntalo aquí con el botón +.'}</small></div>`;
+    $('#difList').innerHTML = `<div class="empty"><p><b>${db.broadcasts.length ? 'No hay mensajes con «' + esc(difQuery.trim()) + '».' : 'Todavía no has apuntado ningún comunicado.'}</b></p><small>${db.broadcasts.length ? 'Prueba con otra palabra.' : 'Cuando mandes un mensaje a mucha gente, apúntalo aquí con el botón +.'}</small></div>`;
     return;
   }
   $('#difList').innerHTML = list.map(b => {
@@ -118,9 +118,9 @@ $('#difList').addEventListener('click', async e => {
   } else if (e.target.closest('[data-reuse]')){
     openComposer();
     $('#difTitle').value = b.title; $('#difTo').value = b.to; $('#difTxt').value = b.text; $('#difDate').value = today();
-    toast('ok', 'Copiado en «Nueva difusión». Cambia lo que haga falta y guárdalo.');
+    toast('ok', 'Copiado en «Nuevo comunicado». Cambia lo que haga falta y guárdalo.');
   } else if (e.target.closest('[data-del]')){
     const i = db.broadcasts.indexOf(b); db.broadcasts.splice(i, 1); save();
-    toast('warn', 'Difusión borrada.', () => { db.broadcasts.splice(i, 0, b); save(); });
+    toast('warn', 'Comunicado borrado.', () => { db.broadcasts.splice(i, 0, b); save(); });
   }
 });

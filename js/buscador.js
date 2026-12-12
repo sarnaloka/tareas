@@ -7,7 +7,7 @@ function gsSources(){
   add('Tareas', db.tasks.map(t => ({ t: t.title, s: [t.done ? 'Hecha' : t.due ? 'Para ' + dayWord(t.due) : 'Sin fecha', t.tag, t.notes].filter(Boolean).join(' · '), h: [t.title, t.notes, t.tag], go: () => { go(t.done ? 'todas' : 'todas'); setTimeout(() => openEdit(t), 150); } })));
   add('Recados', db.messages.map(m => ({ t: `Para ${m.para}`, s: [m.de ? 'De ' + m.de : '', m.text, m.delivered ? 'Entregado' : 'Sin entregar'].filter(Boolean).join(' · '), h: [m.para, m.de, m.text, m.tel], go: () => gsFlash('recados', `[data-msg="${m.id}"]`) })));
   add('Préstamos', db.loans.map(l => ({ t: l.que, s: [l.quien, l.returned ? 'Devuelto' : 'Prestado'].join(' · '), h: [l.que, l.quien], go: () => gsFlash('prestamos', `[data-loan="${l.id}"]`) })));
-  add('Tickets', db.tickets.map(t => ({ t: `#${t.num} ${t.title}`, s: [t.who, t.resolved ? 'Resuelto' : t.status === 'esperando' ? 'Esperando' : 'Abierto'].filter(Boolean).join(' · '), h: [t.title, t.desc, t.who, '#' + t.num], go: () => { go('tickets'); setTimeout(() => openTicket(t), 150); } })));
+  add('Casos', db.tickets.map(t => ({ t: `#${t.num} ${t.title}`, s: [t.who, t.resolved ? 'Resuelto' : t.status === 'esperando' ? 'Esperando' : 'Abierto'].filter(Boolean).join(' · '), h: [t.title, t.desc, t.who, '#' + t.num], go: () => { go('tickets'); setTimeout(() => openTicket(t), 150); } })));
   add('Eventos', db.events.map(ev => ({ t: `${ev.typeName}: ${ev.person}`, s: [stamp(ev.at), ev.note].filter(Boolean).join(' · '), h: [ev.person, ev.typeName, ev.note, ...Object.values(ev.f || {})], go: () => gsFlash('eventos', `[data-ev="${ev.id}"]`) })));
   const lr = [];
   db.lists.forEach(l => {
@@ -15,7 +15,7 @@ function gsSources(){
     (l.rows || []).forEach(r => lr.push({ t: r.name, s: 'En ' + l.name + (r.note ? ' · ' + r.note : ''), h: [r.name, r.note, l.name, ...Object.values(r.v || {}).filter(v => typeof v === 'string')], go: () => { curList = l.id; editingList = false; listQuery = ''; listFilter = 'all'; gsFlash('listados', `[data-lrow="${r.id}"]`); } }));
   });
   add('Listados', lr);
-  add('Difusión', db.broadcasts.map(b => ({ t: b.title, s: [b.to, b.date ? dayWord(b.date) : ''].filter(Boolean).join(' · '), h: [b.title, b.text, b.to], go: () => gsFlash('difusion', `[data-dif="${b.id}"]`) })));
+  add('Comunicados', db.broadcasts.map(b => ({ t: b.title, s: [b.to, b.date ? dayWord(b.date) : ''].filter(Boolean).join(' · '), h: [b.title, b.text, b.to], go: () => gsFlash('difusion', `[data-dif="${b.id}"]`) })));
   add('Respuestas', db.replies.map(r => ({ t: r.title, s: (r.es || '').slice(0, 80), h: [r.title, r.es, r.ca], go: () => gsFlash('respuestas', `[data-reply="${r.id}"]`) })));
   try {
     const F = JSON.parse(localStorage.getItem('fest.data') || 'null');
@@ -45,7 +45,7 @@ let gsItems = [], gsSel = 0;
 function gsRun(){
   const raw = $('#gsQ').value, qs = fold(raw).split(' ').filter(Boolean);
   gsItems = []; gsSel = 0;
-  if (!qs.length){ $('#gsRes').innerHTML = `<p class="gs-hint">Busca un nombre, una clase, un número de ticket o cualquier palabra. Mira en tareas, recados, préstamos, tickets, eventos, listados, difusión, respuestas, el festival y el horario.</p>`; return; }
+  if (!qs.length){ $('#gsRes').innerHTML = `<p class="gs-hint">Busca un nombre, una clase, un número de caso o cualquier palabra. Mira en tareas, recados, préstamos, casos, eventos, listados, comunicados, respuestas, el festival y el horario.</p>`; return; }
   let h = '';
   gsSources().forEach(([grp, items]) => {
     const hit = items.filter(it => { const f = fold(it.h.filter(Boolean).join(' ') + ' ' + it.t); return qs.every(q => f.includes(q)); });

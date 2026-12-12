@@ -76,7 +76,7 @@ tr.s23-drag > *{box-shadow:none!important;border-top:1px solid #c9cff5!important
 .ftabs{position:relative;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #d6dde4;margin:0 0 14px;padding:0 2px}
 .ftabs::-webkit-scrollbar{display:none}
 .ftab{flex:none;display:inline-flex;align-items:center;gap:7px;border:0;background:none;padding:10px 12px 12px;font:inherit;font-size:15.5px;color:#5d6b79;white-space:nowrap;cursor:pointer;border-radius:10px 10px 0 0;transition:color .2s,background .2s;-webkit-tap-highlight-color:transparent}
-.ftab .num{font-size:12.5px;min-width:22px;text-align:center;padding:1px 7px;border-radius:99px;background:rgba(27,39,51,.07);color:#5d6b79;font-weight:400;transition:background .3s,color .3s}
+.ftab .num{font-size:12.5px;min-width:22px;text-align:center;padding:1px 7px;border-radius:99px;background:rgba(27,39,51,.07);color:#46525f;font-weight:400;transition:background .3s,color .3s}
 .ftab[aria-selected="true"]{color:#1b2733;font-weight:700}
 .ftab[aria-selected="true"] .num{background:#1b2733;color:#fff}
 .ftab .num.warn{background:#fbe4de;color:#a3321e}
