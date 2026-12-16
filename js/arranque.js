@@ -11,7 +11,7 @@ document.addEventListener('keydown', e => {
   if (e.target.closest('input,textarea,select') || $('#panelDlg').open || $('#moreDlg').open || $('#newsDlg').open || $('#gsDlg').open) return;
   if (e.key === 'n' || e.key === 'N'){ e.preventDefault(); openComposer(); }
   else if (e.key === '/'){ const sInput = $('#v-' + tab + ' input[type=search]'); e.preventDefault(); if (sInput) sInput.focus(); else openSearch(); }
-  else if (/^[1-6]$/.test(e.key)){ const a = AREAS[Number(e.key) - 1]; e.preventDefault(); go(lastPage[a.id] || a.pages[0]); }
+  else if (/^[1-7]$/.test(e.key)){ const a = AREAS[Number(e.key) - 1]; e.preventDefault(); go(lastPage[a.id] || a.pages[0]); }
   /* Listas de tareas con teclado: j/k bajan y suben, x marca hecha, e o Intro abre para editar */
   else if (e.key === 'j' || e.key === 'k'){
     const rows = kbRows(); if (!rows.length) return;

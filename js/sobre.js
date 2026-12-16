@@ -1,8 +1,13 @@
 /* /23 · Sobre /23 y pantalla de novedades */
 /* ---------- Sobre este software ---------- */
-const APP_VERSION = '2.8.1', APP_DATE = '2026-12-12';
+const APP_VERSION = '2.9.0', APP_DATE = '2026-12-16';
 /* Cada versión: nuevo (lo que no había), mejor (lo que ya había y ahora va mejor), arreglado (fallos corregidos) */
 const CHANGELOG = [
+  { v: '2.9.0', d: 'diciembre de 2026',
+    nuevo: ['Horas: personal de recepción. En Ajustes → Personal de recepción apuntas a quien ficha pero no da clase, con su turno de cada día (y desde cuándo cambia). Sus horas salen en el resumen del mes, en el Excel de la gestoría (hojas «Recepción») y se comparan con el fichaje de Bixpe.',
+      'Listados: botón «Copiar» para pegar el listado en WhatsApp, con ✅ para quien lo tiene todo, ⬜ para quien no y el recuento al final.'],
+    mejor: ['Listados tiene su propio botón en la barra de abajo y en el menú del ordenador; ya no está dentro de Comunicación.',
+      'Horas: en los avisos de fichaje, la columna de lo esperado se llama «Previsto», porque ya no son solo clases.'] },
   { v: '2.8.1', d: 'diciembre de 2026',
     mejor: ['La app pesa menos: ya no guarda la letra antigua, que no se usaba desde el diseño nuevo.',
       'Caja, Horas y Festival en modo oscuro usan los mismos colores que el resto de /23 en todos sus rincones.'] },

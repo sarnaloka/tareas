@@ -130,6 +130,7 @@ tr.dim td{color:var(--soft)}tr.dayh td{background:#f5f7fa;font-weight:700;paddin
  <div class="panel"><div class="step">Paso 2</div><h2>Desglose por profe <small class="help" id="dmes"></small></h2>
   <div class="scroll"><table id="dsg"></table></div>
   <div class="help">Solo días confirmados. Horario + puntuales + sustituciones que hace − ausencias − clases que le sustituyen − festivos = horas hechas.</div></div>
+ <div class="panel" id="rcpPanel" hidden><h2>Recepción <small class="help" id="rcpMes"></small></h2><div class="help" style="margin:0 0 8px">Horas del turno en los días confirmados, frente a lo fichado en Bixpe.</div><div class="scroll"><table id="rcpTab"></table></div></div>
  <div class="panel"><div class="step">Paso 3</div><h2>Comprueba el esperado <small class="help" id="emes"></small></h2>
   <div class="scroll"><table id="exp"></table></div>
   <div id="expw"></div><div class="help">Esperado = horas de los días confirmados + las clases que quedan este mes (sin festivos). Los días pasados sin confirmar no cuentan.</div></div>
@@ -160,6 +161,8 @@ tr.dim td{color:var(--soft)}tr.dayh td{background:#f5f7fa;font-weight:700;paddin
  <div class="sec"><h2>Envío de horas</h2><label for="send">Día del mes en que envías las horas</label><input type="text" id="send" inputmode="numeric" style="max-width:100px"><div class="help">Se usa en la cuenta atrás de la cabecera.</div></div>
  <div class="sec"><h2>Días festivos</h2><div class="help" style="margin:0 0 8px">Las clases de estos días no suman horas. Si un festivo sí hubo clase, ponla como «Ha venido» ese día.</div>
   <div class="btns" style="margin-top:0"><input type="date" id="fdate" style="width:auto"><input type="text" id="fname" placeholder="Nombre (opcional)" style="width:auto;flex:1;min-width:160px"><button id="fadd">Añadir festivo</button></div><div id="flist" style="margin-top:10px"></div></div>
+ <div class="sec"><h2>Personal de recepción</h2><div class="help" style="margin:0 0 8px">Para quien ficha pero no da clase. Una línea por persona: nombre ; días y horas. Días: L, M, X, J, V, S, D o un rango como L-V. Si el turno cambia, añade otra línea con «desde» y la fecha. Suman en el resumen, en el Excel y en los fichajes.</div><textarea id="rcpI" rows="4" placeholder="Recepción tarde ; L-V 16:00-21:00 ; S 9:00-14:00
+Recepción tarde ; L-J 16:00-20:00 ; desde 01/02/2027"></textarea><div id="rcpW"></div></div>
  <div class="sec"><h2>Salas</h2><label for="salasI">Salas de la escuela (separadas por comas)</label><input type="text" id="salasI" placeholder="Sala 1, Sala 2, Sala grande"><div id="salasW"></div><div id="salasT" style="margin-top:10px"></div></div>
  <div class="sec"><h2>Calendario del curso</h2><div class="help" style="margin:0 0 8px">Pega el calendario de la escuela, por ejemplo el correo a las familias. Reconoce el inicio y el final de curso, las vacaciones, los festivos y los días de libre disposición, y los marca como no lectivos. Los festivales no se marcan.</div>
   <div id="curso"></div><textarea id="calT" spellcheck="false" style="height:220px;margin-top:10px;font:14px/1.4 inherit"></textarea><div class="btns"><button id="calR">Leer calendario</button></div><div id="calP"></div></div>
@@ -267,7 +270,7 @@ function renderHoy(){
  h+='<div class="chipsum"><span class="cs">'+plural(cs.length,"clase","clases")+" · "+fh(tot)+' h</span>'+(na?'<span class="cs bad">'+plural(na,"ausencia","ausencias")+"</span>":"")+(ns?'<span class="cs sub">'+plural(ns,"sustitución","sustituciones")+"</span>":"")+"</div>";
  h+='<div class="cgrid">'+cs.map(function(c){return clsHTML(c,k,nowM)}).join("")+"</div>"+addB;
  if(bx.days[k]&&k<iso(new Date())){var R1=bxRows(d,d),rr=R1.rows.filter(function(r){return r.e||r.f||r.kd!=="ok"});
-  h+='<div class="fxd"><div class="head" style="margin-bottom:6px"><h3 style="margin:0">Fichajes de Bixpe</h3><button class="sm" data-gofic="'+k+'">Ver en Fichajes</button></div>'+R1.sugs.map(function(s){return sugHTML(s,false)}).join("")+(rr.length?'<div class="scroll"><table><tr><th>Profe</th><th class="r">Clases</th><th class="r">Fichado</th><th class="r">Diferencia</th><th>Aviso</th><th></th></tr>'+rr.map(bxRowHTML).join("")+"</table></div>":'<div class="help">Nadie tenía clase ni ha fichado.</div>')+"</div>"}
+  h+='<div class="fxd"><div class="head" style="margin-bottom:6px"><h3 style="margin:0">Fichajes de Bixpe</h3><button class="sm" data-gofic="'+k+'">Ver en Fichajes</button></div>'+R1.sugs.map(function(s){return sugHTML(s,false)}).join("")+(rr.length?'<div class="scroll"><table><tr><th>Persona</th><th class="r">Previsto</th><th class="r">Fichado</th><th class="r">Diferencia</th><th>Aviso</th><th></th></tr>'+rr.map(bxRowHTML).join("")+"</table></div>":'<div class="help">Nadie tenía clase ni ha fichado.</div>')+"</div>"}
  else if(bx.last&&k<iso(new Date())&&cs.length)h+='<div class="help fxd">Este día no viene en el último Excel de Bixpe que importaste.</div>';
  h+='<label for="dnote">Nota del día (opcional)</label><input type="text" id="dnote" data-n="'+k+'" placeholder="Por ejemplo: Leo llegó tarde" value="'+esc(notes[k]||"")+'">';
  var by={},t2=0;cs.forEach(function(c){if(stOf(k,c)==="fes")return;t2+=c.h;trimmed(c).forEach(function(n){by[n]=(by[n]||0)+c.h})});var top=Object.keys(by).sort(function(a,b){return by[b]-by[a]})[0];
@@ -309,7 +312,7 @@ function renderInc(ms,me,mn){var L=incidents(ms,me),h="",me2=monthEnd(ms),U=me2?
  $("incBox").innerHTML=h}
 function desglose(a,b){var T=[0,0,0,0,0,0,0,0];var rows=allNames().map(function(n){var s=stats(n,a,b),v=[s.reg,s.px,s.sub,s.aus,s.out,s.fes,s.can,s.done+s.sub];return{n:n,s:s,v:v}}).filter(function(r){return r.v.some(function(x){return x>0})});
  rows.forEach(function(r){r.v.forEach(function(x,i){T[i]+=x})});return{rows:rows,tot:T}}
-function renderDsg(ms,me,mn){var P=prevMap(ms),pc=Object.keys(conf).filter(function(k){return k>=iso(P.a)&&k<iso(ms)}).length;$("dmes").textContent="· "+mn+(P.has?" · comparado con "+P.a.toLocaleDateString("es-ES",{month:"long"})+" ("+plural(pc,"día confirmado","días confirmados")+")":"");
+function renderDsg(ms,me,mn){renderRcp(ms,me,mn);var P=prevMap(ms),pc=Object.keys(conf).filter(function(k){return k>=iso(P.a)&&k<iso(ms)}).length;$("dmes").textContent="· "+mn+(P.has?" · comparado con "+P.a.toLocaleDateString("es-ES",{month:"long"})+" ("+plural(pc,"día confirmado","días confirmados")+")":"");
  var RT=anyRate(),cmp=function(cur,pv){if(!P.has)return'<td class="r z">–</td>';var df=cur-pv;return'<td class="r">'+fh(pv)+' h <small class="'+(df>0?"up":df<0?"dn":"help")+'">'+(df>0?"+"+fh(df)+" h":df<0?"−"+fh(-df)+" h":"=")+"</small></td>"},D=desglose(ms,me),sg=["","","+","−","−","−","−",""],cl=["","","p","m","m","m","m",""];
  if(!D.rows.length){$("dsg").innerHTML='<tr><td class="empty">Aún no hay días confirmados en '+esc(mn)+".</td></tr>";return}
  var c=function(x,i){return'<td class="r '+(x?cl[i]:"z")+'">'+(x?(i===7?"<b>":"")+sg[i]+fh(x)+" h"+(i===7?"</b>":""):"–")+"</td>"},im=function(n,h){var r=rateOf(n);return RT?'<td class="r">'+(r?money(h*r):'<span class="z">–</span>')+"</td>":""},ti=0,ps=Object.keys(P.m).reduce(function(s,k){return s+P.m[k]},0);
@@ -437,15 +440,41 @@ $("sh").addEventListener("change",function(e){var t=e.target;if(t.getAttribute("
 
 /* ---------- fichajes Bixpe ---------- */
 function nrm(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
-function autoMap(full){var f=nrm(full).split(/\s+/)[0],ns=allNames(),one=function(a){return a.length===1?a[0]:null};
+function autoMap(full){var f=nrm(full).split(/\s+/)[0],ns=peopleNames(),one=function(a){return a.length===1?a[0]:null};
  return one(ns.filter(function(n){return nrm(n)===f}))||one(ns.filter(function(n){var a=nrm(n);return f.indexOf(a)===0||a.indexOf(f)===0}))||one(ns.filter(function(n){var a=nrm(n),i=0;while(i<a.length&&a[i]===f[i])i++;return i>=3}))||""}
 function bxProfe(full){return Object.prototype.hasOwnProperty.call(bxmap,full)?bxmap[full]:autoMap(full)}
 function bxOf(n){return Object.keys(bx.p).filter(function(f){return bxProfe(f)===n})}
 function fmin(m){m=Math.round(m);var s=m<0?"−":"",a=Math.abs(m),h=Math.floor(a/60),r=a%60;return s+(h?h+" h"+(r?" "+r+" min":""):r+" min")}
-function expOn(n,k){var m=0,pend=[];classesOn(k).forEach(function(c){var r=rec[k+"|"+c.n]||{};credit(c,r,k).forEach(function(x){if(x[0]===n)m+=x[1]*60});if(isAlt(c)&&stOf(k,c)==="ok"&&!r.p&&trimmed(c).indexOf(n)>-1)pend.push(c.n)});return{m:m,pend:pend}}
+function expOn(n,k){var m=isRcp(n)?rcpMin(n,k):0,pend=[];classesOn(k).forEach(function(c){var r=rec[k+"|"+c.n]||{};credit(c,r,k).forEach(function(x){if(x[0]===n)m+=x[1]*60});if(isAlt(c)&&stOf(k,c)==="ok"&&!r.p&&trimmed(c).indexOf(n)>-1)pend.push(c.n)});return{m:m,pend:pend}}
+/* ---------- personal de recepción ---------- */
+var DLET={L:0,M:1,X:2,J:3,V:4,S:5,D:6};
+function rcpParse(txt){var out={},warn=[];String(txt||"").split(/\n/).forEach(function(line,li){line=line.trim();if(!line||line.charAt(0)==="#")return;
+  var parts=line.split(";").map(function(x){return x.trim()}).filter(Boolean),name=parts.shift();if(!name){warn.push("Línea "+(li+1)+": falta el nombre.");return}
+  var v={f:"2000-01-01",d:[[],[],[],[],[],[],[]]},ok=false;
+  parts.forEach(function(p){var m=p.match(/^desde\s+(\d{1,2})\/(\d{1,2})\/(\d{4})$/i);if(m){v.f=m[3]+"-"+pad(+m[2])+"-"+pad(+m[1]);return}
+   var dm=p.match(/^([LMXJVSD](?:\s*[-,]\s*[LMXJVSD])*)\s+(.+)$/i);if(!dm){warn.push("Línea "+(li+1)+": no entiendo «"+p+"».");return}
+   var days=[],spec=dm[1].toUpperCase().replace(/\s/g,"");spec.split(",").forEach(function(seg){var r=seg.split("-");if(r.length===2){for(var i=DLET[r[0]];i<=DLET[r[1]];i++)days.push(i)}else days.push(DLET[seg])});
+   var rs=[];dm[2].split(/[,y]+/).forEach(function(t){var h=t.trim().match(/^(\d{1,2})(?:[:.](\d{2}))?\s*-\s*(\d{1,2})(?:[:.](\d{2}))?$/);if(h){var a=+h[1]*60+(+h[2]||0),b=+h[3]*60+(+h[4]||0);if(b>a)rs.push([a,b])}});
+   if(!rs.length){warn.push("Línea "+(li+1)+": faltan las horas en «"+p+"» (por ejemplo 16:00-21:00).");return}
+   days.forEach(function(d){if(d!=null)v.d[d]=v.d[d].concat(rs)});ok=true});
+  if(ok)(out[name]=out[name]||[]).push(v)});
+ Object.keys(out).forEach(function(n){out[n].sort(function(a,b){return a.f<b.f?-1:a.f>b.f?1:0})});return{p:out,w:warn}}
+var RCP=rcpParse(CFG.rcpTxt).p;
+function rcpNames(){return Object.keys(RCP).sort()}
+function isRcp(n){return Object.prototype.hasOwnProperty.call(RCP,n)}
+function rcpTurn(n,k){var vs=RCP[n]||[],v=null;vs.forEach(function(x){if(x.f<=k)v=x});if(!v||fest[k])return[];return v.d[wdOf(pdt(k))]||[]}
+function rcpMin(n,k){return rcpTurn(n,k).reduce(function(s,r){return s+r[1]-r[0]},0)}
+function rcpTxt(n,k){return rcpTurn(n,k).map(function(r){return pad(Math.floor(r[0]/60))+":"+pad(r[0]%60)+"–"+pad(Math.floor(r[1]/60))+":"+pad(r[1]%60)}).join(", ")}
+function peopleNames(){var o={};allNames().forEach(function(n){o[n]=1});rcpNames().forEach(function(n){o[n]=1});return Object.keys(o).sort()}
+function bxFich(n,k){var f=0;bxOf(n).forEach(function(x){var v=bx.p[x][k];if(v!=null)f+=v});return f}
+function rcpSum(n,a,b){var t={e:0,f:0,dias:0,det:[]};for(var d=new Date(a);d<=b;d=add(d,1)){var k=iso(d);if(!conf[k])continue;var e=rcpMin(n,k),f=bxFich(n,k);if(!e&&!f)continue;t.e+=e;t.f+=f;if(e)t.dias++;t.det.push({k:k,d:d,tx:rcpTxt(n,k),e:e,f:f})}return t}
+function renderRcp(ms,me,mn){var ns=rcpNames(),P=$("rcpPanel");if(!P)return;P.hidden=!ns.length;if(!ns.length)return;$("rcpMes").textContent="· "+mn;var hasBx=Object.keys(bx.p).length>0,TE=0,TF=0;
+ $("rcpTab").innerHTML='<tr><th>Persona</th><th class="r">Días de turno</th><th class="r">Horas de turno</th>'+(hasBx?'<th class="r">Fichado</th><th class="r">Diferencia</th>':"")+"</tr>"+ns.map(function(n){var t=rcpSum(n,ms,me);TE+=t.e;TF+=t.f;var df=t.f-t.e;
+  return"<tr><td>"+av(n)+" "+esc(n)+'</td><td class="r">'+(t.dias||"–")+'</td><td class="r"><b>'+fh(t.e/60)+" h</b></td>"+(hasBx?'<td class="r">'+fh(t.f/60)+' h</td><td class="r"><small class="'+(df>0?"up":df<0?"dn":"help")+'">'+(df>0?"+":df<0?"−":"")+fh(Math.abs(df)/60)+" h</small></td>":"")+"</tr>"}).join("")+
+  "<tfoot><tr><td>Total</td><td></td><td class=\"r\"><b>"+fh(TE/60)+" h</b></td>"+(hasBx?'<td class="r">'+fh(TF/60)+" h</td><td></td>":"")+"</tr></tfoot>"}
 function nlOf(n){return +((CFG.nl||{})[n])||0}
 function bxRows(ms,me){var out=[],weeks=[],sugs=[],td=iso(new Date()),tol=+CFG.tol||0,pzT=+CFG.pz||0,miss={},wk={};
- var who={};allNames().forEach(function(n){who[n]=1});Object.keys(bx.p).forEach(function(f){var n=bxProfe(f);if(n)who[n]=1});var W=Object.keys(who).sort();
+ var who={};peopleNames().forEach(function(n){who[n]=1});Object.keys(bx.p).forEach(function(f){var n=bxProfe(f);if(n)who[n]=1});var W=Object.keys(who).sort();
  for(var d=new Date(ms);d<=me;d=add(d,1)){var k=iso(d);if(!bx.days[k]||k>=td)continue;var dayR=[];
   W.forEach(function(n){var e=expOn(n,k),fs=bxOf(n),hasV=false,f=0,pz=0,nl=nlOf(n);
    fs.forEach(function(x){var v=bx.p[x][k];if(v!=null){hasV=true;f+=v}var z=((bx.pz||{})[x]||{})[k];if(z)pz+=z});
@@ -453,6 +482,7 @@ function bxRows(ms,me){var out=[],weeks=[],sugs=[],td=iso(new Date()),tol=+CFG.t
    if(nl&&wdOf(d)<6){var mk=iso(monday(d)),o=wk[mk+"|"+n]=wk[mk+"|"+n]||{w:mk,n:n,e:0,f:0,c:0};o.e+=e.m;o.f+=f;o.c++}
    if(!e.m&&!f&&!e.pend.length)return;
    var kd,tx;if(e.m>0&&f<=0){kd="nof";tx=hasV?"Fichaje de 0 min: revisa entrada y salida":"Sin fichar: hay que fichar este día"}
+   else if(!e.m&&f>0&&isRcp(n)){kd="extra";tx="Ha fichado un día sin turno"}
    else if(!e.m&&f>0){kd="extra";tx=e.pend.length?"Ha fichado; falta elegir quién da "+e.pend.join(", "):"Ha fichado sin clase (¿sustitución sin apuntar?)"}
    else{var df=f-e.m;kd=df>tol?"mas":df<-tol?"menos":"ok";tx=kd==="mas"?"Ha fichado "+fmin(df)+" de más":kd==="menos"?"Ha fichado "+fmin(-df)+" de menos":"Cuadra"}
    if(nl&&(kd==="mas"||(kd==="extra"&&!e.pend.length))){kd="ok";tx="Cuadra (tiene otras tareas; se revisa por semanas)"}
@@ -493,7 +523,7 @@ function renderFic(ms,me,mn){
   if(R.sugs.length)h+='<h3 style="margin-top:4px">Posibles sustituciones</h3>'+R.sugs.map(function(s){return sugHTML(s,true)}).join("");
   var M=Object.keys(R.miss);if(M.length)h+='<div class="note warn" style="margin:12px 0">No aparecen en Bixpe (o falta emparejarlos abajo): '+esc(M.map(function(n){return n+" ("+plural(R.miss[n],"día","días")+" con clase)"}).join(", "))+"</div>";
   var sh=bxAll?rows:bad,lk="";
-  h+=sh.length?'<h3>Por días</h3><div class="scroll"><table><tr><th>Profe</th><th class="r">Clases</th><th class="r">Fichado</th><th class="r">Diferencia</th><th>Aviso</th><th></th></tr>'+sh.map(function(r){var hd="";
+  h+=sh.length?'<h3>Por días</h3><div class="scroll"><table><tr><th>Persona</th><th class="r">Previsto</th><th class="r">Fichado</th><th class="r">Diferencia</th><th>Aviso</th><th></th></tr>'+sh.map(function(r){var hd="";
    if(r.k!==lk){lk=r.k;var nb=bad.filter(function(x){return x.k===r.k}).length;hd='<tr class="dayh"><td colspan="5">'+esc(longDate(pdt(r.k)))+(bxIgn[r.k+"|*"]?' <small class="help">· día ignorado</small>':"")+'</td><td class="r">'+(wdOf(pdt(r.k))<6?'<button class="sm" data-day="'+r.k+'">Abrir día</button> ':"")+(bxIgn[r.k+"|*"]?'<button class="sm" data-bxu="'+r.k+'|*">No ignorar el día</button>':nb>1?'<button class="sm" data-bxi="'+r.k+'|*">Ignorar todo el día</button>':"")+"</td></tr>"}
    return hd+bxRowHTML(r)}).join("")+"</table></div>":(bxAll?"":'<div class="note ok" style="margin:0">Sin avisos por días: lo fichado cuadra con las clases (margen de '+(+CFG.tol||0)+" min).</div>");
   var ws=bxAll?R.weeks:wb;
@@ -504,7 +534,7 @@ function renderFic(ms,me,mn){
  var T={};rows.forEach(function(r){if(r.kd==="pau"){if(!r.ig)(T[r.n]=T[r.n]||{e:0,f:0,a:0,o:0}).a++;return}var x=T[r.n]=T[r.n]||{e:0,f:0,a:0,o:0};x.e+=r.e;x.f+=r.f;if(r.kd!=="ok"&&!r.ig)x.a++});
  R.weeks.forEach(function(w){var x=T[w.n]=T[w.n]||{e:0,f:0,a:0,o:0};x.o+=w.o;if(w.kd!=="ok"&&!w.ig)x.a++});var tn=Object.keys(T).sort();
  $("bxTot").innerHTML=tn.length?'<div class="scroll"><table><tr><th>Profe</th><th class="r">Horas de clase</th><th class="r">Otras tareas<br><small>h por semana</small></th><th class="r">Fichado</th><th class="r">Diferencia</th><th class="r">Avisos</th><th></th></tr>'+tn.map(function(n){var x=T[n],df=x.f-x.e-x.o;return"<tr><td>"+av(n)+" "+esc(n)+'</td><td class="r">'+fmin(x.e)+(x.o?' <small class="help">+ '+fmin(x.o)+"</small>":"")+'</td><td class="r"><input type="text" class="nli" data-nl="'+esc(n)+'" inputmode="decimal" value="'+(nlOf(n)?fh(nlOf(n)):"")+'" placeholder="0" aria-label="Horas de otras tareas a la semana de '+esc(n)+'"></td><td class="r">'+fmin(x.f)+'</td><td class="r">'+(df>0?"+":"")+fmin(df)+'</td><td class="r">'+(x.a||"–")+'</td><td class="r">'+(x.a?'<button class="sm" data-msg="'+esc(n)+'">Copiar mensaje</button>':"")+"</td></tr>"}).join("")+'</table></div><div id="msgm" role="status"></div><div class="help">Solo días ya pasados que vienen en el archivo de Bixpe. «Otras tareas»: horas a la semana que hace fuera de clase (recepción, limpieza…). Con ellas no se avisa cada día de que ficha de más; se revisa la semana entera. No cambian lo que se paga.</div>':'<div class="empty">Sin datos.</div>';
- var fs=Object.keys(bx.p).sort(function(a,b){return a.localeCompare(b)}),ns=allNames();
+ var fs=Object.keys(bx.p).sort(function(a,b){return a.localeCompare(b)}),ns=peopleNames();
  $("bxMap").innerHTML=fs.length?'<div class="scroll"><table class="bxmap"><tr><th>En Bixpe</th><th>Profe del horario</th><th class="r">Fichado en '+esc(mn)+"</th></tr>"+fs.map(function(f){var p=bxProfe(f),tot=0;Object.keys(bx.p[f]).forEach(function(k){if(k>=iso(ms)&&k<=iso(me))tot+=bx.p[f][k]});
   return'<tr class="'+(!p&&tot>0&&!Object.prototype.hasOwnProperty.call(bxmap,f)?"warnr":"")+'"><td>'+esc(f)+'</td><td><select data-bxm="'+esc(f)+'"><option value="">— No es profe —</option>'+ns.map(function(n){return"<option"+(n===p?" selected":"")+">"+esc(n)+"</option>"}).join("")+"</select>"+(Object.prototype.hasOwnProperty.call(bxmap,f)?"":' <small class="help">automático</small>')+'</td><td class="r">'+(tot?fmin(tot):"–")+"</td></tr>"}).join("")+"</table></div>":'<div class="help">Aparecerán al importar el archivo.</div>'}
 function u16(b,o){return b[o]|b[o+1]<<8}function u32(b,o){return(b[o]|b[o+1]<<8|b[o+2]<<16|b[o+3]<<24)>>>0}
@@ -618,7 +648,13 @@ function exportXlsx(){var ms=monthOf(),me=new Date(ms.getFullYear(),ms.getMonth(
  for(var d=new Date(ms);d<=me;d=add(d,1)){var k=iso(d);if(!conf[k]||wdOf(d)>5)continue;
   dayClasses(d).forEach(function(c){var r=rec[k+"|"+c.n]||{},st=stOf(k,c),cr=credit(c,r,k),mo=st==="can"?(r.rcp?"Se recupera el "+fd(r.rcp.k):""):c.rf?"Recuperación de la clase del "+fd(c.rf.k):st==="aus"?(r.m||"")+(r.rcp?(r.m?" · ":"")+"Se recupera el "+fd(r.rcp.k):""):st==="sus"?((r.w||"").trim()||"(sin sustituto)")+(r.m?" · "+r.m:""):st==="fes"?(fest[k]||""):isAlt(c)&&r.p?"Da la clase: "+r.p:"";
    (cr.length?cr:[["",0]]).forEach(function(x){r2.push([{v:xlDate(d),s:3},DNAME[wdOf(d)],c.s,c.n+(c.x?" (puntual)":""),c.t,{v:c.h,s:2},NM[st],mo,x[0],{v:x[1],s:2},notes[k]||""])})})}
- var b=xlsxBlob([{name:"Resumen",rows:r1,w:WR,fr:4},{name:"Detalle",rows:r2,w:[12,11,8,24,18,12,13,26,18,12,30],fr:1,af:"A1:K"+r2.length}]);
+ var SH=[{name:"Resumen",rows:r1,w:WR,fr:4},{name:"Detalle",rows:r2,w:[12,11,8,24,18,12,13,26,18,12,30],fr:1,af:"A1:K"+r2.length}],RN=rcpNames();
+ if(RN.length){var hasBx=Object.keys(bx.p).length>0,r3=[[{v:"Recepción · "+mn,s:6}],["Solo días confirmados. Horas en horas decimales."],[],["Persona","Días de turno","Horas de turno"].concat(hasBx?["Fichado en Bixpe","Diferencia"]:[]).map(function(x){return{v:x,s:1}})],r4=[["Fecha","Día","Persona","Turno","Horas de turno","Fichado"].map(function(x){return{v:x,s:1}})],q0=5;
+  RN.forEach(function(n,i){var t=rcpSum(n,ms,me),ri=q0+i,row=[n,{v:t.dias,s:2},{v:t.e/60,s:4}];if(hasBx)row.push({v:t.f/60,s:2},{f:"D"+ri+"-C"+ri,v:(t.f-t.e)/60,s:2});r3.push(row);
+   t.det.forEach(function(x){r4.push([{v:xlDate(x.d),s:3},DNAME[wdOf(x.d)],n,x.tx,{v:x.e/60,s:2},{v:x.f/60,s:2}])})});
+  var ql=q0+RN.length-1,tr3=[{v:"Total",s:5},{f:"SUM(B"+q0+":B"+ql+")",v:0,s:4},{f:"SUM(C"+q0+":C"+ql+")",v:0,s:4}];if(hasBx)tr3.push({f:"SUM(D"+q0+":D"+ql+")",v:0,s:4},{f:"SUM(E"+q0+":E"+ql+")",v:0,s:4});r3.push(tr3);
+  SH.push({name:"Recepción",rows:r3,w:[22,14,15,17,12],fr:4},{name:"Recepción por días",rows:r4,w:[12,11,20,22,14,12],fr:1,af:"A1:F"+r4.length})}
+ var b=xlsxBlob(SH);
  var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="horas-profes-gestoria-"+iso(ms).slice(0,7)+".xlsx";document.body.appendChild(a);a.click();document.body.removeChild(a);note("cmsg","ok","Excel descargado: resumen por profe y detalle de cada clase.")}
 
 /* ---------- versiones del horario y profes ---------- */
@@ -670,7 +706,7 @@ function salaOf(c){var nm=String(c.n).replace(/ \(recuperación\)$/,"");return c
 function salaRows(){var o={};vers.forEach(function(v){parse(v.raw).forEach(function(c){(o[c.n]=o[c.n]||{})[c.t]=1})});var out=[];Object.keys(o).sort(function(a,b){return a.localeCompare(b)}).forEach(function(n){var T=Object.keys(o[n]);if(T.length>1)T.sort(function(a,b){return a.localeCompare(b)}).forEach(function(t){out.push({n:n,t:t})});else out.push({n:n,t:""})});return out}
 function allClassNames(){var o={};vers.forEach(function(v){parse(v.raw).forEach(function(c){o[c.n]=1})});return Object.keys(o).sort(function(a,b){return a.localeCompare(b)})}
 function overlaps(list){var out=[];for(var i=0;i<list.length;i++)for(var j=i+1;j<list.length;j++){var a=list[i],b=list[j],sa=salaOf(a);if(!sa||sa!==salaOf(b))continue;var a0=mins(a.s),a1=a0+a.h*60,b0=mins(b.s),b1=b0+b.h*60;if(a0<b1&&b0<a1)out.push([a,b,sa])}return out}
-function renderSalas(){var S=CFG.salas||[];$("salasI").value=S.join(", ");
+function renderSalas(){if($("rcpI")&&document.activeElement!==$("rcpI"))$("rcpI").value=CFG.rcpTxt||"";var S=CFG.salas||[];$("salasI").value=S.join(", ");
  if(!S.length){$("salasT").innerHTML='<div class="help">Escribe primero las salas, separadas por comas, y pulsa fuera del cuadro.</div>';return}
  $("salasT").innerHTML='<div class="scroll"><table class="bxmap"><tr><th>Clase</th><th>Sala</th></tr>'+salaRows().map(function(r){var v=r.t?((CFG.salaOfT||{})[r.n+"|"+r.t]||(CFG.salaOf||{})[r.n]||""):((CFG.salaOf||{})[r.n]||"");return"<tr><td>"+esc(r.n)+(r.t?' <small class="help">· '+esc(r.t)+"</small>":"")+'</td><td><select '+(r.t?'data-salat="'+esc(r.n+"|"+r.t)+'"':'data-sala="'+esc(r.n)+'"')+'><option value="">—</option>'+S.map(function(s){return"<option"+(s===v?" selected":"")+">"+esc(s)+"</option>"}).join("")+"</select></td></tr>"}).join("")+"</table></div>"+(salaRows().some(function(r){return r.t})?'<div class="help">Las clases con el mismo nombre y profes distintas salen por separado, para que cada una tenga su sala.</div>':"");
  var ov=[];for(var wd=0;wd<6;wd++)overlaps(sched.filter(function(c){return c.d===wd})).forEach(function(x){ov.push(DNAME[wd]+": "+x[0].s+" "+x[0].n+" y "+x[1].s+" "+x[1].n+" a la vez en "+x[2])});
@@ -738,6 +774,7 @@ $("main").addEventListener("change",function(e){var t=e.target;
  if(t.getAttribute("data-rate")){var rv=parseFloat(t.value.replace(",","."));if(rv>0)CFG.rate[pfSel]=rv;else delete CFG.rate[pfSel];sv("profes.cfg",CFG);render();return}
  if(t.getAttribute("data-salat")!=null){if(t.value)CFG.salaOfT[t.getAttribute("data-salat")]=t.value;else delete CFG.salaOfT[t.getAttribute("data-salat")];sv("profes.cfg",CFG);render();return}
  if(t.getAttribute("data-sala")!=null){if(t.value)CFG.salaOf[t.getAttribute("data-sala")]=t.value;else delete CFG.salaOf[t.getAttribute("data-sala")];sv("profes.cfg",CFG);render();return}
+ if(t.id==="rcpI"){CFG.rcpTxt=t.value;var RP=rcpParse(t.value);RCP=RP.p;sv("profes.cfg",CFG);$("rcpW").innerHTML=RP.w.length?'<div class="msg err">'+RP.w.map(esc).join("<br>")+"</div>":rcpNames().length?'<div class="help">'+plural(rcpNames().length,"persona","personas")+": "+rcpNames().map(esc).join(", ")+"</div>":"";render();return}
  if(t.id==="salasI"){CFG.salas=t.value.split(",").map(function(x){return x.trim()}).filter(function(x,i,a){return x&&a.indexOf(x)===i});sv("profes.cfg",CFG);render();return}
  if(t.getAttribute("data-nl")!=null){var v=parseFloat(t.value.replace(",","."));if(v>0)CFG.nl[t.getAttribute("data-nl")]=v;else delete CFG.nl[t.getAttribute("data-nl")];sv("profes.cfg",CFG);render();return}
  if(t.getAttribute("data-n")){var k=t.getAttribute("data-n");if(t.value.trim())notes[k]=t.value.trim();else delete notes[k];sv("profes.notes",notes);render()}

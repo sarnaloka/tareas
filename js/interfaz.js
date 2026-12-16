@@ -126,10 +126,10 @@ const NAV = [
   { id:'recados', label:'Recados', icon:'msg', group:'Recepción' },
   { id:'tickets', label:'Casos', icon:'ticket', group:'Recepción' },
   { id:'prestamos', label:'Préstamos', icon:'key', group:'Recepción' },
-  { id:'listados', label:'Listados', icon:'table', group:'Recepción' },
   { id:'eventos', label:'Eventos', icon:'clock', group:'Recepción' },
   { id:'difusion', label:'Comunicados', icon:'mega', group:'Comunicación' },
   { id:'respuestas', label:'Respuestas', icon:'text', group:'Comunicación' },
+  { id:'listados', label:'Listados', icon:'table', group:'Listados' },
   { id:'caja', label:'Caja', icon:'cash', group:'Gestión' },
   { id:'horas', label:'Horas', icon:'hourglass', group:'Gestión' },
   { id:'festival', label:'Festival', icon:'star', group:'Gestión' },
@@ -142,10 +142,11 @@ const AREAS = [
   { id:'tareas', label:'Tareas', icon:'check', pages:['todas', 'rutinas'] },
   { id:'recepcion', label:'Recepción', icon:'msg', pages:['recados', 'tickets', 'prestamos', 'eventos'] },
   { id:'gestion', label:'Gestión', icon:'briefcase', pages:['caja', 'horas', 'festival'] },
-  { id:'comunicacion', label:'Comunicación', icon:'mega', pages:['difusion', 'respuestas', 'listados'] },
+  { id:'listados', label:'Listados', icon:'table', pages:['listados'] },
+  { id:'comunicacion', label:'Comunicación', icon:'mega', pages:['difusion', 'respuestas'] },
   { id:'ajustes', label:'Ajustes', icon:'gear', pages:['ajustes', 'sobre'] }
 ];
-const MAIN_AREAS = ['hoy', 'tareas', 'recepcion', 'gestion'];
+const MAIN_AREAS = ['hoy', 'tareas', 'recepcion', 'gestion', 'listados'];
 const areaOf = t => AREAS.find(a => a.pages.includes(t)) || AREAS[0];
 const pageOf = id => NAV.find(i => i.id === id);
 const lastPage = {};
@@ -238,7 +239,7 @@ function renderNav(){
   $('#bottomnav').innerHTML = AREAS.filter(x => MAIN_AREAS.includes(x.id)).map(areaBtn).join('') + more;
   $('#side').innerHTML = `<div class="brand"><img class="logo" src="logo.svg" alt="/23"><div class="brand-txt"><b>Recepción</b><span>${esc(subFor('hoy'))}</span></div></div>`
     + AREAS.map(areaBtn).join('')
-    + '<div class="shortcuts"><b>N</b> crear · <b>/</b> buscar · <b>1</b>–<b>6</b> áreas</div>';
+    + '<div class="shortcuts"><b>N</b> crear · <b>/</b> buscar · <b>1</b>–<b>7</b> áreas</div>';
   $('#moreGrid').innerHTML = extras.map(x => `<div class="more-grp"><h3>${x.label}</h3><div class="more-grid">${x.pages.map(id => navBtn(pageOf(id))).join('')}</div></div>`).join('');
   ['#bottomnav', '#side'].forEach(sel => { const n = $(sel); n.insertAdjacentHTML('afterbegin', '<span class="blob" aria-hidden="true"></span>'); n.classList.add('has-blob'); });
   requestAnimationFrame(() => moveBlobs(false));

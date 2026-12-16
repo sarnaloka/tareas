@@ -100,7 +100,7 @@ function renderLists(){
       <label class="f">Duplicar el listado</label><div class="fe-row"><button class="btn sec small" type="button" data-dup="cols">Solo las columnas</button><button class="btn sec small" type="button" data-dup="rows">Con las mismas personas</button></div>
       <div class="actions"><button class="link" type="button" data-dellist>Borrar listado</button><button class="btn small" type="button" data-editlist>Listo</button></div>
     </div>` : '';
-  $('#listView').innerHTML = `<div class="list-head"><h2>${esc(l.name)}</h2><div class="lh-b"><button class="btn sec small" type="button" data-xlsx${n ? '' : ' disabled'}>Excel</button><button class="link quiet" type="button" data-editlist>${editingList ? 'Cerrar edición' : 'Editar listado'}</button></div></div>
+  $('#listView').innerHTML = `<div class="list-head"><h2>${esc(l.name)}</h2><div class="lh-b"><button class="btn sec small" type="button" data-copytxt${n ? '' : ' disabled'} title="Copiar como texto para WhatsApp">Copiar</button><button class="btn sec small" type="button" data-xlsx${n ? '' : ' disabled'}>Excel</button><button class="link quiet" type="button" data-editlist>${editingList ? 'Cerrar edición' : 'Editar listado'}</button></div></div>
     ${n ? `<div class="summary" id="lsum">${listSummary(l)}</div>` : ''}
     ${edit}
     <form class="add-row" data-addrow><input type="text" list="dlPeople" placeholder="Añade a una persona" aria-label="Añadir persona" maxlength="80"><button class="btn" type="submit">Añadir</button></form>
@@ -133,6 +133,7 @@ $('#v-listados').addEventListener('click', e => {
   if (sb){ const k = sb.dataset.sortby, [ck, cd] = sortOf(l), dir = k === ck && cd === 'asc' ? 'desc' : 'asc';
     l.sort = k === 'name' ? (dir === 'asc' ? 'az' : 'za') : `f:${k}:${dir}`; save(); return; }
   if (e.target.closest('[data-xlsx]')){ exportListXlsx(l); return; }
+  if (e.target.closest('[data-copytxt]')){ copyText(listAsText(l)).then(ok => toast(ok ? 'ok' : 'err', ok ? 'Listado copiado. Pégalo en WhatsApp.' : 'No se ha podido copiar.')); return; }
   if (e.target.closest('[data-pasteopen]')){ pasteOpen = !pasteOpen; renderLists(); if (pasteOpen) $('#pasteTxt').focus(); return; }
   const dup = e.target.closest('[data-dup]');
   if (dup){
@@ -273,6 +274,30 @@ $('#rwDel').onclick = () => {
   const [r] = l.rows.splice(i, 1); closePanel(); save();
   toast('warn', `Quitado de la lista: ${r.name}.`, () => { l.rows.splice(i, 0, r); save(); });
 };
+/* Copiar como texto para WhatsApp: título en negrita, ✅/⬜ por persona y el recuento al final.
+   Con una casilla, el ✅ es esa casilla; con varias, ✅ solo si están todas y se dice qué falta. */
+function listAsText(l){
+  const checks = l.fields.filter(f => f.type === 'check');
+  const others = l.fields.filter(f => f.type !== 'check');
+  const show = (f, r) => f.type === 'date' ? (r.v[f.id] ? fmtD(r.v[f.id]) : '') : fmtCell(f, r.v[f.id]);
+  const lines = ['*' + l.name + '*', ''];
+  sortedRows(l).forEach(r => {
+    const missing = checks.filter(f => !r.v[f.id]);
+    const mark = checks.length ? (missing.length ? '⬜' : '✅') : '•';
+    const vals = others.map(f => String(show(f, r) || '').trim()).filter(Boolean);
+    let t = `${mark} ${r.name}`;
+    if (vals.length) t += ' · ' + vals.join(' · ');
+    if (checks.length > 1 && missing.length && missing.length < checks.length) t += ` (falta: ${missing.map(f => f.name.toLowerCase()).join(', ')})`;
+    if (r.note) t += ` — ${r.note}`;
+    lines.push(t);
+  });
+  if (checks.length){
+    lines.push('');
+    checks.forEach(f => lines.push(`${l.rows.filter(r => r.v[f.id]).length} de ${l.rows.length} · ${f.name}`));
+  }
+  return lines.join('\n');
+}
+
 /* Exportar a Excel (SheetJS, la misma librería que usa Caja) */
 let xlsxReady = null;
 function loadXlsx(){
