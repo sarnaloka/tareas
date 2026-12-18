@@ -934,3 +934,77 @@ html,body{overflow-x:clip}
 /* Fila elegida con el teclado (j/k) */
 .row.kb{outline:2px solid var(--blue);outline-offset:-2px}
 .bottomnav .nv .lb{font-size:11px;letter-spacing:-.01em;white-space:nowrap}
+
+/* ===== Recibos: la hoja del talonario ===== */
+#v-recibos{max-width:760px}
+.rcb-wrap{position:relative;margin:6px 10px 4px 4px}
+/* la copia rosa que asoma debajo, como en el talonario de papel */
+.rcb-wrap::before{content:"";position:absolute;inset:7px -6px -7px 6px;border-radius:var(--r,14px);background:var(--rcb-pink);transform:rotate(-1.1deg);box-shadow:var(--cast-stock,none)}
+.rcb{position:relative;background:var(--panel);border-radius:var(--r,14px);padding:12px;box-shadow:var(--edge-stock,0 0 0 1px var(--line)),var(--cast-stock,none)}
+.rcb-in{border:1.5px solid var(--rcb-blue);border-radius:3px;padding:12px 16px 16px;color:var(--rcb-blue)}
+.rcb-top{display:flex;justify-content:flex-end;align-items:center;gap:12px;flex-wrap:wrap}
+.rcb-title{color:var(--rcb-orange);font-weight:600;font-size:22px;letter-spacing:.34em;line-height:1}
+.rcb-no{display:flex;align-items:center;gap:6px;border:1.5px solid var(--rcb-blue);padding:0 8px;min-height:40px;font-weight:600}
+.rcb-date{display:flex;justify-content:flex-end;align-items:baseline;gap:8px;margin:10px 0 4px;font-size:15px}
+.rcb-line{display:flex;align-items:baseline;gap:10px;margin-top:14px}
+.rcb-line label,.rcb-lb,.rcb-son label,.rcb-son>span:last-child{font-weight:600;font-size:16px;white-space:nowrap}
+.rcb-words{flex:1;min-width:0;min-height:30px;border-bottom:1px solid var(--rcb-blue);padding:3px 2px;color:var(--ink2);font-size:15px}
+.rcb-words.bad{color:var(--err-ink)}
+.rcb-bottom{display:flex;align-items:flex-end;gap:18px 24px;margin-top:18px;flex-wrap:wrap}
+.rcb-son{display:flex;align-items:center;gap:10px}
+.rcb-box{display:inline-flex;padding:6px 10px;border:1px solid color-mix(in oklab,var(--rcb-blue) 45%,transparent);
+  background:repeating-linear-gradient(90deg,color-mix(in oklab,var(--rcb-blue) 22%,transparent) 0 1px,transparent 1px 5px),var(--rcb-box)}
+.rcb-fdo{display:flex;align-items:baseline;gap:8px;flex:1;min-width:200px;font-size:14px}
+/* Campos escritos «a boli» sobre la línea */
+#v-recibos .rcb .rcb-f{border:0;border-bottom:1px solid var(--rcb-blue);border-radius:0;background:transparent;box-shadow:none;color:var(--ink);
+  font:inherit;font-size:17px;font-weight:500;padding:3px 2px;min-height:34px;flex:1;min-width:0;outline:none;transition:background-color .15s}
+#v-recibos .rcb .rcb-f:focus,#v-recibos .rcb .rcb-f:focus-visible{background:color-mix(in oklab,var(--rcb-blue) 9%,transparent);border-bottom:2px solid var(--rcb-blue);outline:none;box-shadow:none}
+#v-recibos .rcb .rcb-f::placeholder{color:color-mix(in oklab,var(--ink2) 70%,transparent);font-weight:400}
+#v-recibos .rcb .rcb-no .rcb-f{border:0;width:6ch;flex:none;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+#v-recibos .rcb .rcb-no .rcb-f::-webkit-inner-spin-button{-webkit-appearance:none}
+#v-recibos .rcb .rcb-dd{width:3ch;flex:none;text-align:center;-moz-appearance:textfield}
+#v-recibos .rcb .rcb-yy{width:5ch;flex:none;text-align:center;-moz-appearance:textfield}
+#v-recibos .rcb .rcb-dd::-webkit-inner-spin-button,#v-recibos .rcb .rcb-yy::-webkit-inner-spin-button{-webkit-appearance:none}
+#v-recibos .rcb .rcb-mm{flex:none;width:auto;-webkit-appearance:none;appearance:none;padding-right:4px;cursor:pointer}
+#v-recibos .rcb .rcb-box .rcb-f{width:8ch;flex:none;text-align:center;font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;border:0;background:var(--panel);min-height:38px}
+.rcb.editing .rcb-in{border-style:dashed}
+.rcb-actions{display:flex;align-items:center;gap:14px;margin:18px 4px 0}
+.rcb-msg{margin:8px 4px 0;min-height:1.2em}
+.rcb-msg.err{color:var(--err-ink)}
+.rcb-h{font-size:15px;font-weight:600;color:var(--ink2);margin:26px 4px 10px}
+/* Lista */
+.rcb-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 4px 10px}
+.rcb-tools input[type=search]{flex:1 1 220px}
+.rcb-tools select{flex:0 1 220px}
+.rcb-sum{display:flex;align-items:center;gap:12px;margin:0 4px 10px;color:var(--ink2)}
+.rcb-sum b{color:var(--ink)}
+.rcb-tot{margin-left:auto;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.rcb-gaps{margin:-4px 4px 10px}
+.rcb-row{border-top:1px solid var(--line)}
+.rcb-row:first-child{border-top:0}
+.rcb-main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:56px;padding:8px 14px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.rcb-main:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.rcb-n{display:flex;flex-direction:column;font-weight:600;font-variant-numeric:tabular-nums;min-width:62px}
+.rcb-n small,.rcb-who small{font-weight:400;color:var(--ink2);font-size:13px}
+.rcb-who{display:flex;flex-direction:column;min-width:0}
+.rcb-who b,.rcb-who small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rcb-who b{font-weight:500}
+.rcb-amt{font-weight:600;font-variant-numeric:tabular-nums}
+.rcb-row.void .rcb-who b,.rcb-row.void .rcb-amt{text-decoration:line-through;color:var(--ink2)}
+.rcb-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:0 14px 12px 88px}
+@media (max-width:480px){
+  .rcb-in{padding:10px 12px 14px}
+  .rcb-line{flex-wrap:wrap;gap:2px 8px}
+  .rcb-line .rcb-f,.rcb-words{flex-basis:100%}
+  .rcb-title{font-size:19px}
+  .rcb-acts{padding-left:14px}
+}
+
+/* Recibos: lo que se escribe va «a mano» (la letra de Notas de iOS 6); lo impreso del talonario sigue en la letra de la app */
+#v-recibos .rcb .rcb-line .rcb-f,#v-recibos .rcb .rcb-date .rcb-f,#v-recibos .rcb .rcb-box .rcb-f,#v-recibos .rcb .rcb-fdo .rcb-f,.rcb-words{
+  font-family:var(--font-hand);font-weight:400;font-size:20px;letter-spacing:.01em;color:var(--ink)}
+#v-recibos .rcb .rcb-box .rcb-f{font-size:23px}
+#v-recibos .rcb .rcb-mm{font-size:20px}
+.rcb-words{font-size:18px;line-height:1.35}
+.rcb-words.bad{font-family:inherit;font-size:15px}
+#v-recibos .rcb .rcb-f::placeholder{font-family:var(--font-sans,inherit);font-size:15px}

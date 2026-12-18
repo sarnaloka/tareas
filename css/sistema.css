@@ -17,6 +17,10 @@
   --color-accent:oklch(74% 0.125 30); --color-accent-2:oklch(52% 0.165 29); --color-focus:oklch(52% 0.17 30);
   --color-board:oklch(22% 0.011 40); --color-board-2:oklch(30% 0.012 40); --color-board-type:oklch(96.5% 0.006 70);
   --color-brand:#ffcc33;              /* el amarillo del logo /23 */
+  /* Recibos: la tinta impresa del talonario (azul), el título naranja y la copia rosa de debajo */
+  --rcb-blue:#2b3d93; --rcb-orange:#e8772e; --rcb-pink:#f6dbe5; --rcb-box:#eceff8;
+  /* Lo «escrito a mano» en los recibos: Marker Felt, la letra de Notas de iOS 6 (viene con el iPhone y el Mac) */
+  --font-hand:"Marker Felt", "Noteworthy", "Chalkboard SE", "Comic Neue", cursive;
   --color-star:oklch(62% 0.13 80); --color-warn-icon:oklch(55% 0.12 80);
   --veil:oklch(21% 0.012 38 / .35); --focus-ring:oklch(52% 0.17 30 / 0.16); --on-coral-dark:oklch(20% 0.011 40);
   --font-sans:"Figtree", ui-sans-serif, system-ui, sans-serif;
@@ -212,6 +216,7 @@ html:not([data-theme="classic"]){
   --ink:var(--color-ink); --ink2:var(--color-muted);
   --blue:var(--color-accent-2); --blue-soft:oklch(30% 0.04 30);
   --sel:var(--color-brand); --on-ink:var(--color-board-type); --tick-line:var(--color-muted);
+  --rcb-blue:#a9b8ff; --rcb-orange:#ffa168; --rcb-pink:#4a2f3b; --rcb-box:#2f3146;
 }
 :root[data-theme="dark"] body::before{background:var(--bg)}
 html[data-theme="dark"] .btn{text-shadow:none}

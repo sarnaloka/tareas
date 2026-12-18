@@ -31,6 +31,7 @@ const PAGE_RENDER = {
   eventos: () => renderEvents(),
   difusion: () => renderDif(),
   tickets: () => renderTickets(),
+  recibos: () => renderRecibos(),
   ajustes: () => renderSettings()
 };
 const dirty = new Set(Object.keys(PAGE_RENDER));
@@ -116,6 +117,7 @@ const ICONS = {
   briefcase: '<rect x="3.5" y="7" width="17" height="12.5" rx="2.2"/><path d="M9 7V5.3h6V7M3.5 12.5h17"/>',
   gear: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
   ticket: '<path d="M3.5 7h17v3a2 2 0 0 0 0 4v3h-17v-3a2 2 0 0 0 0-4z"/><path d="M9 10.5h6M9 13.5h4"/>',
+  receipt: '<path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/>',
   dots: '<circle cx="5.5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor"/>'
 };
 const ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
@@ -133,6 +135,7 @@ const NAV = [
   { id:'caja', label:'Caja', icon:'cash', group:'Gestión' },
   { id:'horas', label:'Horas', icon:'hourglass', group:'Gestión' },
   { id:'festival', label:'Festival', icon:'star', group:'Gestión' },
+  { id:'recibos', label:'Recibos', icon:'receipt', group:'Gestión' },
   { id:'ajustes', label:'General', icon:'gear', group:'' },
   { id:'sobre', label:'Sobre /23', icon:'info', group:'' }
 ];
@@ -141,7 +144,7 @@ const AREAS = [
   { id:'hoy', label:'Hoy', icon:'sun', pages:['hoy'] },
   { id:'tareas', label:'Tareas', icon:'check', pages:['todas', 'rutinas'] },
   { id:'recepcion', label:'Recepción', icon:'msg', pages:['recados', 'tickets', 'prestamos', 'eventos'] },
-  { id:'gestion', label:'Gestión', icon:'briefcase', pages:['caja', 'horas', 'festival'] },
+  { id:'gestion', label:'Gestión', icon:'briefcase', pages:['caja', 'horas', 'festival', 'recibos'] },
   { id:'listados', label:'Listados', icon:'table', pages:['listados'] },
   { id:'comunicacion', label:'Comunicación', icon:'mega', pages:['difusion', 'respuestas'] },
   { id:'ajustes', label:'Ajustes', icon:'gear', pages:['ajustes', 'sobre'] }

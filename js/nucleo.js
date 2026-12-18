@@ -56,6 +56,9 @@ function defaults(){
     ticketSeq: 0,
     people: [],
     lists: [],
+    recibos: [],
+    reciboNext: 1,
+    reciboFdo: '',
     events: [],
     eventTypes: [
       { id: 'baja', name: 'Baja', kind: 'baja' },

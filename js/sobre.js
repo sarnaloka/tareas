@@ -1,8 +1,14 @@
 /* /23 · Sobre /23 y pantalla de novedades */
 /* ---------- Sobre este software ---------- */
-const APP_VERSION = '2.9.0', APP_DATE = '2026-12-16';
+const APP_VERSION = '2.10.0', APP_DATE = '2026-12-18';
 /* Cada versión: nuevo (lo que no había), mejor (lo que ya había y ahora va mejor), arreglado (fallos corregidos) */
 const CHANGELOG = [
+  { v: '2.10.0', d: 'diciembre de 2026',
+    nuevo: ['Recibos, en Gestión: el talonario en digital. Rellenas la hoja igual que la de papel (Nº, fecha, «Recibí de D.», «por», «SON … Euros» y «Fdo.») y la cantidad se escribe sola en letras. Lo que escribes sale con letra a mano, la de las Notas de antes del iPhone.',
+      'Los recibos se numeran solos: pon el número del primero que pases del talonario y los siguientes siguen. Si falta alguno entre medias, te avisa.',
+      'Busca por nombre, concepto o número, filtra por mes o por concepto y descarga el Excel con el total.',
+      'Cada recibo se puede sacar en PDF con la misma pinta del talonario, para mandarlo por WhatsApp o imprimirlo.',
+      'Los recibos no se borran: se anulan, se quedan tachados y su número no se vuelve a usar.'] },
   { v: '2.9.0', d: 'diciembre de 2026',
     nuevo: ['Horas: personal de recepción. En Ajustes → Personal de recepción apuntas a quien ficha pero no da clase, con su turno de cada día (y desde cuándo cambia). Sus horas salen en el resumen del mes, en el Excel de la gestoría (hojas «Recepción») y se comparan con el fichaje de Bixpe.',
       'Listados: botón «Copiar» para pegar el listado en WhatsApp, con ✅ para quien lo tiene todo, ⬜ para quien no y el recuento al final.'],

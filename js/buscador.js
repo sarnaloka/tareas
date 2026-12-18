@@ -8,6 +8,7 @@ function gsSources(){
   add('Recados', db.messages.map(m => ({ t: `Para ${m.para}`, s: [m.de ? 'De ' + m.de : '', m.text, m.delivered ? 'Entregado' : 'Sin entregar'].filter(Boolean).join(' · '), h: [m.para, m.de, m.text, m.tel], go: () => gsFlash('recados', `[data-msg="${m.id}"]`) })));
   add('Préstamos', db.loans.map(l => ({ t: l.que, s: [l.quien, l.returned ? 'Devuelto' : 'Prestado'].join(' · '), h: [l.que, l.quien], go: () => gsFlash('prestamos', `[data-loan="${l.id}"]`) })));
   add('Casos', db.tickets.map(t => ({ t: `#${t.num} ${t.title}`, s: [t.who, t.resolved ? 'Resuelto' : t.status === 'esperando' ? 'Esperando' : 'Abierto'].filter(Boolean).join(' · '), h: [t.title, t.desc, t.who, '#' + t.num], go: () => { go('tickets'); setTimeout(() => openTicket(t), 150); } })));
+  add('Recibos', db.recibos.map(r => ({ t: `Recibo Nº ${r.num} · ${r.de}`, s: [fmtShort(r.fecha), rcbEur(r.cents), r.por, r.anulado ? 'Anulado' : ''].filter(Boolean).join(' · '), h: [r.de, r.por, 'Nº ' + r.num, String(r.num)], go: () => { rcbOpen = r.id; go('recibos'); } })));
   add('Eventos', db.events.map(ev => ({ t: `${ev.typeName}: ${ev.person}`, s: [stamp(ev.at), ev.note].filter(Boolean).join(' · '), h: [ev.person, ev.typeName, ev.note, ...Object.values(ev.f || {})], go: () => gsFlash('eventos', `[data-ev="${ev.id}"]`) })));
   const lr = [];
   db.lists.forEach(l => {
