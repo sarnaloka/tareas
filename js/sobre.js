@@ -1,8 +1,14 @@
 /* /23 · Sobre /23 y pantalla de novedades */
 /* ---------- Sobre este software ---------- */
-const APP_VERSION = '2.10.0', APP_DATE = '2026-12-18';
+const APP_VERSION = '2.11.0', APP_DATE = '2026-12-23';
 /* Cada versión: nuevo (lo que no había), mejor (lo que ya había y ahora va mejor), arreglado (fallos corregidos) */
 const CHANGELOG = [
+  { v: '2.11.0', d: 'diciembre de 2026',
+    nuevo: ['Horas: entradas y salidas de cada persona. En su Perfil tienes un diagrama del mes con una fila por día: detrás, lo que le tocaba (clases y recepción, en dos colores); encima, lo que fichó. Toca un día para ver el detalle y abrirlo.',
+      'Fichajes acepta también el «Informe de jornadas» de Bixpe, que trae la hora de cada entrada, pausa y salida. El «Resumen laboral» sigue valiendo, pero solo con totales.',
+      'Arriba del diagrama, el resumen del mes: fichado, lo que tocaba, diferencia, días que llegó tarde y días sin fichar. Tú decides a partir de cuántos minutos es llegar tarde (en Fichajes; de entrada, 5).'],
+    mejor: ['El personal de recepción también tiene Perfil, y en Fichajes puedes tocar un nombre para abrirlo.'],
+    arreglado: ['Recepción: a quien también da clase ya no se le cuentan sus clases como horas de recepción de más.'] },
   { v: '2.10.0', d: 'diciembre de 2026',
     nuevo: ['Recibos, en Gestión: el talonario en digital. Rellenas la hoja igual que la de papel (Nº, fecha, «Recibí de D.», «por», «SON … Euros» y «Fdo.») y la cantidad se escribe sola en letras. Lo que escribes sale con letra a mano, la de las Notas de antes del iPhone.',
       'Los recibos se numeran solos: pon el número del primero que pases del talonario y los siguientes siguen. Si falta alguno entre medias, te avisa.',

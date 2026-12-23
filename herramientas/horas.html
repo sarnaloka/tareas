@@ -85,6 +85,38 @@ dialog{border:0;border-radius:14px;padding:0;width:min(520px,calc(100vw - 24px))
 tr.dim td{color:var(--soft)}tr.dayh td{background:#f5f7fa;font-weight:700;padding-top:7px;padding-bottom:7px}.bxk.ig{color:var(--soft);font-weight:400}.bxmap select{width:auto;min-width:180px}.bxmap td{vertical-align:middle}.bxmap tr.warnr td{background:var(--warn)}
 .sug{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--t0l);border-radius:10px;padding:10px 14px;margin:0 0 8px}.sug .btn{padding:4px 12px}
 .nli{width:64px!important;padding:5px 8px!important;text-align:right}.xg4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+.av.lg{color:#fff}
+button.lnk,button.lnk:hover,button.lnk:active{border:0!important;background:none!important;box-shadow:none!important;transform:none!important;padding:10px 4px!important;margin:-10px 0;color:inherit!important;font:inherit;text-decoration:underline;text-underline-offset:.16em;cursor:pointer}
+.jt{margin:6px 0 4px;border-top:1px solid var(--line)}
+.jr{border-bottom:1px solid var(--line)}
+.jr>summary{display:grid;grid-template-columns:62px minmax(0,1fr) 150px;gap:4px 12px;align-items:center;padding:5px 2px;min-height:44px;cursor:pointer;list-style:none}
+.jr>summary::-webkit-details-marker{display:none}
+.jr>summary:focus-visible{outline:2px solid var(--t0);outline-offset:1px;border-radius:6px}
+.jd{font-weight:600;font-variant-numeric:tabular-nums}
+.jh{display:none;font-size:13.5px;color:var(--soft);font-variant-numeric:tabular-nums}
+.jv{order:3;text-align:right;font-variant-numeric:tabular-nums;font-size:14.5px;white-space:nowrap}
+.jv b{font-weight:600}.jv span{color:var(--soft)}
+.jv small{display:block;font-size:12.5px;font-weight:600}
+.jv small.bad{color:var(--errt,#a3321e)}.jv small.mid{color:#8a5a00}
+html[data-theme="dark"] .jv small.bad{color:#ffab98}html[data-theme="dark"] .jv small.mid{color:#f2cf73}
+.jk{order:2;position:relative;height:30px;border-radius:7px;background-color:color-mix(in srgb,var(--ink) 5%,transparent);overflow:hidden}
+.jk i{position:absolute;top:0;bottom:0;box-sizing:border-box}
+.jk .g{width:1px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.jk .e{border-radius:7px;background:color-mix(in srgb,var(--t0) 20%,transparent);border:1.5px solid color-mix(in srgb,var(--t0) 50%,transparent)}
+.jk .e.r{background:color-mix(in srgb,#e0a800 26%,transparent);border-color:color-mix(in srgb,#b58b00 65%,transparent)}
+.jk .f{top:6px;bottom:6px;border-radius:5px;background:#3f6fd8;color:#fff;font-size:12.5px;font-weight:600;line-height:18px;font-style:normal;text-align:center;white-space:nowrap;overflow:hidden;min-width:4px}
+.jk .f.o{border-right:3px dotted #fff}
+.jr.no .jk .e{background:transparent;border-style:dashed}
+.jx{padding:2px 2px 12px 74px;font-size:14.5px;line-height:1.55}
+.jx button{margin-top:6px}
+.ja{display:grid;grid-template-columns:62px minmax(0,1fr) 150px;gap:12px;font-size:12.5px;color:var(--soft)}
+.ja div{position:relative;height:20px}.ja span{position:absolute;top:3px;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.ja span:first-child{transform:none}.ja span:last-child{transform:translateX(-100%)}
+.lg i.je{background:color-mix(in srgb,var(--t0) 20%,transparent);border:1.5px solid color-mix(in srgb,var(--t0) 50%,transparent);box-sizing:border-box}
+.lg i.jer{background:color-mix(in srgb,#e0a800 26%,transparent);border:1.5px solid color-mix(in srgb,#b58b00 65%,transparent);box-sizing:border-box}
+.lg i.jf{background:#3f6fd8}
+@media (max-width:699px){.jr>summary{grid-template-columns:56px minmax(0,1fr) auto;padding:8px 0}.jh{display:block}.jv{order:2}.jk{order:3;grid-column:1/-1;height:24px}.jk .f{top:5px;bottom:5px;font-size:0}
+ .ja{display:block}.jx{padding-left:0}}
 .bars2{display:grid;grid-template-columns:44px 1fr 150px;gap:8px;align-items:center;margin:4px 0}.bars2 .bar{height:9px;margin:2px 0}.bar.f{background:var(--t1)}.lg{display:inline-flex;align-items:center;gap:5px;margin-right:12px;font-size:13.5px;color:var(--soft)}.lg i{display:inline-block;width:12px;height:9px;border-radius:2px;background:var(--t0)}.lg i.f{background:var(--t1)}
 .up{color:var(--freet)}.dn{color:var(--err)}.fxd{margin-top:14px}
 .ahtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.ahclock{font-size:56px;font-weight:700;line-height:1}.ahdate{color:var(--soft);font-size:18px;margin-top:4px}.ahdate::first-letter{text-transform:uppercase}
@@ -130,7 +162,7 @@ tr.dim td{color:var(--soft)}tr.dayh td{background:#f5f7fa;font-weight:700;paddin
  <div class="panel"><div class="step">Paso 2</div><h2>Desglose por profe <small class="help" id="dmes"></small></h2>
   <div class="scroll"><table id="dsg"></table></div>
   <div class="help">Solo días confirmados. Horario + puntuales + sustituciones que hace − ausencias − clases que le sustituyen − festivos = horas hechas.</div></div>
- <div class="panel" id="rcpPanel" hidden><h2>Recepción <small class="help" id="rcpMes"></small></h2><div class="help" style="margin:0 0 8px">Horas del turno en los días confirmados, frente a lo fichado en Bixpe.</div><div class="scroll"><table id="rcpTab"></table></div></div>
+ <div class="panel" id="rcpPanel" hidden><h2>Recepción <small class="help" id="rcpMes"></small></h2><div class="help" style="margin:0 0 8px">Horas del turno en los días confirmados, frente a lo fichado en Bixpe. A quien también da clase se le descuentan sus clases de lo fichado.</div><div class="scroll"><table id="rcpTab"></table></div></div>
  <div class="panel"><div class="step">Paso 3</div><h2>Comprueba el esperado <small class="help" id="emes"></small></h2>
   <div class="scroll"><table id="exp"></table></div>
   <div id="expw"></div><div class="help">Esperado = horas de los días confirmados + las clases que quedan este mes (sin festivos). Los días pasados sin confirmar no cuentan.</div></div>
@@ -142,9 +174,9 @@ tr.dim td{color:var(--soft)}tr.dayh td{background:#f5f7fa;font-weight:700;paddin
 
 <section id="v-fic">
  <div class="panel"><div class="head"><h2>Fichajes de Bixpe</h2><span><button class="btn" id="bxi">Importar Excel de Bixpe</button><input type="file" id="bxf" accept=".xlsx" hidden></span></div>
-  <div class="help" style="margin-top:0">En Bixpe, exporta el <b>Resumen laboral</b> del mes y súbelo aquí. Se compara lo fichado con las horas de clase de cada profe ese día (con sustituciones, ausencias y festivos). Puedes volver a importarlo cuando quieras: se actualizan los días que trae.</div>
+  <div class="help" style="margin-top:0">En Bixpe, exporta el <b>Informe de jornadas</b> del mes y súbelo aquí: trae la hora de entrada y de salida, y con él ves el diagrama de cada persona en Perfil. También vale el <b>Resumen laboral</b>, que solo trae el total de cada día. Se compara lo fichado con las horas de clase de cada profe ese día (con sustituciones, ausencias y festivos). Puedes volver a importarlo cuando quieras: se actualizan los días que trae.</div>
   <div id="bxinfo"></div><div id="bxmsg" role="status"></div>
-  <label for="tol">Margen sin aviso (minutos)</label><input type="text" id="tol" inputmode="numeric" style="max-width:100px"><div class="help">Si lo fichado se aleja de las horas de clase menos que esto, no avisa.</div><label for="pzI">Avisar de pausas de más de (minutos)</label><input type="text" id="pzI" inputmode="numeric" style="max-width:100px"><div class="help">Pon 0 para no avisar de pausas.</div></div>
+  <label for="tol">Margen sin aviso (minutos)</label><input type="text" id="tol" inputmode="numeric" style="max-width:100px"><div class="help">Si lo fichado se aleja de las horas de clase menos que esto, no avisa.</div><label for="ltI">Margen para llegar tarde (minutos)</label><input type="text" id="ltI" inputmode="numeric" style="max-width:100px"><div class="help">Entrar o salir con menos diferencia que esto no se marca.</div><label for="pzI">Avisar de pausas de más de (minutos)</label><input type="text" id="pzI" inputmode="numeric" style="max-width:100px"><div class="help">Pon 0 para no avisar de pausas.</div></div>
  <div class="panel"><div class="head"><h2>Avisos <small class="help" id="bxmes"></small></h2><button class="sm" id="bxall">Ver todos los días</button></div><div id="bxBox"></div></div>
  <div class="panel"><h2>Totales del mes y mensajes</h2><div id="bxTot"></div></div>
  <div class="panel"><h2>Nombres en Bixpe</h2><div class="help" style="margin:0 0 8px">Cada persona de Bixpe con su profe en el horario. Los he emparejado solos por el nombre; corrige los que estén mal. «No es profe» = no se revisa (recepción, etc.).</div><div id="bxMap"></div></div>
@@ -376,11 +408,13 @@ function renderPodio(ms,mn){
  if(pun)P.push(["🇨🇭","Puntualidad suiza",pun.n,"Cero faltas con "+fh(pun.s.teo)+" h"]);
  h+='<div class="prizes">'+P.map(function(p){return'<div class="prize"><span class="ic">'+p[0]+"</span><b>"+p[1]+"</b>"+esc(p[2])+"<br><small>"+esc(p[3])+"</small></div>"}).join("")+"</div>";
  $("podio").innerHTML=h}
-function renderProf(ms,mn){var ns=allNames();if(ns.indexOf(pfSel)<0)pfSel=ns[0]||"";
+function renderProf(ms,mn){var ns=peopleNames();if(ns.indexOf(pfSel)<0)pfSel=ns[0]||"";
  $("pfh").innerHTML=(pfSel?av(pfSel,true):"")+'<h2>Perfil</h2><select id="pf" aria-label="Profe">'+ns.map(function(n){return'<option value="'+esc(n)+'"'+(n===pfSel?" selected":"")+">"+esc(n)+(activeOn(n,iso(new Date()))?"":" (ya no está)")+"</option>"}).join("")+"</select>";
  var me=new Date(ms.getFullYear(),ms.getMonth()+1,0),s=stats(pfSel,ms,me),bd=badges(pfSel,ms);
  var T=function(v,l){return'<div class="stat"><b>'+v+"</b><small>"+l+"</small></div>"};
  var h='<div class="stats">'+T(fh(s.teo)+" h","Teórico (días confirmados)")+T(fh(s.done+s.sub)+" h","Hechas")+T(fh(s.aus)+" h","Ausencias")+T(fh(s.out)+" h","Sustituidas por otros")+T(fh(s.sub)+" h","Sustituciones que hizo")+T(s.teo?Math.round(s.done/s.teo*100)+"%":"–","Asistencia a sus clases")+(rateOf(pfSel)?T(money((s.done+s.sub)*rateOf(pfSel)),"Importe del mes"):"")+"</div>";
+ h+=renderJor(pfSel,ms,me,mn);
+ if(isRcp(pfSel)&&allNames().indexOf(pfSel)<0){var RS=rcpSum(pfSel,ms,me);$("pfc").innerHTML='<div class="stats">'+T(fh(RS.e/60)+" h","Horas de turno (días confirmados)")+T(RS.dias,"Días de turno")+"</div>"+renderJor(pfSel,ms,me,mn);return}
  var stf=CFG.staff[pfSel]||{};h+='<div class="pfx"><label>En la escuela desde<input type="date" data-stf="a" value="'+esc(stf.a||"")+'"></label><label>hasta<input type="date" data-stf="b" value="'+esc(stf.b||"")+'"></label><label>Precio por hora<input type="text" data-rate="1" inputmode="decimal" placeholder="0" value="'+(rateOf(pfSel)?fh(rateOf(pfSel)):"")+'"> €</label><button class="sm" data-ppdf="'+esc(pfSel)+'">PDF de '+esc(pfSel)+" · "+esc(mn)+"</button></div>"+(stf.b?'<div class="help" style="margin-top:-4px">Desde el '+fd(stf.b)+", sus clases salen como «falta quién sustituye» hasta que las quites del horario o elijas sustituto.</div>":"");
  h+="<h3>Insignias</h3>"+(bd.length?'<div class="badges">'+bd.map(function(b){return'<div class="badge">'+b[0]+" "+esc(b[1])+"<small>"+esc(b[2])+"</small></div>"}).join("")+"</div>":'<div class="help">Todavía no tiene insignias. Llegarán con las semanas.</div>');
  var m6=[],mx=0;for(var i=5;i>=0;i--){var a=new Date(ms.getFullYear(),ms.getMonth()-i,1),st=stats(pfSel,a,new Date(a.getFullYear(),a.getMonth()+1,0)),v=st.done+st.sub;mx=Math.max(mx,v);m6.push([a.toLocaleDateString("es-ES",{month:"short"}),v])}
@@ -442,10 +476,46 @@ $("sh").addEventListener("change",function(e){var t=e.target;if(t.getAttribute("
 function nrm(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
 function autoMap(full){var f=nrm(full).split(/\s+/)[0],ns=peopleNames(),one=function(a){return a.length===1?a[0]:null};
  return one(ns.filter(function(n){return nrm(n)===f}))||one(ns.filter(function(n){var a=nrm(n);return f.indexOf(a)===0||a.indexOf(f)===0}))||one(ns.filter(function(n){var a=nrm(n),i=0;while(i<a.length&&a[i]===f[i])i++;return i>=3}))||""}
-function bxProfe(full){return Object.prototype.hasOwnProperty.call(bxmap,full)?bxmap[full]:autoMap(full)}
+function bxProfe(full){if(Object.prototype.hasOwnProperty.call(bxmap,full))return bxmap[full];var a=nrm(full),q=Object.keys(bxmap).filter(function(f){var b=nrm(f);return b.indexOf(" ")>0&&(a.indexOf(b+" ")===0||b.indexOf(a+" ")===0)});return q.length===1?bxmap[q[0]]:autoMap(full)}
 function bxOf(n){return Object.keys(bx.p).filter(function(f){return bxProfe(f)===n})}
 function fmin(m){m=Math.round(m);var s=m<0?"−":"",a=Math.abs(m),h=Math.floor(a/60),r=a%60;return s+(h?h+" h"+(r?" "+r+" min":""):r+" min")}
-function expOn(n,k){var m=isRcp(n)?rcpMin(n,k):0,pend=[];classesOn(k).forEach(function(c){var r=rec[k+"|"+c.n]||{};credit(c,r,k).forEach(function(x){if(x[0]===n)m+=x[1]*60});if(isAlt(c)&&stOf(k,c)==="ok"&&!r.p&&trimmed(c).indexOf(n)>-1)pend.push(c.n)});return{m:m,pend:pend}}
+function lateTol(){return CFG.late==null?5:+CFG.late||0}
+function clsSegs(n,k){var o=[];classesOn(k).forEach(function(c){credit(c,rec[k+"|"+c.n]||{},k).forEach(function(x){if(x[0]===n){var a=mins(c.s);o.push([a,a+Math.round(x[1]*60),c.n])}})});return o.sort(function(a,b){return a[0]-b[0]})}
+function clsMin(n,k){return clsSegs(n,k).reduce(function(t,x){return t+x[1]-x[0]},0)}
+/* Minutos del turno de recepción que caen encima de sus propias clases: no se cuentan dos veces */
+function rcpOver(n,k){var C=clsSegs(n,k),t=0;rcpTurn(n,k).forEach(function(r){C.forEach(function(c){t+=Math.max(0,Math.min(r[1],c[1])-Math.max(r[0],c[0]))})});return t}
+function joinSegs(L,gap){var o=[];L.slice().sort(function(a,b){return a[0]-b[0]}).forEach(function(x){var l=o[o.length-1];if(l&&x[0]-l[1]<=gap)l[1]=Math.max(l[1],x[1]);else o.push([x[0],x[1]])});return o}
+function hm(m){return pad(Math.floor(m/60))+":"+pad(m%60)}
+function hs(m){m=Math.round(m);var h=Math.floor(m/60),r=m%60;return h?h+"h"+(r?pad(r):""):r+" min"}
+function segsOn(n,k){var o=[];bxOf(n).forEach(function(f){o=o.concat(((bx.s||{})[f]||{})[k]||[])});return o.sort(function(a,b){return a[0]-b[0]})}
+/* Un día de una persona: tramos que tocaban, tramos fichados y a qué hora entró y salió respecto a lo previsto */
+function jorDay(n,k){var C=clsSegs(n,k),R=rcpTurn(n,k),S=segsOn(n,k),lt=lateTol(),o={k:k,c:C,r:R,s:S,e:expOn(n,k).m,f:bxFich(n,k),late:0,early:0,nt:[],open:S.some(function(x){return x[1]==null})};
+ if(S.length)joinSegs(C.concat(R),15).forEach(function(b){var H=S.filter(function(x){return x[0]<b[1]&&(x[1]==null?x[0]+1:x[1])>b[0]});
+  if(!H.length){o.nt.push("No fichó de "+hm(b[0])+" a "+hm(b[1]));o.gap=true;return}
+  var a=H[0][0]-b[0],z=H[H.length-1][1],y=z==null?0:b[1]-z;
+  o.nt.push(a>0?"Entró "+a+" min tarde":a<0?"Entró "+(-a)+" min antes":"Entró en punto");if(a>lt)o.late+=a;
+  if(z!=null){o.nt.push(y>0?"salió "+y+" min antes de hora":y<0?"salió "+(-y)+" min después":"salió en punto");if(y>lt)o.early+=y}});
+ if(o.open)o.nt.push("Falta fichar la salida");
+ return o}
+function renderJor(n,ms,me,mn){if(!bxOf(n).length)return"";var td=iso(new Date()),D=[],any=false,tol=+CFG.tol||0;
+ for(var d=new Date(ms);d<=me;d=add(d,1)){var k=iso(d);if(!bx.days[k]||k>=td)continue;var x=jorDay(n,k);if(!x.e&&!x.f&&!x.s.length)continue;x.d=new Date(d);x.ig=!!(bxIgn[k+"|"+n]||bxIgn[k+"|*"]);if(!any)any=Object.keys(bx.s||{}).some(function(f){return bx.s[f][k]});D.push(x)}
+ if(!D.length)return"";var h="<h3>Entradas y salidas de "+esc(mn)+"</h3>";
+ if(!any)return h+'<div class="help">De este mes solo hay totales por día. Para ver a qué hora entró y salió, sube el «Informe de jornadas» de Bixpe en Fichajes.</div>';
+ var lo=1440,hi=0;D.forEach(function(x){x.c.concat(x.r,x.s).forEach(function(q){lo=Math.min(lo,q[0]);hi=Math.max(hi,q[1]==null?q[0]:q[1])})});lo=Math.floor(lo/60)*60;hi=Math.max(lo+60,Math.ceil(hi/60)*60);
+ var W=hi-lo,pc=function(m){return Math.round((m-lo)/W*1e4)/100},st=Math.ceil(W/60/7)*60,G="",AX=[];for(var t=lo;t<=hi;t+=st){AX.push(t);if(t>lo&&t<hi)G+='<i class="g" style="left:'+pc(t)+'%"></i>'}
+ var TE=0,TF=0,nl=0,ml=0,nn=0,hasR=false;
+ var L=D.map(function(x){var no=x.e>0&&x.f<=0&&!x.s.length,df=x.f-x.e,B=joinSegs(x.c,0);TE+=x.e;TF+=x.f;if(x.late){nl++;ml+=x.late}if(no&&!x.ig)nn++;if(x.r.length)hasR=true;
+  var tx=x.s.map(function(q){return hm(q[0])+"–"+(q[1]==null?"?":hm(q[1]))}),bar=G+x.r.map(function(q){return'<i class="e r" style="left:'+pc(q[0])+"%;width:"+(pc(q[1])-pc(q[0]))+'%"></i>'}).join("")+B.map(function(q){return'<i class="e" style="left:'+pc(q[0])+"%;width:"+(pc(q[1])-pc(q[0]))+'%"></i>'}).join("")+
+   x.s.map(function(q,i){var b=q[1]==null?Math.min(hi,q[0]+20):q[1],w=pc(b)-pc(q[0]);return'<i class="f'+(q[1]==null?" o":"")+'" style="left:'+pc(q[0])+"%;width:"+w+'%">'+(w/100*(W/60)>=.9&&w>=13?tx[i]:"")+"</i>"}).join("");
+  var fl=x.ig?["","Ignorado"]:no?["bad","Sin fichar"]:x.open?["bad","Falta la salida"]:x.gap?["bad","Falta un tramo"]:x.late?["bad",x.late+" min tarde"]:!x.e?["mid","No le tocaba"]:x.early?["mid","Salió "+x.early+" min antes"]:df>tol?["mid","+"+hs(df)]:df<-tol?["bad","−"+hs(-df)]:null;
+  var toc=x.c.map(function(q){return hm(q[0])+"–"+hm(q[1])+" "+q[2]}).concat(x.r.map(function(q){return hm(q[0])+"–"+hm(q[1])+" Recepción"}));
+  var wd=wdOf(x.d);
+  return'<details class="jr'+(no?" no":"")+'"><summary><span class="jd">'+DNAME[wd].slice(0,2)+" "+x.d.getDate()+'</span><span class="jh">'+(tx.join(" · ")||(no?"":"Solo el total"))+'</span><span class="jv"><b>'+(x.f||x.s.length?hs(x.f):"–")+"</b> <span>/ "+(x.e?hs(x.e):"–")+"</span>"+(fl?'<small class="'+fl[0]+'">'+esc(fl[1])+"</small>":"")+'</span><span class="jk" aria-hidden="true">'+bar+"</span></summary>"+
+   '<div class="jx"><b>Tocaba:</b> '+(toc.length?esc(toc.join(" · ")):"nada")+"<br><b>Fichó:</b> "+(tx.length?tx.join(" · "):x.f?"solo consta el total, "+fmin(x.f):"nada")+(x.nt.length?"<br>"+esc(x.nt.join(" · ")):"")+(wd<6?'<br><button class="sm" type="button" data-day="'+x.k+'">Abrir día</button>':"")+"</div></details>"}).join("");
+ var dt=TF-TE,T=function(v,l){return'<div class="stat"><b>'+v+"</b><small>"+l+"</small></div>"};
+ return h+'<div class="stats">'+T(hs(TF)+" / "+hs(TE),"Fichado / tocaba")+T((dt>0?"+":dt<0?"−":"")+hs(Math.abs(dt)),"Diferencia")+T(nl,nl?"Días que llegó tarde ("+ml+" min en total)":"Días que llegó tarde")+T(nn,"Días sin fichar")+"</div>"+
+  '<div><span class="lg"><i class="jf"></i>Fichado</span><span class="lg"><i class="je"></i>Tocaba'+(hasR?" (clase)":"")+"</span>"+(hasR?'<span class="lg"><i class="jer"></i>Tocaba (recepción)</span>':"")+'</div><div class="jt">'+L+'</div><div class="ja" aria-hidden="true"><b></b><div>'+AX.map(function(t){return'<span style="left:'+pc(t)+'%">'+t/60+"h</span>"}).join("")+'</div></div><div class="help">Toca un día para ver el detalle. Se marca llegar tarde a partir de '+lateTol()+" min; se cambia en Fichajes.</div>"}
+function expOn(n,k){var m=isRcp(n)?rcpMin(n,k)-rcpOver(n,k):0,pend=[];classesOn(k).forEach(function(c){var r=rec[k+"|"+c.n]||{};credit(c,r,k).forEach(function(x){if(x[0]===n)m+=x[1]*60});if(isAlt(c)&&stOf(k,c)==="ok"&&!r.p&&trimmed(c).indexOf(n)>-1)pend.push(c.n)});return{m:m,pend:pend}}
 /* ---------- personal de recepción ---------- */
 var DLET={L:0,M:1,X:2,J:3,V:4,S:5,D:6};
 function rcpParse(txt){var out={},warn=[];String(txt||"").split(/\n/).forEach(function(line,li){line=line.trim();if(!line||line.charAt(0)==="#")return;
@@ -467,7 +537,7 @@ function rcpMin(n,k){return rcpTurn(n,k).reduce(function(s,r){return s+r[1]-r[0]
 function rcpTxt(n,k){return rcpTurn(n,k).map(function(r){return pad(Math.floor(r[0]/60))+":"+pad(r[0]%60)+"–"+pad(Math.floor(r[1]/60))+":"+pad(r[1]%60)}).join(", ")}
 function peopleNames(){var o={};allNames().forEach(function(n){o[n]=1});rcpNames().forEach(function(n){o[n]=1});return Object.keys(o).sort()}
 function bxFich(n,k){var f=0;bxOf(n).forEach(function(x){var v=bx.p[x][k];if(v!=null)f+=v});return f}
-function rcpSum(n,a,b){var t={e:0,f:0,dias:0,det:[]};for(var d=new Date(a);d<=b;d=add(d,1)){var k=iso(d);if(!conf[k])continue;var e=rcpMin(n,k),f=bxFich(n,k);if(!e&&!f)continue;t.e+=e;t.f+=f;if(e)t.dias++;t.det.push({k:k,d:d,tx:rcpTxt(n,k),e:e,f:f})}return t}
+function rcpSum(n,a,b){var t={e:0,f:0,dias:0,det:[]};for(var d=new Date(a);d<=b;d=add(d,1)){var k=iso(d);if(!conf[k])continue;var cl=clsMin(n,k),e=rcpMin(n,k)-rcpOver(n,k),f=bxFich(n,k);if(cl){if(!e)continue;f=Math.max(0,f-cl)}if(!e&&!f)continue;t.e+=e;t.f+=f;if(e)t.dias++;t.det.push({k:k,d:d,tx:rcpTxt(n,k),e:e,f:f})}return t}
 function renderRcp(ms,me,mn){var ns=rcpNames(),P=$("rcpPanel");if(!P)return;P.hidden=!ns.length;if(!ns.length)return;$("rcpMes").textContent="· "+mn;var hasBx=Object.keys(bx.p).length>0,TE=0,TF=0;
  $("rcpTab").innerHTML='<tr><th>Persona</th><th class="r">Días de turno</th><th class="r">Horas de turno</th>'+(hasBx?'<th class="r">Fichado</th><th class="r">Diferencia</th>':"")+"</tr>"+ns.map(function(n){var t=rcpSum(n,ms,me);TE+=t.e;TF+=t.f;var df=t.f-t.e;
   return"<tr><td>"+av(n)+" "+esc(n)+'</td><td class="r">'+(t.dias||"–")+'</td><td class="r"><b>'+fh(t.e/60)+" h</b></td>"+(hasBx?'<td class="r">'+fh(t.f/60)+' h</td><td class="r"><small class="'+(df>0?"up":df<0?"dn":"help")+'">'+(df>0?"+":df<0?"−":"")+fh(Math.abs(df)/60)+" h</small></td>":"")+"</tr>"}).join("")+
@@ -482,7 +552,7 @@ function bxRows(ms,me){var out=[],weeks=[],sugs=[],td=iso(new Date()),tol=+CFG.t
    if(nl&&wdOf(d)<6){var mk=iso(monday(d)),o=wk[mk+"|"+n]=wk[mk+"|"+n]||{w:mk,n:n,e:0,f:0,c:0};o.e+=e.m;o.f+=f;o.c++}
    if(!e.m&&!f&&!e.pend.length)return;
    var kd,tx;if(e.m>0&&f<=0){kd="nof";tx=hasV?"Fichaje de 0 min: revisa entrada y salida":"Sin fichar: hay que fichar este día"}
-   else if(!e.m&&f>0&&isRcp(n)){kd="extra";tx="Ha fichado un día sin turno"}
+   else if(!e.m&&f>0&&isRcp(n)){kd="extra";tx="Ha fichado un día sin turno"+(allNames().indexOf(n)>-1?" ni clase":"")}
    else if(!e.m&&f>0){kd="extra";tx=e.pend.length?"Ha fichado; falta elegir quién da "+e.pend.join(", "):"Ha fichado sin clase (¿sustitución sin apuntar?)"}
    else{var df=f-e.m;kd=df>tol?"mas":df<-tol?"menos":"ok";tx=kd==="mas"?"Ha fichado "+fmin(df)+" de más":kd==="menos"?"Ha fichado "+fmin(-df)+" de menos":"Cuadra"}
    if(nl&&(kd==="mas"||(kd==="extra"&&!e.pend.length))){kd="ok";tx="Cuadra (tiene otras tareas; se revisa por semanas)"}
@@ -514,7 +584,7 @@ function sugHTML(s,showDay){return'<div class="sug"><div><b>¿'+esc(s.x)+" susti
 function bxRowHTML(r){var df=r.f-r.e,pa=r.kd==="pau",ik=r.k+"|"+r.n+(pa?"|p":"");
  return'<tr class="'+(r.kd==="ok"||r.ig?"dim":"")+'"><td>'+av(r.n)+" "+esc(r.n)+'</td><td class="r">'+(r.e?fmin(r.e):"–")+'</td><td class="r">'+(r.f?fmin(r.f):"–")+'</td><td class="r">'+(pa?"":df?(df>0?"+":"")+fmin(df):"0")+'</td><td><span class="bxk '+(r.ig?"ig":r.kd)+'">'+esc(r.ig?"Ignorado · "+r.tx:r.tx)+'</span></td><td class="r">'+(r.kd==="ok"?"":r.ig?(bxIgn[ik]?'<button class="sm" data-bxu="'+esc(ik)+'">Deshacer</button>':""):'<button class="sm" data-bxi="'+esc(ik)+'">Ignorar</button>')+"</td></tr>"}
 function renderFic(ms,me,mn){
- $("tol").value=CFG.tol;$("pzI").value=CFG.pz;$("bxmes").textContent="· "+mn;$("bxall").textContent=bxAll?"Ver solo los avisos":"Ver todos los días";
+ $("tol").value=CFG.tol;$("ltI").value=lateTol();$("pzI").value=CFG.pz;$("bxmes").textContent="· "+mn;$("bxall").textContent=bxAll?"Ver solo los avisos":"Ver todos los días";
  var L=bx.last;$("bxinfo").innerHTML=L?'<div class="note ok">Última importación: '+esc(fd(L.at))+" · datos del "+esc(fd(L.from))+" al "+esc(fd(L.to))+" · "+plural(L.n,"persona","personas")+"</div>":'<div class="note warn">Todavía no has importado ningún archivo de Bixpe.</div>';
  var R=bxRows(ms,me),rows=R.rows,bad=rows.filter(function(r){return r.kd!=="ok"&&!r.ig}),igs=rows.filter(function(r){return r.ig}),wb=R.weeks.filter(function(w){return w.kd!=="ok"&&!w.ig}),c={nof:0,menos:0,mas:0,extra:0,pau:0};bad.forEach(function(r){c[r.kd]++});
  var anyDay=Object.keys(bx.days).some(function(k){return k>=iso(ms)&&k<=iso(me)});
@@ -533,7 +603,7 @@ function renderFic(ms,me,mn){
  $("bxBox").innerHTML=h;
  var T={};rows.forEach(function(r){if(r.kd==="pau"){if(!r.ig)(T[r.n]=T[r.n]||{e:0,f:0,a:0,o:0}).a++;return}var x=T[r.n]=T[r.n]||{e:0,f:0,a:0,o:0};x.e+=r.e;x.f+=r.f;if(r.kd!=="ok"&&!r.ig)x.a++});
  R.weeks.forEach(function(w){var x=T[w.n]=T[w.n]||{e:0,f:0,a:0,o:0};x.o+=w.o;if(w.kd!=="ok"&&!w.ig)x.a++});var tn=Object.keys(T).sort();
- $("bxTot").innerHTML=tn.length?'<div class="scroll"><table><tr><th>Profe</th><th class="r">Horas de clase</th><th class="r">Otras tareas<br><small>h por semana</small></th><th class="r">Fichado</th><th class="r">Diferencia</th><th class="r">Avisos</th><th></th></tr>'+tn.map(function(n){var x=T[n],df=x.f-x.e-x.o;return"<tr><td>"+av(n)+" "+esc(n)+'</td><td class="r">'+fmin(x.e)+(x.o?' <small class="help">+ '+fmin(x.o)+"</small>":"")+'</td><td class="r"><input type="text" class="nli" data-nl="'+esc(n)+'" inputmode="decimal" value="'+(nlOf(n)?fh(nlOf(n)):"")+'" placeholder="0" aria-label="Horas de otras tareas a la semana de '+esc(n)+'"></td><td class="r">'+fmin(x.f)+'</td><td class="r">'+(df>0?"+":"")+fmin(df)+'</td><td class="r">'+(x.a||"–")+'</td><td class="r">'+(x.a?'<button class="sm" data-msg="'+esc(n)+'">Copiar mensaje</button>':"")+"</td></tr>"}).join("")+'</table></div><div id="msgm" role="status"></div><div class="help">Solo días ya pasados que vienen en el archivo de Bixpe. «Otras tareas»: horas a la semana que hace fuera de clase (recepción, limpieza…). Con ellas no se avisa cada día de que ficha de más; se revisa la semana entera. No cambian lo que se paga.</div>':'<div class="empty">Sin datos.</div>';
+ $("bxTot").innerHTML=tn.length?'<div class="scroll"><table><tr><th>Profe</th><th class="r">Horas de clase</th><th class="r">Otras tareas<br><small>h por semana</small></th><th class="r">Fichado</th><th class="r">Diferencia</th><th class="r">Avisos</th><th></th></tr>'+tn.map(function(n){var x=T[n],df=x.f-x.e-x.o;return"<tr><td>"+av(n)+' <button class="lnk" type="button" data-pfgo="'+esc(n)+'">'+esc(n)+'</button></td><td class="r">'+fmin(x.e)+(x.o?' <small class="help">+ '+fmin(x.o)+"</small>":"")+'</td><td class="r"><input type="text" class="nli" data-nl="'+esc(n)+'" inputmode="decimal" value="'+(nlOf(n)?fh(nlOf(n)):"")+'" placeholder="0" aria-label="Horas de otras tareas a la semana de '+esc(n)+'"></td><td class="r">'+fmin(x.f)+'</td><td class="r">'+(df>0?"+":"")+fmin(df)+'</td><td class="r">'+(x.a||"–")+'</td><td class="r">'+(x.a?'<button class="sm" data-msg="'+esc(n)+'">Copiar mensaje</button>':"")+"</td></tr>"}).join("")+'</table></div><div id="msgm" role="status"></div><div class="help">Solo días ya pasados que vienen en el archivo de Bixpe. «Otras tareas»: horas a la semana que hace fuera de clase (recepción, limpieza…). Con ellas no se avisa cada día de que ficha de más; se revisa la semana entera. No cambian lo que se paga.</div>':'<div class="empty">Sin datos.</div>';
  var fs=Object.keys(bx.p).sort(function(a,b){return a.localeCompare(b)}),ns=peopleNames();
  $("bxMap").innerHTML=fs.length?'<div class="scroll"><table class="bxmap"><tr><th>En Bixpe</th><th>Profe del horario</th><th class="r">Fichado en '+esc(mn)+"</th></tr>"+fs.map(function(f){var p=bxProfe(f),tot=0;Object.keys(bx.p[f]).forEach(function(k){if(k>=iso(ms)&&k<=iso(me))tot+=bx.p[f][k]});
   return'<tr class="'+(!p&&tot>0&&!Object.prototype.hasOwnProperty.call(bxmap,f)?"warnr":"")+'"><td>'+esc(f)+'</td><td><select data-bxm="'+esc(f)+'"><option value="">— No es profe —</option>'+ns.map(function(n){return"<option"+(n===p?" selected":"")+">"+esc(n)+"</option>"}).join("")+"</select>"+(Object.prototype.hasOwnProperty.call(bxmap,f)?"":' <small class="help">automático</small>')+'</td><td class="r">'+(tot?fmin(tot):"–")+"</td></tr>"}).join("")+"</table></div>":'<div class="help">Aparecerán al importar el archivo.</div>'}
@@ -545,12 +615,12 @@ function unzip(buf){var b=new Uint8Array(buf),e=-1,out={};for(var i=b.length-22;
   if(x.m===0)return Promise.resolve(new TextDecoder().decode(d));if(x.m!==8||typeof DecompressionStream==="undefined")return Promise.reject(new Error("deflate"));
   return new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text()}}}
 function readXlsx(buf){var z=unzip(buf),P=new DOMParser(),A=Array.prototype;
- var sh=z.names.filter(function(n){return/^xl\/worksheets\/sheet\d+\.xml$/.test(n)}).sort()[0];if(!sh)throw new Error("hoja");
- return Promise.all([z.get("xl/sharedStrings.xml"),z.get(sh)]).then(function(r){var ss=[];
+ var sh=z.names.filter(function(n){return/^xl\/worksheets\/sheet\d+\.xml$/.test(n)}).sort();if(!sh.length)throw new Error("hoja");
+ return Promise.all([z.get("xl/sharedStrings.xml")].concat(sh.map(function(n){return z.get(n)}))).then(function(r){var ss=[];
   if(r[0])A.forEach.call(P.parseFromString(r[0],"application/xml").getElementsByTagNameNS("*","si"),function(si){ss.push(A.map.call(si.getElementsByTagNameNS("*","t"),function(x){return x.textContent}).join(""))});
-  var g={};A.forEach.call(P.parseFromString(r[1],"application/xml").getElementsByTagNameNS("*","c"),function(c){var m=/^([A-Z]+)(\d+)$/.exec(c.getAttribute("r")||"");if(!m)return;var t=c.getAttribute("t"),v=c.getElementsByTagNameNS("*","v")[0],val;
+  return r.slice(1).map(function(xml){var g={};A.forEach.call(P.parseFromString(xml,"application/xml").getElementsByTagNameNS("*","c"),function(c){var m=/^([A-Z]+)(\d+)$/.exec(c.getAttribute("r")||"");if(!m)return;var t=c.getAttribute("t"),v=c.getElementsByTagNameNS("*","v")[0],val;
    if(t==="s")val=v?ss[+v.textContent]||"":"";else if(t==="inlineStr")val=A.map.call(c.getElementsByTagNameNS("*","t"),function(x){return x.textContent}).join("");else val=v?v.textContent:"";
-   var col=0;for(var i=0;i<m[1].length;i++)col=col*26+m[1].charCodeAt(i)-64;(g[+m[2]]=g[+m[2]]||{})[col]=val});return g})}
+   var col=0;for(var i=0;i<m[1].length;i++)col=col*26+m[1].charCodeAt(i)-64;(g[+m[2]]=g[+m[2]]||{})[col]=val});return g})})}
 var MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 function bxDate(s){s=String(s||"").trim();if(/^\d{4,6}(\.\d+)?$/.test(s)){var d0=new Date(1899,11,30);return add(d0,Math.floor(+s))}
  var m=/(\d{1,2})\s+(?:de\s+)?([a-záéíóúñ]+)\s+(?:de\s+)?(\d{4})/i.exec(s);if(m){var mi=MESES.indexOf(nrm(m[2]));if(mi>-1)return new Date(+m[3],mi,+m[1])}
@@ -566,15 +636,39 @@ function bxParse(g){var R=Object.keys(g).map(Number).sort(function(a,b){return a
  var p={},z={},cur="";R.forEach(function(r){if(r<=hr)return;var row=g[r];if((row[cE]||"").trim())cur=row[cE].trim();var es=nrm(row[cS]);if(!cur||(es!=="trabajando"&&es!=="en pausa"))return;
   var tg=es==="trabajando"?p:z,o=tg[cur]=tg[cur]||{};days.forEach(function(c,i){var m=bxMin(row[c]);if(m!=null&&(tg===p||m>0))o[iso(dates[i])]=m})});
  return{p:p,z:z,from:iso(dates[0]),to:iso(dates[dates.length-1]),all:dates.map(iso)}}
-function bxImport(file){note("bxmsg","ok","Leyendo "+file.name+"…");var fm=/(20\d{2})(\d{2})(\d{2})\d{4}/.exec(file.name),fk=fm?fm[1]+"-"+fm[2]+"-"+fm[3]:null;file.arrayBuffer().then(readXlsx).then(function(g){var r=bxParse(g),td=iso(new Date()),n=0;if(fk&&fk<td)td=fk;
+/* Informe de jornadas: una hoja por persona; cada bloque es un día con sus entradas, pausas y salidas */
+function isJor(gs){return gs.some(function(g){return Object.keys(g).slice(0,6).some(function(r){return Object.keys(g[r]).some(function(c){return nrm(g[r][c]).indexOf("informe de jornadas")>-1})})})}
+function jorDate(v){var m=/(\d{1,2})\s+(?:de\s+)?([a-z]+)\s+(?:de\s+)?(20\d{2})/.exec(nrm(v));if(!m)return null;var i=MESES.indexOf(m[2]);if(i<0&&MCAT[m[2]]!=null)i=MCAT[m[2]];return i<0?null:m[3]+"-"+pad(i+1)+"-"+pad(+m[1])}
+function jorDur(v){v=nrm(v);if(v.indexOf("menos de un minuto")>-1)return 0;var h=/(\d+)\s*hora/.exec(v),m=/(\d+)\s*minuto/.exec(v);return h||m?(h?+h[1]*60:0)+(m?+m[1]:0):null}
+/* El valor de una etiqueta: la siguiente celda que no repita la etiqueta (Bixpe la duplica en las celdas combinadas) */
+function cellAfter(row,c,lab){for(var i=c+1;i<=c+4;i++){var v=String(row[i]||"").trim();if(v&&nrm(v)!==lab)return v}return""}
+function jorParse(gs){var p={},z={},sg={},from=null,to=null;
+ gs.forEach(function(g){var R=Object.keys(g).map(Number).sort(function(a,b){return a-b}),name="",cur=null,open=null;
+  R.forEach(function(r){var row=g[r];Object.keys(row).forEach(function(c){var v=nrm(row[c]);if(v==="empleado"&&!name)name=cellAfter(row,+c,v);
+   if(v==="intervalo"){var m=/(\d{2})\/(\d{2})\/(\d{4})\s*-\s*(\d{2})\/(\d{2})\/(\d{4})/.exec(cellAfter(row,+c,v));if(m){var a=m[3]+"-"+m[2]+"-"+m[1],b=m[6]+"-"+m[5]+"-"+m[4];if(!from||a<from)from=a;if(!to||b>to)to=b}}})});
+  if(!name)return;var P=p[name]=p[name]||{},Z=z[name]=z[name]||{},S=sg[name]=sg[name]||{};
+  function shut(end){if(open!=null&&cur){(S[cur]=S[cur]||[]).push([open,end])}open=null}
+  R.forEach(function(r){var a=String(g[r][1]||"").trim(),b=nrm(g[r][2]),d=jorDate(a),t=/^(\d{1,2}):(\d{2})/.exec(a);
+   if(nrm(a)==="resumen"){shut(null);cur=null;return}
+   if(d){shut(null);cur=d;if(P[d]==null)P[d]=0;return}if(!cur)return;
+   if(t){var m=+t[1]*60+ +t[2];if(/^(inicio|reanuda)/.test(b)){shut(null);open=m}else if(/^(pausa|finaliza)/.test(b))shut(open!=null&&m<open?1440:m);return}
+   var du=jorDur(g[r][2]);if(du==null)return;if(nrm(a)==="total tiempo trabajado")P[cur]+=du;else if(nrm(a)==="total tiempo en pausa"&&du)Z[cur]=(Z[cur]||0)+du});
+  Object.keys(S).forEach(function(k){S[k].sort(function(x,y){return x[0]-y[0]})})});
+ if(!from||!to||!Object.keys(p).length)throw new Error("formato");
+ var all=[];for(var d=pdt(from);iso(d)<=to;d=add(d,1))all.push(iso(d));
+ return{p:p,z:z,s:sg,from:from,to:to,all:all}}
+function segSum(L){return(L||[]).reduce(function(t,x){return t+(x[1]==null?0:x[1]-x[0])},0)}
+function bxImport(file){note("bxmsg","ok","Leyendo "+file.name+"…");var fm=/(20\d{2})(\d{2})(\d{2})\d{4}/.exec(file.name),fk=fm?fm[1]+"-"+fm[2]+"-"+fm[3]:null;file.arrayBuffer().then(readXlsx).then(function(gs){var r=isJor(gs)?jorParse(gs):bxParse(gs[0]),td=iso(new Date()),n=0;if(fk&&fk<td)td=fk;
   bx.pz=bx.pz||{};r.all.forEach(function(k){if(k>=td)return;bx.days[k]=1;Object.keys(bx.p).forEach(function(f){delete bx.p[f][k]});Object.keys(bx.pz).forEach(function(f){delete bx.pz[f][k]})});
   Object.keys(r.z).forEach(function(f){var o=bx.pz[f]=bx.pz[f]||{};Object.keys(r.z[f]).forEach(function(k){if(k<td)o[k]=r.z[f][k]})});
   Object.keys(r.p).forEach(function(f){var o=bx.p[f]=bx.p[f]||{};n++;Object.keys(r.p[f]).forEach(function(k){if(k<td)o[k]=r.p[f][k]})});
+  bx.s=bx.s||{};r.all.forEach(function(k){if(k>=td)return;Object.keys(bx.s).forEach(function(f){if(!bx.s[f][k])return;if(r.s||Math.abs(segSum(bx.s[f][k])-((r.p[f]||{})[k]||0))>5)delete bx.s[f][k]})});
+  if(r.s)Object.keys(r.s).forEach(function(f){var o=bx.s[f]=bx.s[f]||{};Object.keys(r.s[f]).forEach(function(k){if(k<td)o[k]=r.s[f][k]})});
   bx.last={at:td,from:r.from,to:r.to<td?r.to:iso(add(pdt(td),-1)),n:n};sv("profes.bx",bx);
   var ms=pdt(r.from);mon=firstMon(ms.getFullYear(),ms.getMonth());calMode="mes";view="fic";render();
   var un=Object.keys(r.p).filter(function(f){return!bxProfe(f)&&Object.keys(r.p[f]).length});
-  note("bxmsg",un.length?"warn":"ok","Importado: "+plural(n,"persona","personas")+", del "+fd(r.from)+" al "+fd(bx.last.to)+"."+(un.length?" Sin emparejar y con fichajes: "+un.join(", ")+". Revísalo en «Nombres en Bixpe».":""))})
- .catch(function(e){note("bxmsg","err",/deflate/.test(e&&e.message)?"Este navegador no puede abrir el Excel. Prueba con Chrome, Edge o Firefox actualizados.":"No reconozco este archivo. Tiene que ser el «Resumen laboral» exportado de Bixpe en Excel (.xlsx).")})}
+  note("bxmsg",un.length?"warn":"ok","Importado: "+plural(n,"persona","personas")+", del "+fd(r.from)+" al "+fd(bx.last.to)+"."+(r.s?" En Perfil tienes el diagrama de cada persona.":" Este archivo solo trae totales; para ver entradas y salidas, sube el «Informe de jornadas».")+(un.length?" Sin emparejar y con fichajes: "+un.join(", ")+". Revísalo en «Nombres en Bixpe».":""))})
+ .catch(function(e){note("bxmsg","err",/deflate/.test(e&&e.message)?"Este navegador no puede abrir el Excel. Prueba con Chrome, Edge o Firefox actualizados.":"No reconozco este archivo. Tiene que ser el «Informe de jornadas» o el «Resumen laboral» de Bixpe en Excel (.xlsx).")})}
 
 /* ---------- calendario del curso ---------- */
 var MCAT={gener:0,febrer:1,marc:2,abril:3,maig:4,juny:5,juliol:6,agost:7,setembre:8,octubre:9,novembre:10,desembre:11};
@@ -817,6 +911,7 @@ $("bxall").onclick=function(){bxAll=!bxAll;render()};
 document.addEventListener("click",function(e){
  var ar=e.target.closest("[data-arr]");if(ar){var nw=new Date();arr[ar.getAttribute("data-arr")]=pad(nw.getHours())+":"+pad(nw.getMinutes());sv("profes.arr",arr);render();return}
  var ua=e.target.closest("[data-unarr]");if(ua){e.preventDefault();delete arr[ua.getAttribute("data-unarr")];sv("profes.arr",arr);render();return}
+ var pg=e.target.closest("[data-pfgo]");if(pg){pfSel=pg.getAttribute("data-pfgo");view="pro";render();window.scrollTo(0,0);return}
  var pp=e.target.closest("[data-ppdf]");if(pp){profPdf(pp.getAttribute("data-ppdf"));return}
  if(e.target.closest("[data-bknow]")){$("bk").click();return}if(e.target.closest("[data-bksn]")){CFG.bkSn=iso(new Date());sv("profes.cfg",CFG);renderBkBan();return}
  if(e.target.closest("#clOn")){var cm0=monthOf();closed[ymOf(cm0)]={at:iso(new Date()),h:snapMonth(cm0)};sv("profes.closed",closed);render();return}
@@ -840,6 +935,7 @@ $("abGo").onclick=function(){var o={id:"a"+Date.now(),n:$("abN").value,a:$("abA"
  if(!o.n||!o.a){note("abMsg","err","Elige el profe y al menos la fecha de inicio.");return}if(o.b<o.a){note("abMsg","err","La fecha «hasta» es anterior a «desde».");return}if(o.w===o.n){note("abMsg","err","No puede cubrirse a sí mismo.");return}
  var n=applyAbs(o);if(!n){note("abMsg","err",o.n+" no tiene clases entre esas fechas.");return}abs.push(o);sv("profes.abs",abs);sv("profes.rec",rec);$("abA").value="";$("abB").value="";$("abM").value="";$("abW").value="";render();
  note("abMsg","ok","Apuntadas "+plural(n,"clase","clases")+" de "+o.n+(o.w?", cubiertas por "+o.w:" como ausencia")+(o.m?" ("+o.m+")":"")+".")};
+$("ltI").onchange=function(){var n=parseInt(this.value,10);CFG.late=n>=0&&n<=120?n:5;sv("profes.cfg",CFG);render()};
 $("tol").onchange=function(){var n=parseInt(this.value,10);CFG.tol=n>=0&&n<=240?n:20;sv("profes.cfg",CFG);render()};
 $("bxMap").addEventListener("change",function(e){var f=e.target.getAttribute("data-bxm");if(f==null)return;bxmap[f]=e.target.value;sv("profes.bxmap",bxmap);render()});
 function dl(name,text,mime){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a)}
