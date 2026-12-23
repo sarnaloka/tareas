@@ -86,6 +86,22 @@ tr.dim td{color:var(--soft)}tr.dayh td{background:#f5f7fa;font-weight:700;paddin
 .sug{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--t0l);border-radius:10px;padding:10px 14px;margin:0 0 8px}.sug .btn{padding:4px 12px}
 .nli{width:64px!important;padding:5px 8px!important;text-align:right}.xg4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
 .av.lg{color:#fff}
+.rl{display:grid;gap:0;margin:4px 0 12px}
+.rl>div{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rl .t{flex:1;min-width:0}.rl .t b{display:block}.rl .t small{display:block;color:var(--soft);font-size:14px;line-height:1.45}
+.rtg{display:grid;margin:12px 0 4px}
+.rtd{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 10px;padding:7px 0;border-top:1px solid var(--line);align-items:start}
+.rtd>b{line-height:44px}
+.rtr{display:flex;align-items:center;gap:6px}.rtr+.rtr{margin-top:6px}
+.rtr input[type=time]{flex:0 1 116px;min-width:0;width:116px;min-height:44px;padding:6px 8px;font:inherit;font-size:16px;font-variant-numeric:tabular-nums;border:1px solid #b9c4cf;border-radius:8px}
+.rtr button{min-height:44px;min-width:44px;flex:none}
+.rtd .lnk{font-size:14.5px;margin:0;min-height:44px}
+.rtr .lib{color:var(--soft);line-height:44px;margin-right:auto}
+.rtd .hint{font-size:13.5px;color:var(--soft);margin-left:10px}
+.rtv{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.rtv [aria-pressed=true]{outline:2px solid var(--t0);outline-offset:-2px}
+@media (max-width:899px){html.embedded dialog{margin:12px auto auto;max-height:calc(100% - 134px)}}
+#rt button:disabled{opacity:.45;box-shadow:none!important;cursor:default}
+.rtf{display:grid;gap:4px;margin-top:12px}.rtf label{font-weight:600}
 button.lnk,button.lnk:hover,button.lnk:active{border:0!important;background:none!important;box-shadow:none!important;transform:none!important;padding:10px 4px!important;margin:-10px 0;color:inherit!important;font:inherit;text-decoration:underline;text-underline-offset:.16em;cursor:pointer}
 .jt{margin:6px 0 4px;border-top:1px solid var(--line)}
 .jr{border-bottom:1px solid var(--line)}
@@ -193,8 +209,8 @@ html[data-theme="dark"] .jv small.bad{color:#ffab98}html[data-theme="dark"] .jv 
  <div class="sec"><h2>Envío de horas</h2><label for="send">Día del mes en que envías las horas</label><input type="text" id="send" inputmode="numeric" style="max-width:100px"><div class="help">Se usa en la cuenta atrás de la cabecera.</div></div>
  <div class="sec"><h2>Días festivos</h2><div class="help" style="margin:0 0 8px">Las clases de estos días no suman horas. Si un festivo sí hubo clase, ponla como «Ha venido» ese día.</div>
   <div class="btns" style="margin-top:0"><input type="date" id="fdate" style="width:auto"><input type="text" id="fname" placeholder="Nombre (opcional)" style="width:auto;flex:1;min-width:160px"><button id="fadd">Añadir festivo</button></div><div id="flist" style="margin-top:10px"></div></div>
- <div class="sec"><h2>Personal de recepción</h2><div class="help" style="margin:0 0 8px">Para quien ficha pero no da clase. Una línea por persona: nombre ; días y horas. Días: L, M, X, J, V, S, D o un rango como L-V. Si el turno cambia, añade otra línea con «desde» y la fecha. Suman en el resumen, en el Excel y en los fichajes.</div><textarea id="rcpI" rows="4" placeholder="Recepción tarde ; L-V 16:00-21:00 ; S 9:00-14:00
-Recepción tarde ; L-J 16:00-20:00 ; desde 01/02/2027"></textarea><div id="rcpW"></div></div>
+ <div class="sec"><h2>Personal de recepción</h2><div class="help" style="margin:0 0 8px">Quién hace recepción y con qué horario, dé clase o no. Suma en el resumen, en el Excel y en los fichajes.</div><div class="rl" id="rcpL"></div><button type="button" data-rta="1">Añadir persona</button><details id="rcpD" style="margin-top:14px"><summary>Escribirlo como texto</summary><div class="help" style="margin:8px 0">Una línea por persona: nombre ; días y horas. Días: L, M, X, J, V, S, D o un rango como L-V. Si el turno cambia, añade otra línea con «desde» y la fecha; si deja de hacer recepción, escribe «sin turno» y la fecha.</div><textarea id="rcpI" rows="4" placeholder="Recepción tarde ; L-V 16:00-21:00 ; S 9:00-14:00
+Recepción tarde ; L-J 16:00-20:00 ; desde 01/02/2027"></textarea></details><div id="rcpW"></div></div>
  <div class="sec"><h2>Salas</h2><label for="salasI">Salas de la escuela (separadas por comas)</label><input type="text" id="salasI" placeholder="Sala 1, Sala 2, Sala grande"><div id="salasW"></div><div id="salasT" style="margin-top:10px"></div></div>
  <div class="sec"><h2>Calendario del curso</h2><div class="help" style="margin:0 0 8px">Pega el calendario de la escuela, por ejemplo el correo a las familias. Reconoce el inicio y el final de curso, las vacaciones, los festivos y los días de libre disposición, y los marca como no lectivos. Los festivales no se marcan.</div>
   <div id="curso"></div><textarea id="calT" spellcheck="false" style="height:220px;margin-top:10px;font:14px/1.4 inherit"></textarea><div class="btns"><button id="calR">Leer calendario</button></div><div id="calP"></div></div>
@@ -210,6 +226,7 @@ Para una clase de un solo día, mejor usa «+ Clase puntual» en ese día.</div>
 </section>
 </main><div style="height:40px"></div></div>
 <dialog id="sh"><div class="shin" id="shBody"></div></dialog>
+<dialog id="rt" aria-labelledby="rtH"><div class="shin" id="rtBody"></div></dialog>
 <script src="../vendor/jspdf.umd.min.js"></script>
 <script src="../vendor/jspdf.plugin.autotable.min.js"></script>
 <script>
@@ -408,13 +425,14 @@ function renderPodio(ms,mn){
  if(pun)P.push(["🇨🇭","Puntualidad suiza",pun.n,"Cero faltas con "+fh(pun.s.teo)+" h"]);
  h+='<div class="prizes">'+P.map(function(p){return'<div class="prize"><span class="ic">'+p[0]+"</span><b>"+p[1]+"</b>"+esc(p[2])+"<br><small>"+esc(p[3])+"</small></div>"}).join("")+"</div>";
  $("podio").innerHTML=h}
+function rtBtn(n){return'<div class="btns" style="margin:4px 0 14px"><button class="sm" type="button" data-rte="'+esc(n)+'">'+(isRcp(n)?"Editar su turno de recepción":"También hace recepción: poner turno")+"</button></div>"}
 function renderProf(ms,mn){var ns=peopleNames();if(ns.indexOf(pfSel)<0)pfSel=ns[0]||"";
  $("pfh").innerHTML=(pfSel?av(pfSel,true):"")+'<h2>Perfil</h2><select id="pf" aria-label="Profe">'+ns.map(function(n){return'<option value="'+esc(n)+'"'+(n===pfSel?" selected":"")+">"+esc(n)+(activeOn(n,iso(new Date()))?"":" (ya no está)")+"</option>"}).join("")+"</select>";
  var me=new Date(ms.getFullYear(),ms.getMonth()+1,0),s=stats(pfSel,ms,me),bd=badges(pfSel,ms);
  var T=function(v,l){return'<div class="stat"><b>'+v+"</b><small>"+l+"</small></div>"};
  var h='<div class="stats">'+T(fh(s.teo)+" h","Teórico (días confirmados)")+T(fh(s.done+s.sub)+" h","Hechas")+T(fh(s.aus)+" h","Ausencias")+T(fh(s.out)+" h","Sustituidas por otros")+T(fh(s.sub)+" h","Sustituciones que hizo")+T(s.teo?Math.round(s.done/s.teo*100)+"%":"–","Asistencia a sus clases")+(rateOf(pfSel)?T(money((s.done+s.sub)*rateOf(pfSel)),"Importe del mes"):"")+"</div>";
- h+=renderJor(pfSel,ms,me,mn);
- if(isRcp(pfSel)&&allNames().indexOf(pfSel)<0){var RS=rcpSum(pfSel,ms,me);$("pfc").innerHTML='<div class="stats">'+T(fh(RS.e/60)+" h","Horas de turno (días confirmados)")+T(RS.dias,"Días de turno")+"</div>"+renderJor(pfSel,ms,me,mn);return}
+ h+=renderJor(pfSel,ms,me,mn)+(pfSel?rtBtn(pfSel):"");
+ if(isRcp(pfSel)&&allNames().indexOf(pfSel)<0){var RS=rcpSum(pfSel,ms,me);$("pfc").innerHTML='<div class="stats">'+T(fh(RS.e/60)+" h","Horas de turno (días confirmados)")+T(RS.dias,"Días de turno")+"</div>"+renderJor(pfSel,ms,me,mn)+rtBtn(pfSel);return}
  var stf=CFG.staff[pfSel]||{};h+='<div class="pfx"><label>En la escuela desde<input type="date" data-stf="a" value="'+esc(stf.a||"")+'"></label><label>hasta<input type="date" data-stf="b" value="'+esc(stf.b||"")+'"></label><label>Precio por hora<input type="text" data-rate="1" inputmode="decimal" placeholder="0" value="'+(rateOf(pfSel)?fh(rateOf(pfSel)):"")+'"> €</label><button class="sm" data-ppdf="'+esc(pfSel)+'">PDF de '+esc(pfSel)+" · "+esc(mn)+"</button></div>"+(stf.b?'<div class="help" style="margin-top:-4px">Desde el '+fd(stf.b)+", sus clases salen como «falta quién sustituye» hasta que las quites del horario o elijas sustituto.</div>":"");
  h+="<h3>Insignias</h3>"+(bd.length?'<div class="badges">'+bd.map(function(b){return'<div class="badge">'+b[0]+" "+esc(b[1])+"<small>"+esc(b[2])+"</small></div>"}).join("")+"</div>":'<div class="help">Todavía no tiene insignias. Llegarán con las semanas.</div>');
  var m6=[],mx=0;for(var i=5;i>=0;i--){var a=new Date(ms.getFullYear(),ms.getMonth()-i,1),st=stats(pfSel,a,new Date(a.getFullYear(),a.getMonth()+1,0)),v=st.done+st.sub;mx=Math.max(mx,v);m6.push([a.toLocaleDateString("es-ES",{month:"short"}),v])}
@@ -510,7 +528,7 @@ function renderJor(n,ms,me,mn){if(!bxOf(n).length)return"";var td=iso(new Date()
   var fl=x.ig?["","Ignorado"]:no?["bad","Sin fichar"]:x.open?["bad","Falta la salida"]:x.gap?["bad","Falta un tramo"]:x.late?["bad",x.late+" min tarde"]:!x.e?["mid","No le tocaba"]:x.early?["mid","Salió "+x.early+" min antes"]:df>tol?["mid","+"+hs(df)]:df<-tol?["bad","−"+hs(-df)]:null;
   var toc=x.c.map(function(q){return hm(q[0])+"–"+hm(q[1])+" "+q[2]}).concat(x.r.map(function(q){return hm(q[0])+"–"+hm(q[1])+" Recepción"}));
   var wd=wdOf(x.d);
-  return'<details class="jr'+(no?" no":"")+'"><summary><span class="jd">'+DNAME[wd].slice(0,2)+" "+x.d.getDate()+'</span><span class="jh">'+(tx.join(" · ")||(no?"":"Solo el total"))+'</span><span class="jv"><b>'+(x.f||x.s.length?hs(x.f):"–")+"</b> <span>/ "+(x.e?hs(x.e):"–")+"</span>"+(fl?'<small class="'+fl[0]+'">'+esc(fl[1])+"</small>":"")+'</span><span class="jk" aria-hidden="true">'+bar+"</span></summary>"+
+  return'<details class="jr'+(no?" no":"")+'"><summary><span class="jd">'+(DNAME[wd]||"Domingo").slice(0,2)+" "+x.d.getDate()+'</span><span class="jh">'+(tx.join(" · ")||(no?"":"Solo el total"))+'</span><span class="jv"><b>'+(x.f||x.s.length?hs(x.f):"–")+"</b> <span>/ "+(x.e?hs(x.e):"–")+"</span>"+(fl?'<small class="'+fl[0]+'">'+esc(fl[1])+"</small>":"")+'</span><span class="jk" aria-hidden="true">'+bar+"</span></summary>"+
    '<div class="jx"><b>Tocaba:</b> '+(toc.length?esc(toc.join(" · ")):"nada")+"<br><b>Fichó:</b> "+(tx.length?tx.join(" · "):x.f?"solo consta el total, "+fmin(x.f):"nada")+(x.nt.length?"<br>"+esc(x.nt.join(" · ")):"")+(wd<6?'<br><button class="sm" type="button" data-day="'+x.k+'">Abrir día</button>':"")+"</div></details>"}).join("");
  var dt=TF-TE,T=function(v,l){return'<div class="stat"><b>'+v+"</b><small>"+l+"</small></div>"};
  return h+'<div class="stats">'+T(hs(TF)+" / "+hs(TE),"Fichado / tocaba")+T((dt>0?"+":dt<0?"−":"")+hs(Math.abs(dt)),"Diferencia")+T(nl,nl?"Días que llegó tarde ("+ml+" min en total)":"Días que llegó tarde")+T(nn,"Días sin fichar")+"</div>"+
@@ -522,6 +540,7 @@ function rcpParse(txt){var out={},warn=[];String(txt||"").split(/\n/).forEach(fu
   var parts=line.split(";").map(function(x){return x.trim()}).filter(Boolean),name=parts.shift();if(!name){warn.push("Línea "+(li+1)+": falta el nombre.");return}
   var v={f:"2000-01-01",d:[[],[],[],[],[],[],[]]},ok=false;
   parts.forEach(function(p){var m=p.match(/^desde\s+(\d{1,2})\/(\d{1,2})\/(\d{4})$/i);if(m){v.f=m[3]+"-"+pad(+m[2])+"-"+pad(+m[1]);return}
+   if(/^sin turno$/i.test(p)){ok=true;return}
    var dm=p.match(/^([LMXJVSD](?:\s*[-,]\s*[LMXJVSD])*)\s+(.+)$/i);if(!dm){warn.push("Línea "+(li+1)+": no entiendo «"+p+"».");return}
    var days=[],spec=dm[1].toUpperCase().replace(/\s/g,"");spec.split(",").forEach(function(seg){var r=seg.split("-");if(r.length===2){for(var i=DLET[r[0]];i<=DLET[r[1]];i++)days.push(i)}else days.push(DLET[seg])});
    var rs=[];dm[2].split(/[,y]+/).forEach(function(t){var h=t.trim().match(/^(\d{1,2})(?:[:.](\d{2}))?\s*-\s*(\d{1,2})(?:[:.](\d{2}))?$/);if(h){var a=+h[1]*60+(+h[2]||0),b=+h[3]*60+(+h[4]||0);if(b>a)rs.push([a,b])}});
@@ -529,6 +548,82 @@ function rcpParse(txt){var out={},warn=[];String(txt||"").split(/\n/).forEach(fu
    days.forEach(function(d){if(d!=null)v.d[d]=v.d[d].concat(rs)});ok=true});
   if(ok)(out[name]=out[name]||[]).push(v)});
  Object.keys(out).forEach(function(n){out[n].sort(function(a,b){return a.f<b.f?-1:a.f>b.f?1:0})});return{p:out,w:warn}}
+/* ---------- editor del turno de recepción ---------- */
+var DL="LMXJVSD",RT=null,DN7=DNAME.concat("Domingo");
+function rtDays(d,dash){var out=[],i=0;while(i<7){var t=d[i].map(function(r){return hm(r[0])+dash+hm(r[1])}).join(", ");if(!t){i++;continue}var j=i;while(j<6&&d[j+1].map(function(r){return hm(r[0])+dash+hm(r[1])}).join(", ")===t)j++;out.push((j>i?DL[i]+(dash==="-"?"-":"–")+DL[j]:DL[i])+" "+t);i=j+1}return out}
+function rtLine(n,v){var p=rtDays(v.d,"-");return[n].concat(p.length?p:["sin turno"],v.f>"2000-01-01"?["desde "+v.f.slice(8)+"/"+v.f.slice(5,7)+"/"+v.f.slice(0,4)]:[]).join(" ; ")}
+/* Cambia solo las líneas de esa persona; las demás (y las notas con #) se quedan como estaban */
+function rtWrite(n,vs){var out=[],put=false,L=vs.slice().sort(function(a,b){return a.f<b.f?-1:1}).map(function(v){return rtLine(n,v)});
+ String(CFG.rcpTxt||"").split(/\n/).forEach(function(l){var t=l.trim();if(t&&t.charAt(0)!=="#"&&t.split(";").map(function(x){return x.trim()}).filter(Boolean)[0]===n){if(!put){out=out.concat(L);put=true}}else out.push(l)});
+ if(!put)out=out.concat(L);CFG.rcpTxt=out.join("\n").replace(/^\n+|\n+$/g,"");RCP=rcpParse(CFG.rcpTxt).p;sv("profes.cfg",CFG)}
+function rtWeek(d){return d.reduce(function(t,x){return t+x.reduce(function(a,r){return a+Math.max(0,r[1]-r[0])},0)},0)}
+function rtNow(n){var k=iso(new Date()),v=null;(RCP[n]||[]).forEach(function(x){if(x.f<=k)v=x});return v||(RCP[n]||[])[0]}
+function renderRcpList(){var td=iso(new Date());$("rcpL").innerHTML=rcpNames().map(function(n){var v=rtNow(n),nx=RCP[n].filter(function(x){return x.f>td&&x!==v})[0],p=rtDays(v.d,"–");
+  return'<div>'+av(n)+'<div class="t"><b>'+esc(n)+"</b><small>"+(p.length?esc(p.join(" · "))+" ("+hs(rtWeek(v.d))+" a la semana)":"Ahora no hace recepción")+(nx?"<br>Cambia el "+fd(nx.f):"")+'</small></div><button class="sm" type="button" data-rte="'+esc(n)+'" aria-label="Editar el turno de '+esc(n)+'">Editar</button></div>'}).join("")||'<div class="help">Aún no hay nadie. Añade a una persona y pon su horario, o deja que lo proponga con los fichajes de Bixpe.</div>'}
+/* Horario habitual según los fichajes: por día de la semana, los tramos que se repiten en al menos la mitad de los días, a cuartos de hora */
+function rtMed(a){a=a.slice().sort(function(x,y){return x-y});var m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
+function rtCut(S,C){var o=joinSegs(S,15);C.forEach(function(c){var n=[];o.forEach(function(x){if(c[1]<=x[0]||c[0]>=x[1]){n.push(x);return}if(c[0]>x[0])n.push([x[0],c[0]]);if(c[1]<x[1])n.push([c[1],x[1]])});o=n});return o.filter(function(x){return x[1]-x[0]>=30})}
+function rtGuess(files,n,from,to){var by={},all=[],W=[[],[],[],[],[],[],[]],cnt=[0,0,0,0,0,0,0];
+ files.forEach(function(f){var o=(bx.s||{})[f]||{};Object.keys(o).forEach(function(k){if(k<from||(to&&k>=to)||fest[k])return;var L=o[k].filter(function(x){return x[1]!=null&&x[1]>x[0]});if(L.length)by[k]=(by[k]||[]).concat(L)})});
+ all=Object.keys(by).sort();if(!all.length)return null;var lim=iso(add(pdt(all[all.length-1]),-56));all=all.filter(function(k){return k>lim});
+ var G=[[],[],[],[],[],[],[]];all.forEach(function(k){var w=wdOf(pdt(k));cnt[w]++;rtCut(by[k],n?clsSegs(n,k):[]).forEach(function(x){G[w].push([x[0],x[1],k])})});
+ G.forEach(function(L,w){var cl=[];L.sort(function(a,b){return a[0]-b[0]}).forEach(function(x){var c=cl[cl.length-1];if(!c||x[0]>=c.z){c={z:x[1],m:{}};cl.push(c)}c.z=Math.max(c.z,x[1]);var y=c.m[x[2]];c.m[x[2]]=y?[Math.min(y[0],x[0]),Math.max(y[1],x[1])]:[x[0],x[1]]});
+  cl.forEach(function(c){var v=Object.keys(c.m).map(function(k){return c.m[k]});if(v.length*2<cnt[w])return;var q=function(i){return Math.min(1439,Math.round(rtMed(v.map(function(x){return x[i]}))/15)*15)},a=q(0),b=q(1);if(b>a)W[w].push([a,b])})});
+ return{d:W,c:cnt,from:all[0],to:all[all.length-1]}}
+function rtFiles(){return RT.bx?[RT.bx]:RT.n?bxOf(RT.n):[]}
+function rtCopy(d){return d.map(function(x){return x.map(function(r){return[r[0],r[1]]})})}
+function rtBlank(){return[[],[],[],[],[],[],[]]}
+function rtOpen(n){RT={n:n||"",isNew:!n,bx:"",sel:"",i:0,dirty:false,vs:n&&RCP[n]?RCP[n].map(function(v){return{f:v.f,d:rtCopy(v.d)}}):[{f:"2000-01-01",d:rtBlank()}]};
+ if(n&&!RCP[n]){RT.isNew=true;RT.fix=true}
+ if(!RT.isNew){var c=rtNow(n);RT.i=Math.max(0,RCP[n].indexOf(c))}
+ rtFill();if(!$("rt").open)$("rt").showModal()}
+function rtT(v){return v==null?"":hm(v)}
+function rtFill(msg){var v=RT.vs[RT.i],h='<h2 id="rtH" tabindex="-1" style="margin:0">'+(RT.isNew&&!RT.fix?"Añadir a recepción":"Turno de "+esc(RT.n))+"</h2>";
+ if(RT.isNew&&!RT.fix){var P=allNames().filter(function(n){return!isRcp(n)}),B=Object.keys(bx.p).filter(function(f){return!bxProfe(f)&&Object.keys(bx.p[f]).length}).sort(),O=function(val,t){return'<option value="'+esc(val)+'"'+(RT.sel===val?" selected":"")+">"+esc(t)+"</option>"};
+  h+='<div class="rtf"><label for="rtP">Persona</label><select id="rtP">'+O("","Elige…")+(B.length?'<optgroup label="En Bixpe, sin emparejar">'+B.map(function(f){return O("b:"+f,f)}).join("")+"</optgroup>":"")+(P.length?'<optgroup label="Da clase">'+P.map(function(n){return O("n:"+n,n)}).join("")+"</optgroup>":"")+O("o","Otra persona")+"</select></div>";
+  if(RT.sel==="o"||RT.bx)h+='<div class="rtf"><label for="rtN">Nombre para la app</label><input type="text" id="rtN" autocomplete="off" value="'+esc(RT.n)+'"></div>'}
+ if(RT.vs.length>1)h+='<div class="rtv" role="group" aria-label="Horarios">'+RT.vs.map(function(x,i){return'<button class="sm" type="button" data-rt="v'+i+'" aria-pressed="'+(i===RT.i)+'">'+(x.f>"2000-01-01"?"Desde "+fd(x.f):"El primero")+"</button>"}).join("")+"</div>";
+ if(RT.vs.length>1||v.f>"2000-01-01")h+='<div class="rtf"><label for="rtF">Este horario vale desde</label><input type="date" id="rtF" value="'+(v.f>"2000-01-01"?v.f:"")+'"><div class="help" style="margin:0">Vacío = desde siempre.</div></div>';
+ var fs=rtFiles(),has=fs.some(function(f){return Object.keys((bx.s||{})[f]||{}).length});
+ h+='<div class="btns"><button type="button" data-rt="g"'+(has?"":" disabled")+">Proponer con los fichajes</button></div>"+(has?"":'<div class="help">'+(RT.isNew&&!RT.fix&&!RT.sel?"Elige primero a la persona.":"No hay entradas y salidas de esta persona. Importa el «Informe de jornadas» en Fichajes para poder proponer su horario.")+"</div>");
+ var hint=function(d){var c=v.c&&v.c[d];return c?'<span class="hint">Fichó '+plural(c,DN7[d].toLowerCase(),DN7[d].toLowerCase()+(d<5?"":"s"))+(c===1?": compruébalo":"")+"</span>":""};
+ h+='<div id="rtG" role="status"></div><div class="rtg">'+v.d.map(function(L,d){return'<div class="rtd"><b>'+DN7[d].slice(0,2)+"</b><div>"+(L.length?L.map(function(r,i){var id=d+"-"+i;return'<div class="rtr"><input type="time" step="300" data-rth="'+id+'-0" value="'+rtT(r[0])+'" aria-label="'+DN7[d]+', entrada"><span>a</span><input type="time" step="300" data-rth="'+id+'-1" value="'+rtT(r[1])+'" aria-label="'+DN7[d]+', salida"><button class="sm" type="button" data-rt="x'+id+'" aria-label="Quitar este tramo del '+DN7[d].toLowerCase()+'">×</button>'+"</div>"}).join("")+'<button class="lnk" type="button" data-rt="a'+d+'" aria-label="Añadir otro tramo el '+DN7[d].toLowerCase()+'">Otro tramo</button>'+hint(d):'<div class="rtr"><span class="lib">Libre</span><button class="sm" type="button" data-rt="a'+d+'" aria-label="Añadir horas el '+DN7[d].toLowerCase()+'">Añadir horas</button></div>')+"</div>"+"</div>"}).join("")+"</div>";
+ h+='<div class="btns" style="margin-top:6px"><button class="sm" type="button" data-rt="c">Copiar el lunes de martes a viernes</button><button class="sm" type="button" data-rt="n">El turno cambia desde una fecha</button>'+(RT.vs.length>1?'<button class="sm" type="button" data-rt="d">Quitar este horario</button>':"")+"</div>";
+ h+='<div class="help" id="rtS"></div><div id="rtM" role="status"></div><div class="btns"><button class="btn" type="button" data-rt="s">Guardar turno</button><button type="button" data-rt="q">'+(RT.ask==="q"?"Salir sin guardar":"Cancelar")+"</button>"+(RT.isNew?"":'<button type="button" data-rt="r" style="margin-left:auto">'+(RT.ask==="r"?"Sí, quitar de recepción":"Quitar de recepción")+"</button>")+"</div>";
+ $("rtBody").innerHTML=h;rtSum();if(msg)note(msg[2]||"rtM",msg[0],msg[1])}
+function rtSum(){var m=rtWeek(RT.vs[RT.i].d.map(function(L){return L.filter(function(r){return r[0]!=null&&r[1]!=null})}));$("rtS").textContent=m?"En total, "+hs(m)+" a la semana.":"Semana sin horas de recepción."}
+function rtBad(){for(var i=0;i<RT.vs.length;i++){var v=RT.vs[i];for(var j=0;j<i;j++)if(RT.vs[j].f===v.f)return[i,"Hay dos horarios que empiezan el mismo día. Cambia la fecha de uno."];
+  for(var d=0;d<7;d++){var L=v.d[d].slice().sort(function(a,b){return a[0]-b[0]});for(var q=0;q<L.length;q++){var r=L[q],D=DN7[d];if(r[0]==null||r[1]==null)return[i,D+": falta la hora de entrada o la de salida."];if(r[1]<=r[0])return[i,D+": la salida tiene que ser después de la entrada."];if(q&&r[0]<L[q-1][1])return[i,D+": dos tramos se pisan."]}}}return null}
+function rtSave(){var n=RT.n.replace(/[;\n]/g," ").replace(/^#+/,"").replace(/\s+/g," ").trim();if(!n){rtFill(["err","Elige a la persona o escribe su nombre."]);return}
+ if(RT.isNew&&isRcp(n)){rtFill(["err",n+" ya tiene turno. Ciérralo y toca «Editar» en su nombre."]);return}
+ if(RT.bx&&allNames().indexOf(n)>-1){rtFill(["err","Ya hay un profe que se llama "+n+". Si es la misma persona, elígela en «Da clase»; si no, ponle otro nombre."]);return}
+ var b=rtBad();if(b){RT.i=b[0];rtFill(["err",b[1]]);return}
+ if(!RT.vs.some(function(v){return rtWeek(v.d)>0})){rtFill(["err","Pon al menos un día con horas."]);return}
+ RT.vs.forEach(function(v){v.d.forEach(function(L){L.sort(function(a,b){return a[0]-b[0]})})});rtWrite(n,RT.vs);if(RT.bx){bxmap[RT.bx]=n;sv("profes.bxmap",bxmap)}
+ $("rt").close();render()}
+$("rt").addEventListener("cancel",function(e){if(RT&&RT.dirty&&RT.ask!=="q"){e.preventDefault();RT.ask="q";rtFill(["warn","Tienes cambios sin guardar."])}});
+$("rt").addEventListener("change",function(e){var t=e.target,h=t.getAttribute("data-rth"),v=RT.vs[RT.i];
+ if(h){var p=h.split("-");v.d[+p[0]][+p[1]][+p[2]]=t.value?mins(t.value):null;RT.dirty=true;RT.auto=false;rtSum();return}
+ if(t.id==="rtN"){RT.n=t.value;RT.dirty=true;return}
+ if(t.id==="rtF"){v.f=t.value||"2000-01-01";RT.dirty=true;rtFill();return}
+ if(t.id==="rtP"){var x=t.value;if(RT.auto)v.d=rtBlank();RT.auto=false;delete v.c;RT.sel=x;RT.bx="";RT.n="";if(x.slice(0,2)==="n:")RT.n=x.slice(2);if(x.slice(0,2)==="b:"){RT.bx=x.slice(2);var f=RT.bx.trim().split(/\s+/)[0];RT.n=peopleNames().indexOf(f)>-1?RT.bx:f}RT.dirty=!!x;rtFill();var q=$(x==="o"?"rtN":"rtP");if(q)q.focus()}});
+$("rt").addEventListener("click",function(e){var b=e.target.closest("[data-rt]");if(!b)return;var a=b.getAttribute("data-rt"),c=a.charAt(0),r=a.slice(1),v=RT.vs[RT.i],foc=null,msg=null;
+ if(c==="s"){rtSave();return}
+ if(c==="q"){if(RT.dirty&&RT.ask!=="q"){RT.ask="q";rtFill(["warn","Tienes cambios sin guardar."]);$("rtBody").querySelector('[data-rt="q"]').focus();return}$("rt").close();return}
+ if(c==="r"){if(RT.ask!=="r"){RT.ask="r";rtFill(["warn","Se borra su turno y sus horas dejan de contar también en meses pasados. Si solo deja de hacer recepción, usa «El turno cambia desde una fecha» y deja los días libres."]);$("rtBody").querySelector('[data-rt="r"]').focus();return}rtWrite(RT.n,[]);$("rt").close();render();return}
+ RT.ask="";
+ if(c==="v"){RT.i=+r;foc=a}
+ else{RT.dirty=true;if(c!=="g")RT.auto=false;
+  if(c==="a"){var L=v.d[+r];L.push(L.length?[null,null]:[960,1260]);foc="h"+r+"-"+(L.length-1)+"-0"}
+  if(c==="x"){var p=r.split("-");v.d[+p[0]].splice(+p[1],1);foc="a"+p[0]}
+  if(c==="c"){for(var i=1;i<5;i++)v.d[i]=v.d[0].map(function(q){return[q[0],q[1]]});foc="c"}
+  if(c==="n"){var nf=iso(monday(add(new Date(),7)));while(RT.vs.some(function(x){return x.f===nf}))nf=iso(add(pdt(nf),7));RT.vs.push({f:nf,d:rtCopy(v.d)});RT.vs.sort(function(x,y){return x.f<y.f?-1:1});RT.i=RT.vs.map(function(x){return x.f}).indexOf(nf);msg=["ok","Pon la fecha y cambia los días. Hasta entonces sigue valiendo el horario anterior."];foc="F"}
+  if(c==="d"){RT.vs.splice(RT.i,1);RT.i=Math.max(0,RT.i-1);foc="n"}
+  if(c==="g"){foc="g";var nx=RT.vs.filter(function(x){return x.f>v.f}).map(function(x){return x.f}).sort()[0],G=rtGuess(rtFiles(),RT.bx?"":RT.n,v.f,nx);
+   if(!G)msg=["warn","No hay fichajes dentro de las fechas de este horario."];
+   else if(!rtWeek(G.d))msg=["warn","Quitando sus clases, no veo horas de recepción que se repitan en sus fichajes."];
+   else{v.d=G.d;v.c=G.c;RT.auto=true;msg=["ok","Propuesta con los fichajes del "+fd(G.from)+" al "+fd(G.to)+", a cuartos de hora"+(!RT.bx&&allNames().indexOf(RT.n)>-1?" y sin contar sus clases":"")+". Revísala antes de guardar: es lo que suele hacer, no siempre lo que le toca."]}}}
+ if(msg&&c==="g")msg[2]="rtG";rtFill(msg);var el=foc&&(foc==="F"?$("rtF"):foc.charAt(0)==="h"?$("rtBody").querySelector('[data-rth="'+foc.slice(1)+'"]'):$("rtBody").querySelector('[data-rt="'+foc+'"]'));if(el)el.focus();if(msg)$(msg[2]||"rtM").scrollIntoView({block:"nearest"})});
 var RCP=rcpParse(CFG.rcpTxt).p;
 function rcpNames(){return Object.keys(RCP).sort()}
 function isRcp(n){return Object.prototype.hasOwnProperty.call(RCP,n)}
@@ -800,7 +895,7 @@ function salaOf(c){var nm=String(c.n).replace(/ \(recuperación\)$/,"");return c
 function salaRows(){var o={};vers.forEach(function(v){parse(v.raw).forEach(function(c){(o[c.n]=o[c.n]||{})[c.t]=1})});var out=[];Object.keys(o).sort(function(a,b){return a.localeCompare(b)}).forEach(function(n){var T=Object.keys(o[n]);if(T.length>1)T.sort(function(a,b){return a.localeCompare(b)}).forEach(function(t){out.push({n:n,t:t})});else out.push({n:n,t:""})});return out}
 function allClassNames(){var o={};vers.forEach(function(v){parse(v.raw).forEach(function(c){o[c.n]=1})});return Object.keys(o).sort(function(a,b){return a.localeCompare(b)})}
 function overlaps(list){var out=[];for(var i=0;i<list.length;i++)for(var j=i+1;j<list.length;j++){var a=list[i],b=list[j],sa=salaOf(a);if(!sa||sa!==salaOf(b))continue;var a0=mins(a.s),a1=a0+a.h*60,b0=mins(b.s),b1=b0+b.h*60;if(a0<b1&&b0<a1)out.push([a,b,sa])}return out}
-function renderSalas(){if($("rcpI")&&document.activeElement!==$("rcpI"))$("rcpI").value=CFG.rcpTxt||"";var S=CFG.salas||[];$("salasI").value=S.join(", ");
+function renderSalas(){renderRcpList();if($("rcpI")&&document.activeElement!==$("rcpI"))$("rcpI").value=CFG.rcpTxt||"";var S=CFG.salas||[];$("salasI").value=S.join(", ");
  if(!S.length){$("salasT").innerHTML='<div class="help">Escribe primero las salas, separadas por comas, y pulsa fuera del cuadro.</div>';return}
  $("salasT").innerHTML='<div class="scroll"><table class="bxmap"><tr><th>Clase</th><th>Sala</th></tr>'+salaRows().map(function(r){var v=r.t?((CFG.salaOfT||{})[r.n+"|"+r.t]||(CFG.salaOf||{})[r.n]||""):((CFG.salaOf||{})[r.n]||"");return"<tr><td>"+esc(r.n)+(r.t?' <small class="help">· '+esc(r.t)+"</small>":"")+'</td><td><select '+(r.t?'data-salat="'+esc(r.n+"|"+r.t)+'"':'data-sala="'+esc(r.n)+'"')+'><option value="">—</option>'+S.map(function(s){return"<option"+(s===v?" selected":"")+">"+esc(s)+"</option>"}).join("")+"</select></td></tr>"}).join("")+"</table></div>"+(salaRows().some(function(r){return r.t})?'<div class="help">Las clases con el mismo nombre y profes distintas salen por separado, para que cada una tenga su sala.</div>':"");
  var ov=[];for(var wd=0;wd<6;wd++)overlaps(sched.filter(function(c){return c.d===wd})).forEach(function(x){ov.push(DNAME[wd]+": "+x[0].s+" "+x[0].n+" y "+x[1].s+" "+x[1].n+" a la vez en "+x[2])});
@@ -911,6 +1006,7 @@ $("bxall").onclick=function(){bxAll=!bxAll;render()};
 document.addEventListener("click",function(e){
  var ar=e.target.closest("[data-arr]");if(ar){var nw=new Date();arr[ar.getAttribute("data-arr")]=pad(nw.getHours())+":"+pad(nw.getMinutes());sv("profes.arr",arr);render();return}
  var ua=e.target.closest("[data-unarr]");if(ua){e.preventDefault();delete arr[ua.getAttribute("data-unarr")];sv("profes.arr",arr);render();return}
+ var re=e.target.closest("[data-rte],[data-rta]");if(re){rtOpen(re.getAttribute("data-rte"));return}
  var pg=e.target.closest("[data-pfgo]");if(pg){pfSel=pg.getAttribute("data-pfgo");view="pro";render();window.scrollTo(0,0);return}
  var pp=e.target.closest("[data-ppdf]");if(pp){profPdf(pp.getAttribute("data-ppdf"));return}
  if(e.target.closest("[data-bknow]")){$("bk").click();return}if(e.target.closest("[data-bksn]")){CFG.bkSn=iso(new Date());sv("profes.cfg",CFG);renderBkBan();return}

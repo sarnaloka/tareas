@@ -1,8 +1,15 @@
 /* /23 · Sobre /23 y pantalla de novedades */
 /* ---------- Sobre este software ---------- */
-const APP_VERSION = '2.11.0', APP_DATE = '2026-12-23';
+const APP_VERSION = '2.11.1', APP_DATE = '2026-12-23';
 /* Cada versión: nuevo (lo que no había), mejor (lo que ya había y ahora va mejor), arreglado (fallos corregidos) */
 const CHANGELOG = [
+  { v: '2.11.1', d: 'diciembre de 2026',
+    nuevo: ['Horas: el turno de recepción se pone con un horario por días, sin escribir códigos. Está en Ajustes → Personal de recepción y también en el Perfil de cada persona.',
+      '«Proponer con los fichajes» rellena el turno con lo que esa persona suele fichar en Bixpe, sin contar sus clases. Tú lo revisas y lo guardas.',
+      'Si alguien está en Bixpe pero no en la app, lo añades desde ahí y queda emparejado.'],
+    mejor: ['Puedes preparar un cambio de horario para una fecha, o dejarlo sin horas cuando alguien deja recepción, sin tocar los meses anteriores.',
+      'En el móvil, la barra de abajo ya no tapa las ventanas de Horas.'],
+    arreglado: ['El Perfil de quien había fichado en domingo no se abría.'] },
   { v: '2.11.0', d: 'diciembre de 2026',
     nuevo: ['Horas: entradas y salidas de cada persona. En su Perfil tienes un diagrama del mes con una fila por día: detrás, lo que le tocaba (clases y recepción, en dos colores); encima, lo que fichó. Toca un día para ver el detalle y abrirlo.',
       'Fichajes acepta también el «Informe de jornadas» de Bixpe, que trae la hora de cada entrada, pausa y salida. El «Resumen laboral» sigue valiendo, pero solo con totales.',
